@@ -1,0 +1,1194 @@
+{
+  "protocol": "topology_unknot_v3_lkb_scale_fidelity_v1",
+  "predeclared_gate": {
+    "continuous_variance_explained_exclusive": 0.99,
+    "continuous_maximum_absolute_error": 1e-09,
+    "required_by_length_and_index": true,
+    "all_seven_case_shares_exclusive": 0.0001,
+    "certified_distinct_pairs": 3000,
+    "maximum_collisions": 0,
+    "collision_tolerance_linf": 1e-10,
+    "maximum_previous_stream_overlap": 0
+  },
+  "rung": {
+    "key": "lkb",
+    "order": 4,
+    "label": "Lawrence--Krammer--Bigelow",
+    "configuration": {
+      "key": "lkb",
+      "order": 4,
+      "label": "Lawrence--Krammer--Bigelow",
+      "indices": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "minimum_length": 5,
+      "maximum_length": 60,
+      "batch_size": 128,
+      "seed": 20260824,
+      "target": {
+        "key": "lkb_matrix",
+        "kind": "continuous",
+        "description": "normalized LKB matrix plus log scale",
+        "normalization": "per-letter Frobenius plus accumulated log scale",
+        "maximum_dimension": 1297
+      },
+      "exact_reference": "corrected Bigelow Theorem-4.1 standard-fork action followed by an analytically derived coordinate alignment in NumPy",
+      "parametrized_model": "Krammer Section-3 seven-case action with learnable q,t in Torch",
+      "parameter_values": {
+        "q": 0.55,
+        "t": 1.3
+      },
+      "source_urls": [
+        "https://arxiv.org/pdf/math/0405198",
+        "https://arxiv.org/pdf/math/0005038",
+        "https://web.math.ucsb.edu/~bigelow/publications/",
+        "https://web.math.ucsb.edu/~bigelow/books/kasselturaev.pdf"
+      ],
+      "execution_scope": "100k fresh words stratified over B4--B9 through length 60; symbolic theorem supplies faithfulness",
+      "profile": "full",
+      "examples_by_index": {
+        "4": 16667,
+        "5": 16667,
+        "6": 16667,
+        "7": 16667,
+        "8": 16666,
+        "9": 16666
+      }
+    },
+    "component_contract": {
+      "target_invariant": {
+        "key": "lkb_matrix",
+        "kind": "continuous",
+        "description": "normalized LKB matrix plus log scale",
+        "normalization": "per-letter Frobenius plus accumulated log scale",
+        "maximum_dimension": 1297
+      },
+      "exact_reference": "corrected Bigelow Theorem-4.1 standard-fork action followed by an analytically derived coordinate alignment in NumPy",
+      "parametrized_model": "Krammer Section-3 seven-case action with learnable q,t in Torch",
+      "fidelity_reporter": "masked_continuous_variance",
+      "independent_reference_model_code_paths": true,
+      "by_index": {
+        "4": {
+          "reference": {
+            "implementation": "numpy_Bigelow_Theorem_4_1_standard_fork_action_then_Krammer_triangular_basis_change",
+            "matrix_dimension": 6,
+            "q": 0.55,
+            "t": 1.3,
+            "normalization": "per_letter_frobenius_plus_log_scale",
+            "faithfulness_scope": "symbolic LKB representation; numeric specialization is a fidelity smoke test, not a proof of injectivity"
+          },
+          "model": {
+            "implementation": "torch_Krammer_2002_section_3_seven_cases",
+            "matrix_dimension": 6,
+            "learnable_parameters": [
+              "q",
+              "t"
+            ],
+            "q": 0.55,
+            "t": 1.3,
+            "normalization": "per_letter_frobenius_plus_log_scale",
+            "faithfulness_scope": "symbolic LKB representation; numeric specialization is a fidelity smoke test, not a proof of injectivity"
+          },
+          "trainable_parameters": 2
+        },
+        "5": {
+          "reference": {
+            "implementation": "numpy_Bigelow_Theorem_4_1_standard_fork_action_then_Krammer_triangular_basis_change",
+            "matrix_dimension": 10,
+            "q": 0.55,
+            "t": 1.3,
+            "normalization": "per_letter_frobenius_plus_log_scale",
+            "faithfulness_scope": "symbolic LKB representation; numeric specialization is a fidelity smoke test, not a proof of injectivity"
+          },
+          "model": {
+            "implementation": "torch_Krammer_2002_section_3_seven_cases",
+            "matrix_dimension": 10,
+            "learnable_parameters": [
+              "q",
+              "t"
+            ],
+            "q": 0.55,
+            "t": 1.3,
+            "normalization": "per_letter_frobenius_plus_log_scale",
+            "faithfulness_scope": "symbolic LKB representation; numeric specialization is a fidelity smoke test, not a proof of injectivity"
+          },
+          "trainable_parameters": 2
+        },
+        "6": {
+          "reference": {
+            "implementation": "numpy_Bigelow_Theorem_4_1_standard_fork_action_then_Krammer_triangular_basis_change",
+            "matrix_dimension": 15,
+            "q": 0.55,
+            "t": 1.3,
+            "normalization": "per_letter_frobenius_plus_log_scale",
+            "faithfulness_scope": "symbolic LKB representation; numeric specialization is a fidelity smoke test, not a proof of injectivity"
+          },
+          "model": {
+            "implementation": "torch_Krammer_2002_section_3_seven_cases",
+            "matrix_dimension": 15,
+            "learnable_parameters": [
+              "q",
+              "t"
+            ],
+            "q": 0.55,
+            "t": 1.3,
+            "normalization": "per_letter_frobenius_plus_log_scale",
+            "faithfulness_scope": "symbolic LKB representation; numeric specialization is a fidelity smoke test, not a proof of injectivity"
+          },
+          "trainable_parameters": 2
+        },
+        "7": {
+          "reference": {
+            "implementation": "numpy_Bigelow_Theorem_4_1_standard_fork_action_then_Krammer_triangular_basis_change",
+            "matrix_dimension": 21,
+            "q": 0.55,
+            "t": 1.3,
+            "normalization": "per_letter_frobenius_plus_log_scale",
+            "faithfulness_scope": "symbolic LKB representation; numeric specialization is a fidelity smoke test, not a proof of injectivity"
+          },
+          "model": {
+            "implementation": "torch_Krammer_2002_section_3_seven_cases",
+            "matrix_dimension": 21,
+            "learnable_parameters": [
+              "q",
+              "t"
+            ],
+            "q": 0.55,
+            "t": 1.3,
+            "normalization": "per_letter_frobenius_plus_log_scale",
+            "faithfulness_scope": "symbolic LKB representation; numeric specialization is a fidelity smoke test, not a proof of injectivity"
+          },
+          "trainable_parameters": 2
+        },
+        "8": {
+          "reference": {
+            "implementation": "numpy_Bigelow_Theorem_4_1_standard_fork_action_then_Krammer_triangular_basis_change",
+            "matrix_dimension": 28,
+            "q": 0.55,
+            "t": 1.3,
+            "normalization": "per_letter_frobenius_plus_log_scale",
+            "faithfulness_scope": "symbolic LKB representation; numeric specialization is a fidelity smoke test, not a proof of injectivity"
+          },
+          "model": {
+            "implementation": "torch_Krammer_2002_section_3_seven_cases",
+            "matrix_dimension": 28,
+            "learnable_parameters": [
+              "q",
+              "t"
+            ],
+            "q": 0.55,
+            "t": 1.3,
+            "normalization": "per_letter_frobenius_plus_log_scale",
+            "faithfulness_scope": "symbolic LKB representation; numeric specialization is a fidelity smoke test, not a proof of injectivity"
+          },
+          "trainable_parameters": 2
+        },
+        "9": {
+          "reference": {
+            "implementation": "numpy_Bigelow_Theorem_4_1_standard_fork_action_then_Krammer_triangular_basis_change",
+            "matrix_dimension": 36,
+            "q": 0.55,
+            "t": 1.3,
+            "normalization": "per_letter_frobenius_plus_log_scale",
+            "faithfulness_scope": "symbolic LKB representation; numeric specialization is a fidelity smoke test, not a proof of injectivity"
+          },
+          "model": {
+            "implementation": "torch_Krammer_2002_section_3_seven_cases",
+            "matrix_dimension": 36,
+            "learnable_parameters": [
+              "q",
+              "t"
+            ],
+            "q": 0.55,
+            "t": 1.3,
+            "normalization": "per_letter_frobenius_plus_log_scale",
+            "faithfulness_scope": "symbolic LKB representation; numeric specialization is a fidelity smoke test, not a proof of injectivity"
+          },
+          "trainable_parameters": 2
+        }
+      }
+    },
+    "algebra_audit": {
+      "source_formula": "reference: corrected Bigelow Theorem 4.1 v_ij standard-fork basis plus an analytically derived coordinate alignment; model: Krammer Section-3 x_ij seven-case action",
+      "independent_reference_construction": true,
+      "faithfulness_statement": "Krammer Theorem 4.6 and Bigelow: symbolic LKB is faithful for all n",
+      "numeric_specialization_caveat": "the executed q,t specialization validates formulas and fidelity; it is not itself an injectivity proof",
+      "rows": [
+        {
+          "braid_index": 4,
+          "matrix_dimension": 6,
+          "dimension_formula": "n(n-1)/2",
+          "generator_reference_error": 4.21401215223909e-16,
+          "maximum_relation_residual": 2.942629319603658e-17,
+          "maximum_inverse_residual": 8.320012383578645e-17,
+          "independent_reference_relation_residual": 3.94366923295729e-17,
+          "independent_reference_inverse_residual": 7.172750092850523e-17
+        },
+        {
+          "braid_index": 5,
+          "matrix_dimension": 10,
+          "dimension_formula": "n(n-1)/2",
+          "generator_reference_error": 6.213619866378887e-16,
+          "maximum_relation_residual": 3.7874016212529394e-17,
+          "maximum_inverse_residual": 1.0001874083045526e-16,
+          "independent_reference_relation_residual": 4.180724454369263e-17,
+          "independent_reference_inverse_residual": 7.172750092850523e-17
+        },
+        {
+          "braid_index": 6,
+          "matrix_dimension": 15,
+          "dimension_formula": "n(n-1)/2",
+          "generator_reference_error": 8.190237158950141e-16,
+          "maximum_relation_residual": 3.403093761015726e-17,
+          "maximum_inverse_residual": 1.2394793576773472e-16,
+          "independent_reference_relation_residual": 4.270362443876235e-17,
+          "independent_reference_inverse_residual": 1.0760268043384852e-16
+        },
+        {
+          "braid_index": 7,
+          "matrix_dimension": 21,
+          "dimension_formula": "n(n-1)/2",
+          "generator_reference_error": 1.3311239687594542e-15,
+          "maximum_relation_residual": 3.673236861957483e-17,
+          "maximum_inverse_residual": 1.385780050237162e-16,
+          "independent_reference_relation_residual": 4.490203263378602e-17,
+          "independent_reference_inverse_residual": 1.2030345400563594e-16
+        },
+        {
+          "braid_index": 8,
+          "matrix_dimension": 28,
+          "dimension_formula": "n(n-1)/2",
+          "generator_reference_error": 2.7955770756328653e-15,
+          "maximum_relation_residual": 3.924830052603852e-17,
+          "maximum_inverse_residual": 1.518045986511072e-16,
+          "independent_reference_relation_residual": 4.699771833913119e-17,
+          "independent_reference_inverse_residual": 1.3178583100934406e-16
+        },
+        {
+          "braid_index": 9,
+          "matrix_dimension": 36,
+          "dimension_formula": "n(n-1)/2",
+          "generator_reference_error": 4.572839358721146e-15,
+          "maximum_relation_residual": 4.1612393393797303e-17,
+          "maximum_inverse_residual": 1.6396770678061688e-16,
+          "independent_reference_relation_residual": 4.900386233270835e-17,
+          "independent_reference_inverse_residual": 1.4234496641595945e-16
+        }
+      ],
+      "maximum_generator_reference_error": 4.572839358721146e-15,
+      "maximum_relation_residual": 4.1612393393797303e-17,
+      "maximum_inverse_residual": 1.6396770678061688e-16,
+      "maximum_independent_reference_relation_residual": 4.900386233270835e-17,
+      "maximum_independent_reference_inverse_residual": 1.4234496641595945e-16,
+      "passed": true
+    },
+    "freshness_audit": {
+      "fresh_unique_words": 100000,
+      "fresh_duplicate_rejections": 15,
+      "previous_stream_hashes_excluded": 184981,
+      "previous_stream_overlap_rejections": 14,
+      "accepted_previous_stream_overlap": 0,
+      "generation_attempts": 100029,
+      "ordered_index_word_stream_sha256": "acb4344432ffd86a48f0967f5b31a10a986cb96ea23d83341d3be62f99dd846d"
+    },
+    "timing": {
+      "wall_seconds": 21.70781666599214,
+      "exact_reference_seconds": 5.679723781067878,
+      "parametrized_model_seconds": 12.05442953738384,
+      "examples_per_wall_second": 4606.635551545901
+    },
+    "global": {
+      "examples": 100000,
+      "active_target_values": 48132214,
+      "standardized_mse": 1.1844195316529173e-32,
+      "standardized_rmse": 1.0883104022533816e-16,
+      "standardized_mae": 2.307079957408978e-17,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 4.6324055702484657e-14,
+      "passed": true
+    },
+    "by_length": {
+      "05-14": {
+        "examples": 17768,
+        "active_target_values": 8532144,
+        "standardized_mse": 1.958038657223061e-33,
+        "standardized_rmse": 4.4249730589270946e-17,
+        "standardized_mae": 1.0097298729065699e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 6.022959908591474e-15,
+        "passed": true
+      },
+      "15-24": {
+        "examples": 17631,
+        "active_target_values": 8609531,
+        "standardized_mse": 4.344314597303429e-33,
+        "standardized_rmse": 6.591141477243096e-17,
+        "standardized_mae": 1.6000931035229864e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 8.479328350574633e-15,
+        "passed": true
+      },
+      "25-34": {
+        "examples": 17905,
+        "active_target_values": 8598360,
+        "standardized_mse": 7.913724235805036e-33,
+        "standardized_rmse": 8.895911552957929e-17,
+        "standardized_mae": 2.151941171315266e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 9.742207041085749e-15,
+        "passed": true
+      },
+      "35-44": {
+        "examples": 17971,
+        "active_target_values": 8604214,
+        "standardized_mse": 1.3489495104598328e-32,
+        "standardized_rmse": 1.1614428571651008e-16,
+        "standardized_mae": 2.703364368068309e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 2.4963424778986756e-14,
+        "passed": true
+      },
+      "45-52": {
+        "examples": 14361,
+        "active_target_values": 6947872,
+        "standardized_mse": 2.0618544872407392e-32,
+        "standardized_rmse": 1.4359159053512638e-16,
+        "standardized_mae": 3.192606708047021e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 4.6324055702484657e-14,
+        "passed": true
+      },
+      "53-60": {
+        "examples": 14364,
+        "active_target_values": 6840093,
+        "standardized_mse": 2.7574479104438146e-32,
+        "standardized_rmse": 1.6605565062483764e-16,
+        "standardized_mae": 3.6122814681372e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 3.427813588530171e-14,
+        "passed": true
+      }
+    },
+    "by_index": {
+      "4": {
+        "examples": 16667,
+        "active_target_values": 616679,
+        "standardized_mse": 1.7206625216085395e-31,
+        "standardized_rmse": 4.1480869344898495e-16,
+        "standardized_mae": 1.3931498765488532e-16,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 4.6324055702484657e-14,
+        "passed": true
+      },
+      "5": {
+        "examples": 16667,
+        "active_target_values": 1683367,
+        "standardized_mse": 4.6153144793876917e-32,
+        "standardized_rmse": 2.1483282987913398e-16,
+        "standardized_mae": 6.537810805116236e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 2.4868995751603507e-14,
+        "passed": true
+      },
+      "6": {
+        "examples": 16667,
+        "active_target_values": 3766742,
+        "standardized_mse": 1.7572866875839655e-32,
+        "standardized_rmse": 1.3256269036135188e-16,
+        "standardized_mae": 3.696989294325044e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 2.0899948438568572e-14,
+        "passed": true
+      },
+      "7": {
+        "examples": 16667,
+        "active_target_values": 7366814,
+        "standardized_mse": 1.1025386840425861e-32,
+        "standardized_rmse": 1.050018420811076e-16,
+        "standardized_mae": 2.5847618298968797e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 2.4963424778986756e-14,
+        "passed": true
+      },
+      "8": {
+        "examples": 16666,
+        "active_target_values": 13082810,
+        "standardized_mse": 8.023919972302123e-33,
+        "standardized_rmse": 8.957633600623617e-17,
+        "standardized_mae": 1.9433498201667796e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 1.7617851622020453e-14,
+        "passed": true
+      },
+      "9": {
+        "examples": 16666,
+        "active_target_values": 21615802,
+        "standardized_mse": 6.194318772836154e-33,
+        "standardized_rmse": 7.870399464344967e-17,
+        "standardized_mae": 1.529276017236389e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 3.427813588530171e-14,
+        "passed": true
+      }
+    },
+    "by_length_and_index": {
+      "05-14|B4": {
+        "examples": 2934,
+        "active_target_values": 108558,
+        "standardized_mse": 1.0489921298477056e-32,
+        "standardized_rmse": 1.0242031682472504e-16,
+        "standardized_mae": 4.721800992311558e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 2.6645352591003757e-15,
+        "passed": true
+      },
+      "05-14|B5": {
+        "examples": 2916,
+        "active_target_values": 294516,
+        "standardized_mse": 4.665770587022529e-33,
+        "standardized_rmse": 6.830644616009919e-17,
+        "standardized_mae": 2.4736670572366693e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 2.6645352591003757e-15,
+        "passed": true
+      },
+      "05-14|B6": {
+        "examples": 3049,
+        "active_target_values": 689074,
+        "standardized_mse": 2.222887281449821e-33,
+        "standardized_rmse": 4.714750556975227e-17,
+        "standardized_mae": 1.508782359803473e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 2.6645352591003757e-15,
+        "passed": true
+      },
+      "05-14|B7": {
+        "examples": 2991,
+        "active_target_values": 1322022,
+        "standardized_mse": 1.8057826345213216e-33,
+        "standardized_rmse": 4.2494501226880186e-17,
+        "standardized_mae": 1.1228276281752219e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 2.8305535413997623e-15,
+        "passed": true
+      },
+      "05-14|B8": {
+        "examples": 2941,
+        "active_target_values": 2308685,
+        "standardized_mse": 1.7227615262553005e-33,
+        "standardized_rmse": 4.1506162509382874e-17,
+        "standardized_mae": 8.704649528413343e-18,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 4.9894343612851076e-15,
+        "passed": true
+      },
+      "05-14|B9": {
+        "examples": 2937,
+        "active_target_values": 3809289,
+        "standardized_mse": 1.653071457584494e-33,
+        "standardized_rmse": 4.0657981474545606e-17,
+        "standardized_mae": 7.45635727686427e-18,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 6.022959908591474e-15,
+        "passed": true
+      },
+      "15-24|B4": {
+        "examples": 2837,
+        "active_target_values": 104969,
+        "standardized_mse": 3.479222129329368e-32,
+        "standardized_rmse": 1.8652673077415387e-16,
+        "standardized_mae": 8.271855219873851e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 7.192163531399842e-15,
+        "passed": true
+      },
+      "15-24|B5": {
+        "examples": 2916,
+        "active_target_values": 294516,
+        "standardized_mse": 1.3121464063683162e-32,
+        "standardized_rmse": 1.145489592431252e-16,
+        "standardized_mae": 4.2133794558238473e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 4.440892098500626e-15,
+        "passed": true
+      },
+      "15-24|B6": {
+        "examples": 2911,
+        "active_target_values": 657886,
+        "standardized_mse": 6.041578513241458e-33,
+        "standardized_rmse": 7.772759171131869e-17,
+        "standardized_mae": 2.525050814328974e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 8.479328350574633e-15,
+        "passed": true
+      },
+      "15-24|B7": {
+        "examples": 2945,
+        "active_target_values": 1301690,
+        "standardized_mse": 4.285091834565221e-33,
+        "standardized_rmse": 6.546061284898898e-17,
+        "standardized_mae": 1.810689955343429e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 4.440892098500626e-15,
+        "passed": true
+      },
+      "15-24|B8": {
+        "examples": 3047,
+        "active_target_values": 2391895,
+        "standardized_mse": 3.4670865379514364e-33,
+        "standardized_rmse": 5.88819712471605e-17,
+        "standardized_mae": 1.3780748428190716e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 6.217248937900877e-15,
+        "passed": true
+      },
+      "15-24|B9": {
+        "examples": 2975,
+        "active_target_values": 3858575,
+        "standardized_mse": 3.12044921908477e-33,
+        "standardized_rmse": 5.586098118619803e-17,
+        "standardized_mae": 1.1280050871395943e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 6.3525573690270676e-15,
+        "passed": true
+      },
+      "25-34|B4": {
+        "examples": 3000,
+        "active_target_values": 111000,
+        "standardized_mse": 8.026672077863953e-32,
+        "standardized_rmse": 2.8331382030998685e-16,
+        "standardized_mae": 1.197520134841788e-16,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 9.076073226310655e-15,
+        "passed": true
+      },
+      "25-34|B5": {
+        "examples": 2970,
+        "active_target_values": 299970,
+        "standardized_mse": 2.7244131178924115e-32,
+        "standardized_rmse": 1.6505796308849846e-16,
+        "standardized_mae": 5.857261646842314e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 5.329070518200751e-15,
+        "passed": true
+      },
+      "25-34|B6": {
+        "examples": 2966,
+        "active_target_values": 670316,
+        "standardized_mse": 1.2204846195784036e-32,
+        "standardized_rmse": 1.1047554569127067e-16,
+        "standardized_mae": 3.46443361097667e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 8.881784197001252e-15,
+        "passed": true
+      },
+      "25-34|B7": {
+        "examples": 3025,
+        "active_target_values": 1337050,
+        "standardized_mse": 7.774630545311225e-33,
+        "standardized_rmse": 8.817386543251478e-17,
+        "standardized_mae": 2.434001078903034e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 9.742207041085749e-15,
+        "passed": true
+      },
+      "25-34|B8": {
+        "examples": 2987,
+        "active_target_values": 2344795,
+        "standardized_mse": 5.926790109194755e-33,
+        "standardized_rmse": 7.698564872230899e-17,
+        "standardized_mae": 1.8220844418138796e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 8.18789480661053e-15,
+        "passed": true
+      },
+      "25-34|B9": {
+        "examples": 2957,
+        "active_target_values": 3835229,
+        "standardized_mse": 4.821026493264117e-33,
+        "standardized_rmse": 6.943361212888263e-17,
+        "standardized_mae": 1.4517656839388054e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 6.366435156834882e-15,
+        "passed": true
+      },
+      "35-44|B4": {
+        "examples": 3045,
+        "active_target_values": 112665,
+        "standardized_mse": 1.6688309734335255e-31,
+        "standardized_rmse": 4.0851327682628937e-16,
+        "standardized_mae": 1.6145093198115383e-16,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 1.8415824420969784e-14,
+        "passed": true
+      },
+      "35-44|B5": {
+        "examples": 3012,
+        "active_target_values": 304212,
+        "standardized_mse": 5.138126317162259e-32,
+        "standardized_rmse": 2.2667435490505447e-16,
+        "standardized_mae": 7.657957426677061e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 1.074140776324839e-14,
+        "passed": true
+      },
+      "35-44|B6": {
+        "examples": 3044,
+        "active_target_values": 687944,
+        "standardized_mse": 2.122678708142567e-32,
+        "standardized_rmse": 1.4569415596181498e-16,
+        "standardized_mae": 4.3558943818863075e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 2.0899948438568572e-14,
+        "passed": true
+      },
+      "35-44|B7": {
+        "examples": 2947,
+        "active_target_values": 1302574,
+        "standardized_mse": 1.3256450401648817e-32,
+        "standardized_rmse": 1.151366596773105e-16,
+        "standardized_mae": 3.004897308946632e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 2.4963424778986756e-14,
+        "passed": true
+      },
+      "35-44|B8": {
+        "examples": 2901,
+        "active_target_values": 2277285,
+        "standardized_mse": 9.540128498390718e-33,
+        "standardized_rmse": 9.76735813738327e-17,
+        "standardized_mae": 2.3137223019603748e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 1.0574874309554616e-14,
+        "passed": true
+      },
+      "35-44|B9": {
+        "examples": 3022,
+        "active_target_values": 3919534,
+        "standardized_mse": 7.15337121017004e-33,
+        "standardized_rmse": 8.457760466086776e-17,
+        "standardized_mae": 1.7685720977566382e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 1.2323475573339238e-14,
+        "passed": true
+      },
+      "45-52|B4": {
+        "examples": 2464,
+        "active_target_values": 91168,
+        "standardized_mse": 3.3748062567185734e-31,
+        "standardized_rmse": 5.8093082692508005e-16,
+        "standardized_mae": 2.0663375276783487e-16,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 4.6324055702484657e-14,
+        "passed": true
+      },
+      "45-52|B5": {
+        "examples": 2401,
+        "active_target_values": 242501,
+        "standardized_mse": 7.608568912172002e-32,
+        "standardized_rmse": 2.7583634481648717e-16,
+        "standardized_mae": 9.25412022963355e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 1.8959975190873687e-14,
+        "passed": true
+      },
+      "45-52|B6": {
+        "examples": 2264,
+        "active_target_values": 511664,
+        "standardized_mse": 3.225025542315955e-32,
+        "standardized_rmse": 1.7958356111615437e-16,
+        "standardized_mae": 5.2230041484856574e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 1.5376588891058418e-14,
+        "passed": true
+      },
+      "45-52|B7": {
+        "examples": 2387,
+        "active_target_values": 1055054,
+        "standardized_mse": 1.8516107138433974e-32,
+        "standardized_rmse": 1.360739032233366e-16,
+        "standardized_mae": 3.596861852828493e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 1.6315515054282547e-14,
+        "passed": true
+      },
+      "45-52|B8": {
+        "examples": 2415,
+        "active_target_values": 1895775,
+        "standardized_mse": 1.4206666990163154e-32,
+        "standardized_rmse": 1.1919172366470398e-16,
+        "standardized_mae": 2.6798675574914565e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 1.7617851622020453e-14,
+        "passed": true
+      },
+      "45-52|B9": {
+        "examples": 2430,
+        "active_target_values": 3151710,
+        "standardized_mse": 9.857280497202933e-33,
+        "standardized_rmse": 9.9283838046295e-17,
+        "standardized_mae": 2.0643137052913054e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 1.1969808824674466e-14,
+        "passed": true
+      },
+      "53-60|B4": {
+        "examples": 2387,
+        "active_target_values": 88319,
+        "standardized_mse": 4.850581518492936e-31,
+        "standardized_rmse": 6.964611632024384e-16,
+        "standardized_mae": 2.466414035972504e-16,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 2.842170943040401e-14,
+        "passed": true
+      },
+      "53-60|B5": {
+        "examples": 2452,
+        "active_target_values": 247652,
+        "standardized_mse": 1.2194523416904858e-31,
+        "standardized_rmse": 3.4920657807241915e-16,
+        "standardized_mae": 1.0923852987424439e-16,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 2.4868995751603507e-14,
+        "passed": true
+      },
+      "53-60|B6": {
+        "examples": 2433,
+        "active_target_values": 549858,
+        "standardized_mse": 3.892061729381208e-32,
+        "standardized_rmse": 1.9728308922411996e-16,
+        "standardized_mae": 5.880512228595489e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 1.0658141036401503e-14,
+        "passed": true
+      },
+      "53-60|B7": {
+        "examples": 2372,
+        "active_target_values": 1048424,
+        "standardized_mse": 2.485517145196567e-32,
+        "standardized_rmse": 1.5765522970065303e-16,
+        "standardized_mae": 4.041050248180351e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 1.2753686995381486e-14,
+        "passed": true
+      },
+      "53-60|B8": {
+        "examples": 2375,
+        "active_target_values": 1864375,
+        "standardized_mse": 1.6171562238859833e-32,
+        "standardized_rmse": 1.2716745746793805e-16,
+        "standardized_mae": 2.948329201472213e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 1.509903313490213e-14,
+        "passed": true
+      },
+      "53-60|B9": {
+        "examples": 2345,
+        "active_target_values": 3041465,
+        "standardized_mse": 1.2481729050944777e-32,
+        "standardized_rmse": 1.117216588264996e-16,
+        "standardized_mae": 2.2547499045291463e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 3.427813588530171e-14,
+        "passed": true
+      }
+    },
+    "success_gate": {
+      "criterion": {
+        "continuous_variance_explained_exclusive": 0.99,
+        "continuous_maximum_absolute_error": 1e-09,
+        "discrete_exact_match_accuracy": 1.0,
+        "required_globally_and_in_every_populated_length_index_bucket": true,
+        "predeclared_date": "2026-08-04"
+      },
+      "all_populated_global_length_index_groups_passed": true,
+      "passed": true
+    },
+    "verdict": "rung_validated"
+  },
+  "prior_stream_replay": {
+    "scope": "all streams in the previous exact-representation ladder",
+    "source_report": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_exact_representation_ladder.json",
+    "source_report_sha256": "09ec15ac0dd71f45909f50469d55dccdfff81b2371c39489f80b772b455fd892",
+    "replayed_rungs": [
+      {
+        "rung": "z_b2",
+        "replayed_words": 10000,
+        "generation_attempts": 10510,
+        "duplicate_rejections": 510,
+        "ordered_index_word_stream_sha256": "a7aeed74bdad22752092be96a4d97aebd0311d10e40fa6ffe5fddd840fd9a0b3"
+      },
+      {
+        "rung": "symmetric_group",
+        "replayed_words": 40000,
+        "generation_attempts": 40175,
+        "duplicate_rejections": 175,
+        "ordered_index_word_stream_sha256": "9c8d4dd69e79fcab139c0683318e452ccde51a4daebee84b3298956b00a06828"
+      },
+      {
+        "rung": "reduced_burau",
+        "replayed_words": 135000,
+        "generation_attempts": 135161,
+        "duplicate_rejections": 161,
+        "ordered_index_word_stream_sha256": "e2f586bb8465e79c60cd3a2934eed13e3e71401c85fa3732be61846382dbc1d0"
+      },
+      {
+        "rung": "lkb",
+        "replayed_words": 500,
+        "generation_attempts": 500,
+        "duplicate_rejections": 0,
+        "ordered_index_word_stream_sha256": "a9d1dff0a854db2d3c833e1f2462c07dc58c4fac84de628709aeb9bc2752359f"
+      }
+    ],
+    "unique_excluded_index_word_hashes": 184981,
+    "replay_verified": true
+  },
+  "branch_coverage": {
+    "interpretation": "each word letter applies one positive-generator action or its matrix inverse; counts are weighted by the basis columns that instantiate each of Krammer's seven cases",
+    "minimum_predeclared_case_share_exclusive": 0.0001,
+    "global": {
+      "total_case_applications": 62951585,
+      "cases": {
+        "case_1_far_identity": {
+          "count": 20567397,
+          "share": 0.32671769900630776
+        },
+        "case_2_generator_before_left_endpoint": {
+          "count": 7101888,
+          "share": 0.11281507844480802
+        },
+        "case_3_generator_at_left_endpoint": {
+          "count": 7101888,
+          "share": 0.11281507844480802
+        },
+        "case_4_adjacent_endpoints": {
+          "count": 3259952,
+          "share": 0.05178506625369322
+        },
+        "case_5_generator_strictly_between_endpoints": {
+          "count": 9812996,
+          "share": 0.15588163506923614
+        },
+        "case_6_generator_before_right_endpoint": {
+          "count": 7553732,
+          "share": 0.1199927213905734
+        },
+        "case_7_generator_at_right_endpoint": {
+          "count": 7553732,
+          "share": 0.1199927213905734
+        }
+      },
+      "minimum_case_share": 0.05178506625369322,
+      "all_seven_cases_nonzero": true,
+      "passed": true
+    },
+    "by_index": {
+      "4": {
+        "total_case_applications": 3279300,
+        "cases": {
+          "case_1_far_identity": {
+            "count": 370072,
+            "share": 0.11285091330466868
+          },
+          "case_2_generator_before_left_endpoint": {
+            "count": 530184,
+            "share": 0.1616759674320739
+          },
+          "case_3_generator_at_left_endpoint": {
+            "count": 530184,
+            "share": 0.1616759674320739
+          },
+          "case_4_adjacent_endpoints": {
+            "count": 546550,
+            "share": 0.16666666666666666
+          },
+          "case_5_generator_strictly_between_endpoints": {
+            "count": 176478,
+            "share": 0.05381575336199799
+          },
+          "case_6_generator_before_right_endpoint": {
+            "count": 562916,
+            "share": 0.1716573659012594
+          },
+          "case_7_generator_at_right_endpoint": {
+            "count": 562916,
+            "share": 0.1716573659012594
+          }
+        },
+        "minimum_case_share": 0.05381575336199799,
+        "all_seven_cases_nonzero": true,
+        "passed": true,
+        "word_letters": 546550
+      },
+      "5": {
+        "total_case_applications": 5459300,
+        "cases": {
+          "case_1_far_identity": {
+            "count": 1108326,
+            "share": 0.20301613760005863
+          },
+          "case_2_generator_before_left_endpoint": {
+            "count": 793064,
+            "share": 0.14526844100892056
+          },
+          "case_3_generator_at_left_endpoint": {
+            "count": 793064,
+            "share": 0.14526844100892056
+          },
+          "case_4_adjacent_endpoints": {
+            "count": 545930,
+            "share": 0.1
+          },
+          "case_5_generator_strictly_between_endpoints": {
+            "count": 529464,
+            "share": 0.09698386239994139
+          },
+          "case_6_generator_before_right_endpoint": {
+            "count": 844726,
+            "share": 0.15473155899107943
+          },
+          "case_7_generator_at_right_endpoint": {
+            "count": 844726,
+            "share": 0.15473155899107943
+          }
+        },
+        "minimum_case_share": 0.09698386239994139,
+        "all_seven_cases_nonzero": true,
+        "passed": true,
+        "word_letters": 545930
+      },
+      "6": {
+        "total_case_applications": 8116125,
+        "cases": {
+          "case_1_far_identity": {
+            "count": 2198697,
+            "share": 0.2709047729057894
+          },
+          "case_2_generator_before_left_endpoint": {
+            "count": 1049787,
+            "share": 0.12934583930139076
+          },
+          "case_3_generator_at_left_endpoint": {
+            "count": 1049787,
+            "share": 0.12934583930139076
+          },
+          "case_4_adjacent_endpoints": {
+            "count": 541075,
+            "share": 0.06666666666666667
+          },
+          "case_5_generator_strictly_between_endpoints": {
+            "count": 1047753,
+            "share": 0.1290952270942106
+          },
+          "case_6_generator_before_right_endpoint": {
+            "count": 1114513,
+            "share": 0.13732082736527593
+          },
+          "case_7_generator_at_right_endpoint": {
+            "count": 1114513,
+            "share": 0.13732082736527593
+          }
+        },
+        "minimum_case_share": 0.06666666666666667,
+        "all_seven_cases_nonzero": true,
+        "passed": true,
+        "word_letters": 541075
+      },
+      "7": {
+        "total_case_applications": 11368560,
+        "cases": {
+          "case_1_far_identity": {
+            "count": 3665584,
+            "share": 0.32243168879787765
+          },
+          "case_2_generator_before_left_endpoint": {
+            "count": 1312580,
+            "share": 0.11545701478463412
+          },
+          "case_3_generator_at_left_endpoint": {
+            "count": 1312580,
+            "share": 0.11545701478463412
+          },
+          "case_4_adjacent_endpoints": {
+            "count": 541360,
+            "share": 0.047619047619047616
+          },
+          "case_5_generator_strictly_between_endpoints": {
+            "count": 1748016,
+            "share": 0.15375878739259854
+          },
+          "case_6_generator_before_right_endpoint": {
+            "count": 1394220,
+            "share": 0.12263822331060398
+          },
+          "case_7_generator_at_right_endpoint": {
+            "count": 1394220,
+            "share": 0.12263822331060398
+          }
+        },
+        "minimum_case_share": 0.047619047619047616,
+        "all_seven_cases_nonzero": true,
+        "passed": true,
+        "word_letters": 541360
+      },
+      "8": {
+        "total_case_applications": 15165612,
+        "cases": {
+          "case_1_far_identity": {
+            "count": 5496916,
+            "share": 0.3624592268350265
+          },
+          "case_2_generator_before_left_endpoint": {
+            "count": 1574199,
+            "share": 0.10380055879050579
+          },
+          "case_3_generator_at_left_endpoint": {
+            "count": 1574199,
+            "share": 0.10380055879050579
+          },
+          "case_4_adjacent_endpoints": {
+            "count": 541629,
+            "share": 0.03571428571428571
+          },
+          "case_5_generator_strictly_between_endpoints": {
+            "count": 2627519,
+            "share": 0.1732550588792592
+          },
+          "case_6_generator_before_right_endpoint": {
+            "count": 1675575,
+            "share": 0.1104851554952085
+          },
+          "case_7_generator_at_right_endpoint": {
+            "count": 1675575,
+            "share": 0.1104851554952085
+          }
+        },
+        "minimum_case_share": 0.03571428571428571,
+        "all_seven_cases_nonzero": true,
+        "passed": true,
+        "word_letters": 541629
+      },
+      "9": {
+        "total_case_applications": 19562688,
+        "cases": {
+          "case_1_far_identity": {
+            "count": 7727802,
+            "share": 0.39502761583684204
+          },
+          "case_2_generator_before_left_endpoint": {
+            "count": 1842074,
+            "share": 0.09416262223269113
+          },
+          "case_3_generator_at_left_endpoint": {
+            "count": 1842074,
+            "share": 0.09416262223269113
+          },
+          "case_4_adjacent_endpoints": {
+            "count": 543408,
+            "share": 0.027777777777777776
+          },
+          "case_5_generator_strictly_between_endpoints": {
+            "count": 3683766,
+            "share": 0.18830571749649128
+          },
+          "case_6_generator_before_right_endpoint": {
+            "count": 1961782,
+            "share": 0.10028182221175332
+          },
+          "case_7_generator_at_right_endpoint": {
+            "count": 1961782,
+            "share": 0.10028182221175332
+          }
+        },
+        "minimum_case_share": 0.027777777777777776,
+        "all_seven_cases_nonzero": true,
+        "passed": true,
+        "word_letters": 543408
+      }
+    },
+    "targeted_words_required": false,
+    "passed": true
+  },
+  "faithfulness_spotcheck": {
+    "pairs": 3000,
+    "construction": "generic pairs: a randomly shaped, randomly conjugated, zero-writhe permutation-trivial block inserted at a random position of a random base word; same writhe and permutation",
+    "independent_distinctness_certificate": "full Artin images of BOTH words compared directly; Artin's action on F_n is faithful, so this is a complete solution to the word problem, the same standard as differing Garside normal form",
+    "supersedes": "the earlier single-family construction w versus w sigma_i^2 sigma_j^-2, which certified distinctness by cancellation and tested only one algebraic shape",
+    "numeric_representation": "Bigelow-standard-fork reference aligned to Krammer coordinates",
+    "collision_tolerance_linf": 1e-10,
+    "collisions": 0,
+    "minimum_feature_linf_distance": 0.007620254886617765,
+    "maximum_feature_linf_distance": 5.350948167565595,
+    "ordered_pair_stream_sha256": "61f76c26383a27ab08a06e03c11e88f08387475ff5b74ce126768b8d38499041",
+    "by_index": [
+      {
+        "braid_index": 4,
+        "certified_distinct_pairs": 500,
+        "equal_writhe_pairs": 500,
+        "equal_permutation_pairs": 500,
+        "collisions": 0,
+        "minimum_feature_linf_distance": 0.03757244397658399,
+        "maximum_feature_linf_distance": 5.350948167565595
+      },
+      {
+        "braid_index": 5,
+        "certified_distinct_pairs": 500,
+        "equal_writhe_pairs": 500,
+        "equal_permutation_pairs": 500,
+        "collisions": 0,
+        "minimum_feature_linf_distance": 0.02950508975536595,
+        "maximum_feature_linf_distance": 3.8902840897738296
+      },
+      {
+        "braid_index": 6,
+        "certified_distinct_pairs": 500,
+        "equal_writhe_pairs": 500,
+        "equal_permutation_pairs": 500,
+        "collisions": 0,
+        "minimum_feature_linf_distance": 0.03155585131494831,
+        "maximum_feature_linf_distance": 4.827957521785706
+      },
+      {
+        "braid_index": 7,
+        "certified_distinct_pairs": 500,
+        "equal_writhe_pairs": 500,
+        "equal_permutation_pairs": 500,
+        "collisions": 0,
+        "minimum_feature_linf_distance": 0.007620254886617765,
+        "maximum_feature_linf_distance": 4.403748434693632
+      },
+      {
+        "braid_index": 8,
+        "certified_distinct_pairs": 500,
+        "equal_writhe_pairs": 500,
+        "equal_permutation_pairs": 500,
+        "collisions": 0,
+        "minimum_feature_linf_distance": 0.018198139293287147,
+        "maximum_feature_linf_distance": 3.8019292010679706
+      },
+      {
+        "braid_index": 9,
+        "certified_distinct_pairs": 500,
+        "equal_writhe_pairs": 500,
+        "equal_permutation_pairs": 500,
+        "collisions": 0,
+        "minimum_feature_linf_distance": 0.019958613957995516,
+        "maximum_feature_linf_distance": 4.707046131239049
+      }
+    ],
+    "passed": true
+  },
+  "success_gate": {
+    "fidelity_passed": true,
+    "freshness_passed": true,
+    "branch_coverage_passed": true,
+    "faithfulness_spotcheck_passed": true,
+    "passed": true
+  },
+  "verdict": "lkb_scale_validated"
+}

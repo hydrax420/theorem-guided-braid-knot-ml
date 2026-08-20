@@ -1,0 +1,98 @@
+{
+  "protocol": "markov_equivalence_frozen_analysis_plan_v1",
+  "frozen_date": "2026-08-05",
+  "status": "FROZEN. Nothing below may be edited. Changes are recorded as dated amendments only.",
+
+  "purpose": "Fix, in advance, exactly what the one-shot confirmation-family blind test measures and what counts as success, so that the result cannot be reinterpreted after it is seen.",
+
+  "why_this_file_exists_before_the_blind_test": "The confirmation families have never been generated, loaded or evaluated. There is one shot at them. A criterion chosen after seeing the number is not a test.",
+
+  "part_1_what_is_already_established": {
+    "note": "These are development and validation results. None of them touched the confirmation families.",
+    "negative_results_load_bearing": {
+      "spelling_baseline_old_corpus_auc": 0.9633,
+      "spelling_baseline_after_shortcut_removal_and_family_holdout_auc": 0.5278,
+      "neural_detector_family_held_out_random_init_auc": 0.5822,
+      "neural_detector_family_held_out_after_jones_distillation_auc": 0.7811,
+      "exact_jones_feature_denominator_same_split_auc": 1.0,
+      "student_teacher_global_explained_jones_variance": 0.0659,
+      "student_teacher_sign_agreement": 0.4922,
+      "b3_saturation_fresh_audit_variance_explained": 0.0608
+    },
+    "exactness_ladder_validated": {
+      "z_on_b2": "VE 1.0, 10,000 words, 1 parameter",
+      "symmetric_group_b2_b9": "exact match 1.0, 40,000 words, 0 parameters",
+      "reduced_burau_b2_b9": "VE 1.0, 135,000 words, 1 parameter",
+      "lkb_b4_b9": "VE 1.0, 100,000 words, 2 parameters, all seven branches exercised, zero collisions on 3,000 certified-distinct generic pairs"
+    },
+    "gates_that_failed": {
+      "ybe_hecke_recovery": "not validated. Converged 99/200 = 0.495 against a predeclared 0.60. Every converged solution lay in one gauge class matching six-vertex exactly, and reproduced Jones to double precision over B2-B9. The loss has a spurious local minimum trapping 37 seeds at residual 0.022578 with a positive semi-definite Hessian and zero escapes from perturbed restarts.",
+      "value_guided_certificate_search": "not validated. The learned value function solved 300/300 but so did a trivial length heuristic, using 98x fewer expansions and returning shorter certificates. Length-greedy solved 120/120 across every regime swept, so the benchmark has no headroom."
+    }
+  },
+
+  "part_2_the_blind_test": {
+    "what_is_held_out": "3 knot families, never generated, loaded or evaluated: 30 negative sources and 30 positive controls. The development artifact records confirmation_status 'not_materialized_not_loaded_not_evaluated' and its loader refuses any artifact that exposes the split.",
+    "what_will_be_run_exactly_once": "materialize the 3 confirmation families through the SAME view-selection pipeline used for development, then score them with the frozen 3-seed centered-logit ensemble (seeds 42, 43, 44) with no retraining, no threshold re-selection and no hyperparameter choice of any kind.",
+    "frozen_inputs": {
+      "checkpoints": ["runs/topology_v3_prejones_family_distilled_tuned_seed42.pt",
+                      "runs/topology_v3_prejones_family_distilled_tuned_seed43.pt",
+                      "runs/topology_v3_prejones_family_distilled_tuned_seed44.pt"],
+      "ensemble_rule": "subtract each checkpoint's own validation-selected threshold logit, then average the centered logits. Identical to aggregate_prejones_family.centered_ensemble.",
+      "decision_threshold": 0.5,
+      "no_refitting_of_any_kind": true
+    }
+  },
+
+  "part_3_primary_criterion": {
+    "primary_metric": "independent-source ROC-AUC of the centered ensemble on the confirmation families",
+    "development_reference_value": 0.7811,
+    "THE_TEST_IS_UNDERPOWERED_AND_THIS_IS_STATED_BEFORE_SEEING_IT": {
+      "sample": "30 negative sources against 30 positive controls",
+      "hanley_mcneil_standard_error_at_auc_0_78": 0.060,
+      "approximate_95_percent_interval_width": "plus or minus 0.12",
+      "consequence": "the blind test CANNOT confirm the value 0.7811. It cannot distinguish 0.78 from 0.66 or from 0.90. Any write-up that reports the confirmation AUC without this interval is misleading.",
+      "this_follows_the_standing_convention": "report binomial and sampling error, not seed spread. Seed spread here is about 0.0095, six times smaller than the sampling error, and quoting it alone would be misleading."
+    },
+    "predeclared_success_rule": "the lower bound of the Hanley-McNeil 95 percent interval on the confirmation source AUC must exceed 0.5460, the best orientation-free shortcut baseline measured on validation. Solving that inequality exactly, the observed AUC must exceed 0.6813. For reference the development value 0.7811 would clear it with an interval lower bound of 0.6636.",
+    "arithmetic_correction_made_before_freezing_and_before_any_confirmation_data_was_touched": "an earlier draft of this file said the rule required 'roughly 0.665 or better'. That was wrong: at AUC 0.665 the interval lower bound is 0.5276, which fails. The exact crossing is 0.6813. Corrected before this file was committed, before its hash was recorded and before the confirmation families were materialized, so no criterion was changed in light of any result.",
+    "why_this_rule_and_not_a_point_estimate": "it is the strongest claim the sample size actually supports: that the distilled model beats the best shortcut on families it has never seen. Requiring the point estimate to land near 0.78 would be a test the sample cannot perform.",
+    "predeclared_failure": "an interval lower bound at or below 0.5460 means the family-held-out result did not survive confirmation, and the paper reports that as the outcome."
+  },
+
+  "part_4_validity_checks_that_can_void_the_result": {
+    "shortcut_recomputation": "the orientation-free spelling baselines (logistic, random forest, extra trees) are recomputed on the confirmation rows. Development values were 0.5460, 0.5385, 0.5241. If any exceeds 0.65 on confirmation, the confirmation families carry a shortcut the development families did not, and the blind test is VOID rather than passed or failed.",
+    "overlap_audit": "zero family, source, control or generated-word overlap with train or validation. Any overlap voids the result.",
+    "checkpoint_provenance": "each checkpoint's sha256 is recorded and each must report confirmation_evaluated false BEFORE this run. Any checkpoint that already saw confirmation voids the result.",
+    "certificate_recheck": "every confirmation negative must still pass the exact Alexander-unit and Jones-nonunit recheck, as the development sources did. Any failure removes that source and is reported."
+  },
+
+  "part_5_secondary_metrics_reported_but_not_gated": {
+    "paired_ranking_accuracy": "development value 0.800",
+    "family_level_auc": "development value 1.000 on 3 validation families. On 3 confirmation families this statistic has essentially no resolution and MUST NOT be quoted as evidence. It is reported only for completeness.",
+    "row_level_and_source_pair_level_auc": "reported for completeness; the source level is primary because rows within a source are not independent"
+  },
+
+  "part_6_what_the_paper_claims_regardless_of_outcome": {
+    "tier_1_only": "the strongest positive claim available is Tier 1 approximation plus the exactness ladder. The project does NOT claim Tier 2 recovery: the YBE gate failed on converged fraction, and its success case was predeclared as weakly informative because the constrained variety at k=2 is effectively one gauge orbit.",
+    "the_central_argument": "three results in one line. Soft constraints cannot fit the target even with 100,000 answers in front of the model, because approximate relations put the model on the free group where the target is not a function of the input. Exact parametrization reaches machine precision with one or two parameters. And searching for that same exact structure by gradient descent converges only half the time, stalling at a genuine spurious minimum. The middle result is the fix; the third is what makes the claim non-obvious.",
+    "limitations_stated_up_front": [
+      "the confirmation blind test is underpowered at 30 against 30 and cannot confirm a point estimate",
+      "LKB faithfulness is a theorem about the symbolic representation; the executed numeric specialization validates formulas and fidelity, not injectivity",
+      "the certificate search produces real proofs but demonstrates no benefit from learning, because the random-scramble benchmark has no headroom",
+      "Burau at n=4 was proved faithful in July 2026 (arXiv 2607.05283), which closes the kernel search in burau/ and summer/ as answered rather than inconclusive"
+    ]
+  },
+
+  "part_7_execution_discipline": {
+    "the_blind_test_runs_exactly_once": true,
+    "interlocks": [
+      "the harness refuses to run unless the sha256 of THIS file matches the value recorded at freeze time",
+      "the harness refuses to run unless an explicit acknowledgement flag is passed",
+      "the harness refuses to run a second time if a prior confirmation record exists",
+      "the harness writes a tamper-evident record that the single shot has been taken"
+    ],
+    "if_the_run_crashes_midway": "a crash before any confirmation metric is computed does not consume the shot, and the harness records that explicitly. A crash after any metric is computed DOES consume it.",
+    "no_tuning_after_seeing_the_result": "no threshold, seed, ensemble weight or view-selection parameter may be changed after the confirmation number is seen. If something is found to be wrong, the correct action is to report the blind test as void and say why."
+  }
+}

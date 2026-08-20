@@ -1,0 +1,52 @@
+{
+  "divisibility": {
+    "failures": [],
+    "failure_count": 0,
+    "cases": 111920
+  },
+  "reference_crosscheck": {
+    "failures": [],
+    "failure_count": 0,
+    "compared": 200,
+    "skipped_over_budget": 0
+  },
+  "group_consistency": {
+    "failures": [],
+    "failure_count": 0,
+    "knot_groups": 22
+  },
+  "splits": {
+    "rows": {
+      "val": 67544,
+      "train": 42444,
+      "test": 1932
+    },
+    "row_fractions": {
+      "val": 0.6035,
+      "train": 0.3792,
+      "test": 0.0173
+    },
+    "knot_groups": {
+      "train": 14,
+      "val": 4,
+      "test": 4
+    },
+    "val_frac": 0.2,
+    "test_frac": 0.2,
+    "seed": 42,
+    "balance_problems": [
+      "val: asked for 20% of rows, got 60.4%",
+      "test: asked for 20% of rows, got 1.7%"
+    ],
+    "written": false,
+    "error": "group-level split produced unusable row shares; the corpus has too few and too unequal knot groups"
+  },
+  "summary": {
+    "labels": 111920,
+    "total_failures": 1,
+    "label_gate_passed": true,
+    "gate_passed": false,
+    "splits_written": false,
+    "elapsed_seconds": 5.4
+  }
+}

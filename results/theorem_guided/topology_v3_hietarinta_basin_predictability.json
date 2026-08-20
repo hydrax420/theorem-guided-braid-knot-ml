@@ -1,0 +1,111 @@
+{
+  "protocol": "topology_unknot_v3_hietarinta_basin_predictability_v1",
+  "question": "Is the Yang-Baxter solution basin predictable from the initialisation? If so, a learned sampler could enrich for rare Hietarinta classes instead of the 82 percent trivial basin.",
+  "why_this_candidate": "first candidate meeting both conditions of the headroom criterion: a large decision space (34 real initialisation parameters) and no dominant simple rule known in advance.",
+  "predeclared_criterion": {
+    "metric": "cross-validated ROC-AUC from initialisation to basin outcome",
+    "threshold": 0.6,
+    "rationale": "at 0.5 the initialisation carries no signal and rejection sampling cannot beat plain random restarts, so no policy should be built",
+    "stated_before_fitting": true
+  },
+  "data": {
+    "source": "runs/topology_v3_hietarinta_ybe_1024.json",
+    "restarts": 1024,
+    "no_new_optimisation_required": true,
+    "initialisations_regenerated_from_seed": 271828,
+    "regeneration_verified": "re-ran the Adam phase and matched the published endpoints exactly, max abs diff 0.0"
+  },
+  "outcome_base_rates": {
+    "scalar_identity": 0.8193,
+    "H2,1": 0.1074,
+    "H2,2": 0.0283,
+    "H0,2": 0.0156,
+    "H1,2": 0.0107,
+    "H1,1": 0.0078,
+    "unclassified_nontrivial": 0.0107,
+    "rare_three_H02_H11_H12": 0.0342,
+    "two_two_branch": 0.0625
+  },
+  "predictability": {
+    "rare_three": {
+      "auc": 0.602,
+      "ci95": [
+        0.501,
+        0.702
+      ],
+      "n_positive": 35,
+      "verdict": "NOT ESTABLISHED; the interval lower bound sits on chance and the enrichment curve is non-monotone, both symptoms of 35 positives"
+    },
+    "two_two_branch": {
+      "auc": 0.681,
+      "ci95": [
+        0.607,
+        0.756
+      ],
+      "n_positive": 64,
+      "verdict": "real but modest; clears the predeclared 0.60"
+    }
+  },
+  "feature_ablation": {
+    "raw_initialisation_coordinates_34": 0.529,
+    "gauge_invariants_19": 0.686,
+    "note": "the raw coordinates carry almost nothing while gauge invariants of the initial operator carry the signal, which is what a gauge-invariant loss predicts"
+  },
+  "single_feature_check": {
+    "best_single_feature": "|det R0|, identically exp(Re tr A0)",
+    "auc": 0.653,
+    "multivariate_auc": 0.681,
+    "fraction_of_signal_captured": 0.96,
+    "verified": "|det expm(A)| equals exp(Re tr A) to 2.5e-15"
+  },
+  "the_rule": {
+    "statement": "sample initialisations with larger Re tr(A0)",
+    "quartiles_of_Re_tr_A0": [
+      {
+        "range": [
+          -3.5,
+          -0.64
+        ],
+        "two_two_yield": 0.0195,
+        "lift": 0.31,
+        "rare_three_yield": 0.0078
+      },
+      {
+        "range": [
+          -0.64,
+          0.03
+        ],
+        "two_two_yield": 0.0469,
+        "lift": 0.75,
+        "rare_three_yield": 0.0312
+      },
+      {
+        "range": [
+          0.03,
+          0.79
+        ],
+        "two_two_yield": 0.0898,
+        "lift": 1.44,
+        "rare_three_yield": 0.043
+      },
+      {
+        "range": [
+          0.79,
+          3.24
+        ],
+        "two_two_yield": 0.0938,
+        "lift": 1.5,
+        "rare_three_yield": 0.0547
+      }
+    ],
+    "top_vs_bottom_quartile_ratio": 4.8
+  },
+  "enrichment_from_a_learned_screen": {
+    "keep_top_10_percent": 2.04,
+    "keep_top_20_percent": 2.04,
+    "keep_top_50_percent": 1.5,
+    "note": "out-of-fold, so not optimistic"
+  },
+  "verdict": "null_for_a_learned_policy",
+  "conclusion": "The basin is predictable from the initialisation, which is the first time in this project that a residual decision showed real signal. But a single scalar already present in the initialisation, Re tr(A0), captures 96 percent of it, and the practical rule is to sample initialisations with larger trace. The rare-three target the study set out to enrich is not separately established at n=35. This is the fourth consecutive case where enforcing the theorem left a residual decision that a one-line rule handles."
+}

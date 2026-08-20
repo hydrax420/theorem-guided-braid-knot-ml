@@ -1,0 +1,26 @@
+# MatrixNet — pinned runtime dependencies.
+#
+# Install:
+#   pip install -r requirements.txt
+#
+# These versions are the ones the project was developed and last-tested
+# against. Bumping minor versions of torch or numpy is usually safe;
+# scikit-learn changes its zero-division API between minors so leave that
+# alone unless you re-run all eval scripts.
+
+# --- core numerical / DL ---
+numpy>=1.24,<3.0
+torch>=2.1,<3.0
+scikit-learn>=1.3,<2.0
+
+# --- data ---
+pandas>=2.0,<3.0
+sympy>=1.12,<2.0
+
+# --- plotting and notebooks ---
+matplotlib>=3.7,<4.0
+ipykernel>=6.25,<7.0
+jupyter>=1.0,<2.0
+
+# --- testing (dev) ---
+pytest>=7.4,<9.0

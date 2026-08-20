@@ -1,0 +1,56 @@
+{
+  "protocol": "topology_unknot_v3_burau_parameter_recovery_v1",
+  "predeclared_date": "2026-08-06",
+  "predeclared_before_any_training_run": true,
+
+  "question": "With the braid relations exact by construction, does gradient descent starting from a random parameter recover the exact representation from real invariant data?",
+
+  "why_this_experiment_exists": {
+    "gap_it_closes": "The exact representation ladder never trains. Reference and model receive the same parameter from the same config and the runner evaluates under torch.no_grad, so the declared learnable parameters are never fitted. The ladder is an implementation-agreement test between independent derivations, not a learning result.",
+    "consequence_for_the_paper": "The sharpest available contrast, one parameter reaching VE 1.0 where 13,634 parameters reach 0.066, is not like-for-like: the one parameter was supplied rather than learned, and it predicted its own representation's matrix entries rather than a real invariant. This experiment makes the comparison fair in both respects.",
+    "what_a_pass_would_license": "the claim that algebraic structure fixed by the parametrization turns an unlearnable problem into a one-parameter fit"
+  },
+
+  "design": {
+    "model": "reduced Burau over B_n with a single learnable real parameter theta, q = exp(i theta); braid relation and far commutation are identities in the parametrization and hold at every theta",
+    "readout": "|det(I - rho_theta(beta))|",
+    "target": "|Delta_K(t)| * |1 + t + ... + t^(n-1)| at t = exp(i theta_star), where Delta_K is the unit-normalized Alexander polynomial",
+    "why_the_denominator_sits_on_the_target_side": "the factor 1 + t + ... + t^(n-1) depends only on the braid index and theta, never on the word. Putting it on the target removes all division from the model, so the search cannot fall into the singularity at a root of unity.",
+    "target_source": "markov_equivalence/comparison/invariants.py::alexander_fingerprint, a SymPy computation over Q(T) returning unit-normalized integer coefficients. This is a symbolic code path, independent of the numeric Torch model under test.",
+    "theta_star": 1.9,
+    "why_1_9": "chosen on two criteria measured before any training. The denominator stays at least 0.353 away from zero for every braid index 2..9, and the spread of |Delta| across knots is highest at 0.730 relative standard deviation. theta near 0 was rejected because Delta(1) = +/-1 for every knot, which makes the target nearly constant and the fit vacuous. theta = 0.7, the ladder's value, was rejected because the denominator falls to 0.025 at n = 9.",
+    "braid_indices": "B3 to B7",
+    "why_not_B8_B9": "the symbolic Alexander computation is the bottleneck and grows quickly with index and length; the recovery question does not depend on index coverage, and the ladder already carries the scale evidence"
+  },
+
+  "stage_a_recovery": {
+    "initializations": 40,
+    "initial_theta_distribution": "uniform on (0.15, 3.0), rejecting any draw within 0.30 of theta_star so that no run starts near the answer",
+    "optimizer": "Adam on the single parameter, then a fine refinement pass",
+    "convergence_criterion_absolute_theta_error": 1e-06,
+    "predeclared_expectation_recovery_fraction_at_least": 0.50,
+    "rationale": "the loss is smooth in one variable but |Delta(exp(i theta))| is oscillatory in theta, so distinct basins are expected and some initializations should settle in the wrong one. A fraction near 1.0 would indicate a unimodal landscape; a fraction near 0 would mean the target does not identify theta at all.",
+    "known_symmetry_declared_in_advance": "theta and -theta give identical targets because the Alexander coefficients are real, so recovery is only ever claimed up to sign and |theta| is compared."
+  },
+
+  "stage_b_fidelity_after_recovery": {
+    "criterion": "for runs that recover theta, the readout must match the independent symbolic target on FRESH knots to high precision",
+    "predeclared_variance_explained_exclusive": 0.99,
+    "predeclared_maximum_relative_error": 1e-06,
+    "why_1e-6_and_not_1e-9": "the target passes through a SymPy evaluation and a float64 determinant of a length-L product; this tolerance is set before seeing any result and is looser than the ladder's because two different numeric paths are being compared, not one formula against itself"
+  },
+
+  "what_would_count_as_a_null_result": {
+    "null": "recovery fraction at or near zero, meaning invariant data does not identify the representation parameter even when the algebra is exact. That would remove the fair version of the headline contrast and must be reported as such.",
+    "weak_success": "recovery from essentially every initialization, which would mean the landscape is unimodal and the result is a statement about a one-dimensional fit rather than about learning. Still fair to report, but it must be described in those words.",
+    "informative_success": "a recovery fraction strictly between, with the failures landing in identifiable wrong basins, which would show the target identifies theta but not globally"
+  },
+
+  "standing_conventions_applied": [
+    "outcomes predeclared in writing before the gate runs",
+    "the target implementation is independent of the model implementation",
+    "fresh evaluation knots with zero overlap with the fitting set",
+    "sampling error reported, not seed spread alone",
+    "unimplemented work is never presented as a completed result"
+  ]
+}

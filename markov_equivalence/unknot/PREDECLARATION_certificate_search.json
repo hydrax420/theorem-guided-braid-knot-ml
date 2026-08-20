@@ -1,0 +1,84 @@
+{
+  "protocol": "unknot_value_guided_certificate_search_v1",
+  "predeclared_date": "2026-08-05",
+  "predeclared_before_any_training_or_search_run": true,
+
+  "question": "Can a learned value function over the Markov move graph drive a search that returns mechanically verified unknotting certificates on states where breadth-first search fails within the same budget?",
+
+  "why_this_matters": "A returned path is a proof. It is replayed move by move by verify_certificate, which is independent of whatever produced it, so a valid certificate is valid regardless of how good or bad the value function is. This removes the project's first stated limitation: unlike a learned probability, a certificate does not need to be trusted.",
+
+  "premise_correction_made_before_any_run": {
+    "the_plan_said": "ground truth is free: generate unknots by k random moves; the value function should recover k",
+    "measured_before_predeclaring": "k is an UPPER BOUND on the true distance, and often a loose one. Bounded BFS on scrambles of known k returns true distances well below k: k=4 scrambles gave true distances including 1, 1, 2, 2; k=6 scrambles gave 2 and 4; k=7 scrambles gave 2, 3, 5. Random move sequences partially undo themselves.",
+    "consequence": "training a value function to recover k would fit a systematically biased target, not distance-to-trivial. Recovering k is therefore NOT adopted as the success criterion.",
+    "what_is_done_instead": "k is used only as a generation parameter. Label noise is measured explicitly against BFS-exact distances wherever BFS is feasible, and the value function is evaluated by SEARCH PERFORMANCE rather than by label recovery."
+  },
+
+  "amendments": [
+    {
+      "date": "2026-08-05",
+      "amends": "premise_correction_made_before_any_run",
+      "what_changed": "the original correction was based on a 12-instance probe and overstated the case. A stratified 320-instance measurement partially walks it back.",
+      "refined_measurement": {
+        "k=3": "70 percent exact", "k=4": "94 percent exact",
+        "k=5": "100 percent exact", "k=6": "75 percent exact",
+        "k=7": "0 percent exact, mean gap 1.58",
+        "k=8": "0 percent exact, mean gap 2.17",
+        "k=9 and k=10": "0 percent exact, mean gap 3.0 and 4.0"
+      },
+      "honest_reading": "k is a GOOD label for small scrambles and degrades as k grows. The blanket claim that k is 'often a loose upper bound' was too strong for k <= 6.",
+      "direction_of_the_selection_bias": "the high-k rows OVERSTATE the gap. Bounded BFS at max_depth 6 can only measure instances whose true distance is at most 6, so at k=10 every measurable instance has gap at least 4 while the small-gap instances are invisible. BFS solve rate falls from 1.00 at k=3 to 0.03 at k=10, so the high-k rows rest on 1 to 12 instances and should not be read as precise.",
+      "what_does_not_change": "the decision to judge the value function by search performance rather than by label recovery. That holds regardless of how tight k is, and the search-performance result did not depend on it.",
+      "separately_confirmed": "negative gaps are real and explained: 'conjugate' has no single-move inverse (verified 0/12, while every other move kind is one-move reversible in all cases tested), so the distance back can exceed the number of generating moves."
+    }
+  ],
+
+  "move_grammar": {
+    "source": "markov_equivalence/unknot/path_search.py, unchanged",
+    "kinds": ["free_cancel", "free_insert", "braid_relation", "far_commute",
+              "cyclic", "conjugate", "stabilize", "destabilize"],
+    "soundness_note": "every move is closure-preserving, so ANY returned path is a valid certificate. Restricting which moves the search explores can only affect completeness, never soundness. No restriction adopted here can produce a false certificate.",
+    "measured_branching_factor": "15 to 44 with expansions enabled at word length 2 to 10, growing with word length; 2 to 4 with expansions disabled"
+  },
+
+  "stage_1_label_noise_calibration": {
+    "purpose": "quantify how far k sits above the true distance, so the rest of the study is interpreted correctly",
+    "method": "scrambles of known k, exact bounded BFS for the true distance wherever it terminates within the state cap",
+    "reported": ["distribution of k minus true distance", "fraction where k equals the true distance", "BFS solve rate and median states explored by k"],
+    "gated": false,
+    "reason_not_gated": "this is a measurement of the benchmark itself, not of any method"
+  },
+
+  "stage_2_value_function": {
+    "target": "BFS-exact distance where available, otherwise the shortest generation length observed for that state",
+    "declared_limitation": "the target is an upper bound on true distance for the long tail, so the value function is a heuristic and is never claimed to be admissible",
+    "architecture": "token embedding over signed generators plus a small transformer encoder, mean pooled, with word length, strand count and writhe as auxiliary inputs",
+    "gated": false,
+    "reason_not_gated": "regression quality is diagnostic only; the value function is judged by what the search does with it"
+  },
+
+  "stage_3_search_gate": {
+    "comparison": "value-guided best-first search versus three non-learned baselines at an EQUAL state-expansion budget: breadth-first search, a length-greedy heuristic, and uniform-random exploration",
+    "test_set": "fresh scrambles with zero overlap with training, state-stream sha256 logged",
+    "primary_criterion": "value-guided search solves strictly more fresh instances than every non-learned baseline at equal budget",
+    "predeclared_expectation_value_guided_solve_rate_at_least": 0.60,
+    "predeclared_expectation_bfs_solve_rate_at_most": 0.35,
+    "predeclared_expectation_margin_over_best_baseline_at_least": 0.15,
+    "every_returned_certificate_must_verify": true,
+    "certificates_that_fail_verify_certificate_are_counted_as_failures": true
+  },
+
+  "what_would_count_as_a_null_result": {
+    "null": "value-guided search matches or trails the length-greedy baseline, which would mean the learned value adds nothing over the obvious heuristic that shorter words are closer to trivial",
+    "weak_success": "value-guided search beats BFS but not length-greedy; that is a statement about BFS's branching factor, not about learning, and must be written up as such",
+    "informative_success": "value-guided search beats length-greedy by a clear margin on instances where word length alone is uninformative, for example scrambles whose shortest path must first LENGTHEN the word before it can shorten it"
+  },
+
+  "standing_conventions_applied": [
+    "outcomes predeclared in writing before the gate runs",
+    "certificate verification is independent of the search that produced it",
+    "fresh test instances, zero overlap with training, stream hash logged",
+    "non-learned baselines reported at equal budget",
+    "unimplemented work is never presented as a completed result"
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "protocol": "topology_unknot_v3_prejones_family_replication_v1",
+  "configuration": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "data_sha256": "e0de728db920ffc4f71539cc8f2ca26499bff6c1e98a3b36a1f73572097128a7"
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "best_epoch": 3,
+      "validation_gate_passed": true,
+      "validation": {
+        "threshold": 0.49229246377944946,
+        "row_level": {
+          "accuracy": 0.65,
+          "f1": 0.6379310344827587,
+          "auc": 0.7063194444444445,
+          "paired_ranking_accuracy": 0.7333333333333333,
+          "threshold": 0.49229246377944946,
+          "n": 240
+        },
+        "source_pair_aggregated": {
+          "accuracy": 0.7,
+          "f1": 0.6666666666666666,
+          "auc": 0.7633333333333333,
+          "paired_ranking_accuracy": 0.7333333333333333,
+          "threshold": 0.49229246377944946,
+          "n": 60
+        },
+        "source_aggregated": {
+          "accuracy": 0.7,
+          "f1": 0.6666666666666666,
+          "auc": 0.7633333333333333,
+          "threshold": 0.49229246377944946,
+          "n": 60
+        },
+        "family_aggregated": {
+          "accuracy": 0.8333333333333334,
+          "f1": 0.8,
+          "auc": 1.0,
+          "paired_ranking_accuracy": 1.0,
+          "threshold": 0.49229246377944946,
+          "n": 6
+        }
+      },
+      "checkpoint": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_prejones_family_distilled_tuned_seed42.pt"
+    },
+    {
+      "seed": 43,
+      "best_epoch": 30,
+      "validation_gate_passed": true,
+      "validation": {
+        "threshold": 0.5005144961178303,
+        "row_level": {
+          "accuracy": 0.6458333333333334,
+          "f1": 0.6931407942238267,
+          "auc": 0.7197222222222222,
+          "paired_ranking_accuracy": 0.7083333333333334,
+          "threshold": 0.5005144961178303,
+          "n": 240
+        },
+        "source_pair_aggregated": {
+          "accuracy": 0.7333333333333333,
+          "f1": 0.7714285714285715,
+          "auc": 0.7844444444444445,
+          "paired_ranking_accuracy": 0.8,
+          "threshold": 0.5005144961178303,
+          "n": 60
+        },
+        "source_aggregated": {
+          "accuracy": 0.7333333333333333,
+          "f1": 0.7714285714285715,
+          "auc": 0.7844444444444445,
+          "threshold": 0.5005144961178303,
+          "n": 60
+        },
+        "family_aggregated": {
+          "accuracy": 0.6666666666666666,
+          "f1": 0.75,
+          "auc": 1.0,
+          "paired_ranking_accuracy": 1.0,
+          "threshold": 0.5005144961178303,
+          "n": 6
+        }
+      },
+      "checkpoint": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_prejones_family_distilled_tuned_seed43.pt"
+    },
+    {
+      "seed": 44,
+      "best_epoch": 8,
+      "validation_gate_passed": true,
+      "validation": {
+        "threshold": 0.5192529261112213,
+        "row_level": {
+          "accuracy": 0.6375,
+          "f1": 0.6419753086419753,
+          "auc": 0.696388888888889,
+          "paired_ranking_accuracy": 0.7166666666666667,
+          "threshold": 0.5192529261112213,
+          "n": 240
+        },
+        "source_pair_aggregated": {
+          "accuracy": 0.7166666666666667,
+          "f1": 0.7213114754098361,
+          "auc": 0.7655555555555555,
+          "paired_ranking_accuracy": 0.7666666666666667,
+          "threshold": 0.5192529261112213,
+          "n": 60
+        },
+        "source_aggregated": {
+          "accuracy": 0.7166666666666667,
+          "f1": 0.7213114754098361,
+          "auc": 0.7655555555555555,
+          "threshold": 0.5192529261112213,
+          "n": 60
+        },
+        "family_aggregated": {
+          "accuracy": 1.0,
+          "f1": 1.0,
+          "auc": 1.0,
+          "paired_ranking_accuracy": 1.0,
+          "threshold": 0.5192529261112213,
+          "n": 6
+        }
+      },
+      "checkpoint": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_prejones_family_distilled_tuned_seed44.pt"
+    }
+  ],
+  "aggregate": {
+    "row_level": {
+      "accuracy": {
+        "mean": 0.6444444444444445,
+        "standard_deviation": 0.005196746370519394,
+        "minimum": 0.6375,
+        "maximum": 0.65
+      },
+      "f1": {
+        "mean": 0.6576823791161869,
+        "standard_deviation": 0.025127188990255168,
+        "minimum": 0.6379310344827587,
+        "maximum": 0.6931407942238267
+      },
+      "auc": {
+        "mean": 0.7074768518518519,
+        "standard_deviation": 0.009560885769326002,
+        "minimum": 0.696388888888889,
+        "maximum": 0.7197222222222222
+      },
+      "paired_ranking_accuracy": {
+        "mean": 0.7194444444444444,
+        "standard_deviation": 0.010393492741038691,
+        "minimum": 0.7083333333333334,
+        "maximum": 0.7333333333333333
+      }
+    },
+    "source_pair_aggregated": {
+      "accuracy": {
+        "mean": 0.7166666666666667,
+        "standard_deviation": 0.01360827634879543,
+        "minimum": 0.7,
+        "maximum": 0.7333333333333333
+      },
+      "f1": {
+        "mean": 0.7198022378350247,
+        "standard_deviation": 0.042782181032750236,
+        "minimum": 0.6666666666666666,
+        "maximum": 0.7714285714285715
+      },
+      "auc": {
+        "mean": 0.7711111111111112,
+        "standard_deviation": 0.0094716384092922,
+        "minimum": 0.7633333333333333,
+        "maximum": 0.7844444444444445
+      },
+      "paired_ranking_accuracy": {
+        "mean": 0.7666666666666666,
+        "standard_deviation": 0.027216552697590907,
+        "minimum": 0.7333333333333333,
+        "maximum": 0.8
+      }
+    },
+    "source_aggregated": {
+      "accuracy": {
+        "mean": 0.7166666666666667,
+        "standard_deviation": 0.01360827634879543,
+        "minimum": 0.7,
+        "maximum": 0.7333333333333333
+      },
+      "f1": {
+        "mean": 0.7198022378350247,
+        "standard_deviation": 0.042782181032750236,
+        "minimum": 0.6666666666666666,
+        "maximum": 0.7714285714285715
+      },
+      "auc": {
+        "mean": 0.7711111111111112,
+        "standard_deviation": 0.0094716384092922,
+        "minimum": 0.7633333333333333,
+        "maximum": 0.7844444444444445
+      }
+    },
+    "family_aggregated": {
+      "accuracy": {
+        "mean": 0.8333333333333334,
+        "standard_deviation": 0.13608276348795434,
+        "minimum": 0.6666666666666666,
+        "maximum": 1.0
+      },
+      "f1": {
+        "mean": 0.85,
+        "standard_deviation": 0.10801234497346433,
+        "minimum": 0.75,
+        "maximum": 1.0
+      },
+      "auc": {
+        "mean": 1.0,
+        "standard_deviation": 0.0,
+        "minimum": 1.0,
+        "maximum": 1.0
+      },
+      "paired_ranking_accuracy": {
+        "mean": 1.0,
+        "standard_deviation": 0.0,
+        "minimum": 1.0,
+        "maximum": 1.0
+      }
+    }
+  },
+  "replication_gate": {
+    "passed": true,
+    "checks": {
+      "three_unique_seeds": true,
+      "same_frozen_development_data": true,
+      "all_validation_gates_passed": true,
+      "confirmation_never_materialized_or_evaluated": true,
+      "jones_never_used_as_deployment_input": true
+    }
+  },
+  "confirmation_status": "not_materialized_not_loaded_not_evaluated",
+  "test_status": "no_test_split_created",
+  "centered_logit_ensemble": {
+    "source_aggregated": {
+      "accuracy": 0.6666666666666666,
+      "f1": 0.696969696969697,
+      "auc": 0.7811111111111111,
+      "threshold": 0.5,
+      "n": 60
+    },
+    "source_pair_aggregated": {
+      "accuracy": 0.6666666666666666,
+      "f1": 0.696969696969697,
+      "auc": 0.7811111111111111,
+      "paired_ranking_accuracy": 0.8,
+      "threshold": 0.5,
+      "n": 60
+    },
+    "family_aggregated": {
+      "accuracy": 0.8333333333333334,
+      "f1": 0.8571428571428571,
+      "auc": 1.0,
+      "paired_ranking_accuracy": 1.0,
+      "threshold": 0.5,
+      "n": 6
+    },
+    "row_level": {
+      "accuracy": 0.6541666666666667,
+      "f1": 0.6819923371647509,
+      "auc": 0.7178472222222222,
+      "paired_ranking_accuracy": 0.725,
+      "threshold": 0.5,
+      "n": 240
+    },
+    "views_per_source_label": 4,
+    "centering": "subtract_each_validation_threshold_logit"
+  },
+  "source_reports": [
+    "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_prejones_family_distilled_tuned_seed42.json",
+    "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_prejones_family_distilled_tuned_seed43.json",
+    "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_prejones_family_distilled_tuned_seed44.json"
+  ]
+}

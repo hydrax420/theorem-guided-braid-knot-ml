@@ -1,0 +1,3210 @@
+{
+  "protocol": "topology_unknot_v3_jones_student_fidelity_100k_v2",
+  "configuration": {
+    "examples": 100000,
+    "seed": 20260804,
+    "minimum_length": 5,
+    "maximum_length": 60,
+    "maximum_strands": 9,
+    "batch_size": 512,
+    "teacher_workers": 4,
+    "points": [
+      0.65,
+      0.8,
+      1.25,
+      1.5
+    ],
+    "device": "cpu",
+    "length_buckets": [
+      "05-14",
+      "15-24",
+      "25-34",
+      "35-44",
+      "45-52",
+      "53-60"
+    ],
+    "checkpoint": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_jones_distill_seed42.pt",
+    "checkpoint_sha256": "711dc5c4289b678da6ef9990bf0eb14e565046c7ef7e190d7235b152c96debaa",
+    "corpus": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_jones_distill_seed42_corpus.json",
+    "corpus_sha256": "ed052e6e949d44828f8cb4efa9884b4f88165811c70d9d4686b3a908fd870b34"
+  },
+  "freshness_audit": {
+    "distillation_words_excluded": 20000,
+    "exact_distillation_word_overlap": 0,
+    "fresh_unique_words": 100000,
+    "fresh_duplicate_rejections": 1564,
+    "distillation_overlap_rejections": 1611,
+    "generation_attempts": 103175,
+    "ordered_word_stream_sha256": "41b8d73897d4e2de94db2bd990850c6b72e8b79049f801cb4b0a3a5243a03bf6"
+  },
+  "checkpoint_contract": {
+    "protocol": "topology_unknot_v3_jones_distillation_v1",
+    "validation_gate_passed": true,
+    "unknot_test_evaluated": false,
+    "jones_used_at_deployment_inference": false,
+    "selected_training_examples": 8000
+  },
+  "timing": {
+    "wall_seconds": 340.0002587081399,
+    "exact_teacher_seconds": 322.16665628692135,
+    "student_forward_seconds": 9.515902213053778,
+    "examples_per_wall_second": 294.11742326302505
+  },
+  "global": {
+    "examples": 100000,
+    "standardized_mse": 1.0138637465138318,
+    "standardized_rmse": 1.006908012935557,
+    "standardized_mae": 0.7089468472350833,
+    "relative_to_saved_training_mean_baseline": 0.9340519040952767,
+    "variance_explained_vs_saved_training_mean": 0.06594809590472328,
+    "mean_channel_pearson_correlation": 0.2535458263963207,
+    "mean_channel_local_r_squared": 0.06526347985252706,
+    "sign_agreement": 0.49224,
+    "maximum_absolute_standardized_error": 6.676211088314866,
+    "channels": [
+      {
+        "point": 0.65,
+        "standardized_mse": 1.0364564559192828,
+        "standardized_rmse": 1.0180650548561634,
+        "standardized_mae": 0.7352127725489603,
+        "pearson_correlation": 0.2011096708834109,
+        "local_r_squared": 0.03951663061686206,
+        "teacher_standard_deviation": 1.0387968063038864
+      },
+      {
+        "point": 0.8,
+        "standardized_mse": 1.0070795310250733,
+        "standardized_rmse": 1.0035335226214783,
+        "standardized_mae": 0.7256379026102999,
+        "pearson_correlation": 0.22201286931733172,
+        "local_r_squared": 0.048103828811521976,
+        "teacher_standard_deviation": 1.0285776765850967
+      },
+      {
+        "point": 1.25,
+        "standardized_mse": 0.9899811948055128,
+        "standardized_rmse": 0.9949779870959522,
+        "standardized_mae": 0.6805225697750449,
+        "pearson_correlation": 0.3099574971528288,
+        "local_r_squared": 0.09525700824485162,
+        "teacher_standard_deviation": 1.0460461820029974
+      },
+      {
+        "point": 1.5,
+        "standardized_mse": 1.021937804305458,
+        "standardized_rmse": 1.0109093947063001,
+        "standardized_mae": 0.694414144006028,
+        "pearson_correlation": 0.28110326823171133,
+        "local_r_squared": 0.0781764517368726,
+        "teacher_standard_deviation": 1.0529029283240727
+      }
+    ]
+  },
+  "by_length": {
+    "05-14": {
+      "examples": 10838,
+      "standardized_mse": 0.15403453522561128,
+      "standardized_rmse": 0.39247233689218314,
+      "standardized_mae": 0.26414305469854066,
+      "relative_to_saved_training_mean_baseline": 0.7958987668014844,
+      "variance_explained_vs_saved_training_mean": 0.20410123319851559,
+      "mean_channel_pearson_correlation": 0.37364001571238675,
+      "mean_channel_local_r_squared": 0.12967724169739792,
+      "sign_agreement": 0.48406071230854403,
+      "maximum_absolute_standardized_error": 3.0059066741526608,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.15458616466664382,
+          "standardized_rmse": 0.39317447102608766,
+          "standardized_mae": 0.27878506996124064,
+          "pearson_correlation": 0.27314279846976103,
+          "local_r_squared": 0.07302264846111173,
+          "teacher_standard_deviation": 0.40836710329628834
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.16347879831569723,
+          "standardized_rmse": 0.4043251146239833,
+          "standardized_mae": 0.30385705461340085,
+          "pearson_correlation": 0.2975075717931821,
+          "local_r_squared": 0.08783243281848785,
+          "teacher_standard_deviation": 0.42334399623361924
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.1499159783369771,
+          "standardized_rmse": 0.38718984792602334,
+          "standardized_mae": 0.24389838482823348,
+          "pearson_correlation": 0.47718559763170665,
+          "local_r_squared": 0.2042956487481744,
+          "teacher_standard_deviation": 0.43405832997666177
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.148157199583127,
+          "standardized_rmse": 0.384911937439107,
+          "standardized_mae": 0.23003170939128764,
+          "pearson_correlation": 0.4467240949548971,
+          "local_r_squared": 0.15355823676181768,
+          "teacher_standard_deviation": 0.4183722191191218
+        }
+      ]
+    },
+    "15-24": {
+      "examples": 17360,
+      "standardized_mse": 0.3841654888019118,
+      "standardized_rmse": 0.6198108492128157,
+      "standardized_mae": 0.4412012030478878,
+      "relative_to_saved_training_mean_baseline": 0.9050773367641101,
+      "variance_explained_vs_saved_training_mean": 0.09492266323588994,
+      "mean_channel_pearson_correlation": 0.3113247495313319,
+      "mean_channel_local_r_squared": 0.09220872472697877,
+      "sign_agreement": 0.4798963133640553,
+      "maximum_absolute_standardized_error": 4.598118064760306,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.3944141015588215,
+          "standardized_rmse": 0.628023965751962,
+          "standardized_mae": 0.4607090085846707,
+          "pearson_correlation": 0.21999415166570113,
+          "local_r_squared": 0.040735351667782194,
+          "teacher_standard_deviation": 0.6412199074602009
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.40583305699425626,
+          "standardized_rmse": 0.6370502782310484,
+          "standardized_mae": 0.47571092594842085,
+          "pearson_correlation": 0.24046693588233808,
+          "local_r_squared": 0.05206716859764615,
+          "teacher_standard_deviation": 0.6543120630444209
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.3704476677934546,
+          "standardized_rmse": 0.6086441224504305,
+          "standardized_mae": 0.4183652316370174,
+          "pearson_correlation": 0.40710564832653073,
+          "local_r_squared": 0.1529442862799525,
+          "teacher_standard_deviation": 0.6613135851075136
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.3659671288611148,
+          "standardized_rmse": 0.6049521707218801,
+          "standardized_mae": 0.41001964602144236,
+          "pearson_correlation": 0.37773226225075746,
+          "local_r_squared": 0.12308809236253426,
+          "teacher_standard_deviation": 0.6460156747267173
+        }
+      ]
+    },
+    "25-34": {
+      "examples": 18859,
+      "standardized_mse": 0.7062296507721302,
+      "standardized_rmse": 0.8403747085509714,
+      "standardized_mae": 0.6148880662967597,
+      "relative_to_saved_training_mean_baseline": 0.9209764163178533,
+      "variance_explained_vs_saved_training_mean": 0.07902358368214668,
+      "mean_channel_pearson_correlation": 0.278428334385766,
+      "mean_channel_local_r_squared": 0.07785812845482301,
+      "sign_agreement": 0.48798981918447426,
+      "maximum_absolute_standardized_error": 4.726119432878085,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.7061744681148442,
+          "standardized_rmse": 0.8403418757356105,
+          "standardized_mae": 0.6283631042245796,
+          "pearson_correlation": 0.21599399070468958,
+          "local_r_squared": 0.04462548337369088,
+          "teacher_standard_deviation": 0.8597440508376228
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.702948359353587,
+          "standardized_rmse": 0.8384201568149391,
+          "standardized_mae": 0.6288668826022056,
+          "pearson_correlation": 0.2350386000703369,
+          "local_r_squared": 0.05246000926903138,
+          "teacher_standard_deviation": 0.8613168365599815
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.7049218132696408,
+          "standardized_rmse": 0.8395962203759857,
+          "standardized_mae": 0.5993840760178073,
+          "pearson_correlation": 0.3444040129290391,
+          "local_r_squared": 0.11585332472380894,
+          "teacher_standard_deviation": 0.892911293151028
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.7108739623504486,
+          "standardized_rmse": 0.8431334190686837,
+          "standardized_mae": 0.6029382023424462,
+          "pearson_correlation": 0.31827673383899846,
+          "local_r_squared": 0.09849369645276085,
+          "teacher_standard_deviation": 0.8879978612634561
+        }
+      ]
+    },
+    "35-44": {
+      "examples": 19551,
+      "standardized_mse": 1.1015122910838842,
+      "standardized_rmse": 1.0495295570320466,
+      "standardized_mae": 0.7828100994160738,
+      "relative_to_saved_training_mean_baseline": 0.935884278908074,
+      "variance_explained_vs_saved_training_mean": 0.06411572109192598,
+      "mean_channel_pearson_correlation": 0.2496021390574567,
+      "mean_channel_local_r_squared": 0.06390985309605154,
+      "sign_agreement": 0.49819702317017034,
+      "maximum_absolute_standardized_error": 5.845740207492022,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.1402826193214215,
+          "standardized_rmse": 1.0678401656247163,
+          "standardized_mae": 0.8168683433605333,
+          "pearson_correlation": 0.1896982674272755,
+          "local_r_squared": 0.034385235431531935,
+          "teacher_standard_deviation": 1.0866865793081788
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.1107212274565008,
+          "standardized_rmse": 1.0539075991074838,
+          "standardized_mae": 0.8009313031111158,
+          "pearson_correlation": 0.20470703067059107,
+          "local_r_squared": 0.039606355303891005,
+          "teacher_standard_deviation": 1.0754194756765687
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.0626934461908,
+          "standardized_rmse": 1.0308702373193244,
+          "standardized_mae": 0.747910429824247,
+          "pearson_correlation": 0.3145319796193102,
+          "local_r_squared": 0.09822328725214324,
+          "teacher_standard_deviation": 1.085561651627912
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 1.0923518713668146,
+          "standardized_rmse": 1.0451563860814392,
+          "standardized_mae": 0.7655303213683994,
+          "pearson_correlation": 0.28947127851265014,
+          "local_r_squared": 0.08342453439664,
+          "teacher_standard_deviation": 1.0916845511053335
+        }
+      ]
+    },
+    "45-52": {
+      "examples": 15971,
+      "standardized_mse": 1.5350475340497445,
+      "standardized_rmse": 1.2389703523691535,
+      "standardized_mae": 0.9374927804843836,
+      "relative_to_saved_training_mean_baseline": 0.9440957306712067,
+      "variance_explained_vs_saved_training_mean": 0.05590426932879333,
+      "mean_channel_pearson_correlation": 0.23690896413262436,
+      "mean_channel_local_r_squared": 0.05587060302679056,
+      "sign_agreement": 0.4993895185022854,
+      "maximum_absolute_standardized_error": 5.897713599290445,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.5912152780104996,
+          "standardized_rmse": 1.261433818323617,
+          "standardized_mae": 0.9777528612316121,
+          "pearson_correlation": 0.19642726518496834,
+          "local_r_squared": 0.03676971577762633,
+          "teacher_standard_deviation": 1.2852849013289023
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.5338038201505668,
+          "standardized_rmse": 1.2384683363536457,
+          "standardized_mae": 0.9494901536414305,
+          "pearson_correlation": 0.2115830654685507,
+          "local_r_squared": 0.04340436740852249,
+          "teacher_standard_deviation": 1.266253651318457
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.4768583579584094,
+          "standardized_rmse": 1.2152606131848467,
+          "standardized_mae": 0.8949537357943116,
+          "pearson_correlation": 0.2824942367752705,
+          "local_r_squared": 0.07852320087576448,
+          "teacher_standard_deviation": 1.2659810940252358
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 1.5383126800795026,
+          "standardized_rmse": 1.240287337708284,
+          "standardized_mae": 0.92777437127018,
+          "pearson_correlation": 0.2571312891017079,
+          "local_r_squared": 0.06478512804524894,
+          "teacher_standard_deviation": 1.2825272687122669
+        }
+      ]
+    },
+    "53-60": {
+      "examples": 17421,
+      "standardized_mse": 1.9331346948972794,
+      "standardized_rmse": 1.3903721425925073,
+      "standardized_mae": 1.061882665672683,
+      "relative_to_saved_training_mean_baseline": 0.9449782079190712,
+      "variance_explained_vs_saved_training_mean": 0.05502179208092883,
+      "mean_channel_pearson_correlation": 0.23541592177901033,
+      "mean_channel_local_r_squared": 0.05473721588495056,
+      "sign_agreement": 0.5009901842603754,
+      "maximum_absolute_standardized_error": 6.676211088314866,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.9573217924673527,
+          "standardized_rmse": 1.3990431703372677,
+          "standardized_mae": 1.0943868071456797,
+          "pearson_correlation": 0.20187884365810618,
+          "local_r_squared": 0.03870250725603508,
+          "teacher_standard_deviation": 1.4269284959097557
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.8610822213572784,
+          "standardized_rmse": 1.3642148736021311,
+          "standardized_mae": 1.0521284736087877,
+          "pearson_correlation": 0.21920960639312498,
+          "local_r_squared": 0.04668206518993645,
+          "teacher_standard_deviation": 1.3972171202231312
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.9106029341918975,
+          "standardized_rmse": 1.3822456128314886,
+          "standardized_mae": 1.0290212183014595,
+          "pearson_correlation": 0.27066855925752725,
+          "local_r_squared": 0.07232885202482897,
+          "teacher_standard_deviation": 1.4351199290932353
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 2.0035318315725887,
+          "standardized_rmse": 1.415461702616001,
+          "standardized_mae": 1.0719941636348052,
+          "pearson_correlation": 0.24990667780728298,
+          "local_r_squared": 0.06123543906900175,
+          "teacher_standard_deviation": 1.4608976155817188
+        }
+      ]
+    }
+  },
+  "by_braid_index": {
+    "2": {
+      "examples": 30157,
+      "standardized_mse": 0.42064327053103545,
+      "standardized_rmse": 0.6485701739449906,
+      "standardized_mae": 0.47527731914928073,
+      "relative_to_saved_training_mean_baseline": 0.6256169024527907,
+      "variance_explained_vs_saved_training_mean": 0.37438309754720933,
+      "mean_channel_pearson_correlation": 0.5717384242181013,
+      "mean_channel_local_r_squared": 0.3325984272650384,
+      "sign_agreement": 0.5,
+      "maximum_absolute_standardized_error": 4.9160258315815435,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.4624591175449756,
+          "standardized_rmse": 0.6800434673937951,
+          "standardized_mae": 0.5119250582010757,
+          "pearson_correlation": 0.44692164590817285,
+          "local_r_squared": 0.19261470322214602,
+          "teacher_standard_deviation": 0.7568263686442369
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.5348504860905208,
+          "standardized_rmse": 0.7313347291702486,
+          "standardized_mae": 0.5587569596234323,
+          "pearson_correlation": 0.46288029842281025,
+          "local_r_squared": 0.2112477076545125,
+          "teacher_standard_deviation": 0.8234663941295509
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.3639902424225194,
+          "standardized_rmse": 0.6033160385921457,
+          "standardized_mae": 0.43035282868230174,
+          "pearson_correlation": 0.6962786382382536,
+          "local_r_squared": 0.47462900370679495,
+          "teacher_standard_deviation": 0.8323611931845957
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.32127323606612596,
+          "standardized_rmse": 0.5668097000459025,
+          "standardized_mae": 0.4000744300903132,
+          "pearson_correlation": 0.6808731143031683,
+          "local_r_squared": 0.45190229447670005,
+          "teacher_standard_deviation": 0.7656112067975877
+        }
+      ]
+    },
+    "3": {
+      "examples": 21909,
+      "standardized_mse": 1.1251410822277275,
+      "standardized_rmse": 1.0607266764948111,
+      "standardized_mae": 0.7360358677417499,
+      "relative_to_saved_training_mean_baseline": 1.0244364006497158,
+      "variance_explained_vs_saved_training_mean": -0.02443640064971575,
+      "mean_channel_pearson_correlation": 0.03174986365064728,
+      "mean_channel_local_r_squared": -0.026478644347101232,
+      "sign_agreement": 0.48109224519603816,
+      "maximum_absolute_standardized_error": 6.1325407070536375,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.1037518109298892,
+          "standardized_rmse": 1.0505959313313036,
+          "standardized_mae": 0.7487695326476691,
+          "pearson_correlation": 0.006341350766873759,
+          "local_r_squared": -0.023285075147746248,
+          "teacher_standard_deviation": 1.0385738768392923
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.104988475037003,
+          "standardized_rmse": 1.0511843202012685,
+          "standardized_mae": 0.7463693931753562,
+          "pearson_correlation": 0.013193718783285223,
+          "local_r_squared": -0.02536517795103732,
+          "teacher_standard_deviation": 1.038100958342089
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.1503608235849658,
+          "standardized_rmse": 1.0725487511460567,
+          "standardized_mae": 0.7226898724130534,
+          "pearson_correlation": 0.060938993646942254,
+          "local_r_squared": -0.028406701184662708,
+          "teacher_standard_deviation": 1.057632024642673
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 1.1414632193590508,
+          "standardized_rmse": 1.06839282071673,
+          "standardized_mae": 0.7263146727309205,
+          "pearson_correlation": 0.04652539140548789,
+          "local_r_squared": -0.028857623104958652,
+          "teacher_standard_deviation": 1.0533030000528445
+        }
+      ]
+    },
+    "4": {
+      "examples": 16027,
+      "standardized_mse": 1.1834445071372262,
+      "standardized_rmse": 1.0878623567056753,
+      "standardized_mae": 0.7752274893718507,
+      "relative_to_saved_training_mean_baseline": 1.0078556063291026,
+      "variance_explained_vs_saved_training_mean": -0.007855606329102649,
+      "mean_channel_pearson_correlation": 0.00793227769440348,
+      "mean_channel_local_r_squared": -0.01832540968690427,
+      "sign_agreement": 0.49538279153927745,
+      "maximum_absolute_standardized_error": 5.328636576051837,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.2012159177194173,
+          "standardized_rmse": 1.095999962463237,
+          "standardized_mae": 0.7985288664116653,
+          "pearson_correlation": -0.01674034994361705,
+          "local_r_squared": -0.018774154037884294,
+          "teacher_standard_deviation": 1.0858543612855132
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.1404675252999465,
+          "standardized_rmse": 1.0679267415417344,
+          "standardized_mae": 0.7683163705113197,
+          "pearson_correlation": -0.013776014998109463,
+          "local_r_squared": -0.020138829373355538,
+          "teacher_standard_deviation": 1.0573330863267394
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.1674951973192191,
+          "standardized_rmse": 1.0805069168308081,
+          "standardized_mae": 0.7513911574297037,
+          "pearson_correlation": 0.04308437477954387,
+          "local_r_squared": -0.015965972337539158,
+          "teacher_standard_deviation": 1.0719831776692734
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 1.2245993882103219,
+          "standardized_rmse": 1.1066161883012202,
+          "standardized_mae": 0.7826735631347141,
+          "pearson_correlation": 0.019161100939796564,
+          "local_r_squared": -0.01842268299883809,
+          "teacher_standard_deviation": 1.096561483323669
+        }
+      ]
+    },
+    "5": {
+      "examples": 11732,
+      "standardized_mse": 1.3182416948810916,
+      "standardized_rmse": 1.148147070231463,
+      "standardized_mae": 0.834084845279886,
+      "relative_to_saved_training_mean_baseline": 0.9971747349808443,
+      "variance_explained_vs_saved_training_mean": 0.0028252650191556983,
+      "mean_channel_pearson_correlation": -0.010156191607039686,
+      "mean_channel_local_r_squared": -0.016201833607335736,
+      "sign_agreement": 0.4902403682236618,
+      "maximum_absolute_standardized_error": 6.42593429349314,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.3614705017827629,
+          "standardized_rmse": 1.1668206810743298,
+          "standardized_mae": 0.8639838298953717,
+          "pearson_correlation": -0.014543173810682597,
+          "local_r_squared": -0.014555368453756046,
+          "teacher_standard_deviation": 1.1584205187752799
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.253219045316088,
+          "standardized_rmse": 1.1194726639432016,
+          "standardized_mae": 0.8157468839322658,
+          "pearson_correlation": -0.0020024751328818094,
+          "local_r_squared": -0.01231685771092983,
+          "teacher_standard_deviation": 1.112641510570575
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.2829699231618672,
+          "standardized_rmse": 1.1326826224330746,
+          "standardized_mae": 0.8053973881376553,
+          "pearson_correlation": -0.006612367703538308,
+          "local_r_squared": -0.01962424578826716,
+          "teacher_standard_deviation": 1.1217295496078528
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 1.375307309263648,
+          "standardized_rmse": 1.172734969745359,
+          "standardized_mae": 0.8512112791542517,
+          "pearson_correlation": -0.01746674978105603,
+          "local_r_squared": -0.01831086247638991,
+          "teacher_standard_deviation": 1.1621433122134226
+        }
+      ]
+    },
+    "6": {
+      "examples": 8252,
+      "standardized_mse": 1.397027997698632,
+      "standardized_rmse": 1.1819593891917912,
+      "standardized_mae": 0.8689483278571771,
+      "relative_to_saved_training_mean_baseline": 0.9955480191524505,
+      "variance_explained_vs_saved_training_mean": 0.004451980847549497,
+      "mean_channel_pearson_correlation": -0.015173379966190748,
+      "mean_channel_local_r_squared": -0.014769792985691255,
+      "sign_agreement": 0.4908204071740184,
+      "maximum_absolute_standardized_error": 6.676211088314866,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.415981175261399,
+          "standardized_rmse": 1.189950072591871,
+          "standardized_mae": 0.889383740545857,
+          "pearson_correlation": 0.008508871976548735,
+          "local_r_squared": -0.007915826889581368,
+          "teacher_standard_deviation": 1.1852681310166606
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.291941035305512,
+          "standardized_rmse": 1.1366358411142559,
+          "standardized_mae": 0.8330128678556351,
+          "pearson_correlation": 0.010948007762097593,
+          "local_r_squared": -0.007394515189470319,
+          "teacher_standard_deviation": 1.1324565691559305
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.3815357672110449,
+          "standardized_rmse": 1.1753874966201763,
+          "standardized_mae": 0.8512253267566388,
+          "pearson_correlation": -0.03737004757136872,
+          "local_r_squared": -0.023213293145971425,
+          "teacher_standard_deviation": 1.1619781983993869
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 1.4986540130165713,
+          "standardized_rmse": 1.2241952511820047,
+          "standardized_mae": 0.9021713762705775,
+          "pearson_correlation": -0.0427803520320406,
+          "local_r_squared": -0.020555536717741907,
+          "teacher_standard_deviation": 1.2118039642198064
+        }
+      ]
+    },
+    "7": {
+      "examples": 5747,
+      "standardized_mse": 1.474051961085247,
+      "standardized_rmse": 1.2141054159689952,
+      "standardized_mae": 0.9097209087169458,
+      "relative_to_saved_training_mean_baseline": 0.9906387174425714,
+      "variance_explained_vs_saved_training_mean": 0.00936128255742863,
+      "mean_channel_pearson_correlation": -0.013608169797527443,
+      "mean_channel_local_r_squared": -0.01229181380589045,
+      "sign_agreement": 0.494431877501305,
+      "maximum_absolute_standardized_error": 5.743881289971365,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.5141191512531282,
+          "standardized_rmse": 1.2304954901392886,
+          "standardized_mae": 0.9378035772732468,
+          "pearson_correlation": 0.005114462177932261,
+          "local_r_squared": -0.006779873727011054,
+          "teacher_standard_deviation": 1.2263452796611591
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.363220974274235,
+          "standardized_rmse": 1.1675705435965036,
+          "standardized_mae": 0.8727942202581442,
+          "pearson_correlation": 0.010303463702880943,
+          "local_r_squared": -0.006013571275893526,
+          "teacher_standard_deviation": 1.1640756639103678
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.4398436920273843,
+          "standardized_rmse": 1.1999348699106065,
+          "standardized_mae": 0.8830339929805929,
+          "pearson_correlation": -0.029935091852863856,
+          "local_r_squared": -0.018294143911961713,
+          "teacher_standard_deviation": 1.1891073155076932
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 1.5790240267862403,
+          "standardized_rmse": 1.2565922277279293,
+          "standardized_mae": 0.9452518443557991,
+          "pearson_correlation": -0.03991551321805912,
+          "local_r_squared": -0.018079666308695508,
+          "teacher_standard_deviation": 1.2453845894944033
+        }
+      ]
+    },
+    "8": {
+      "examples": 3765,
+      "standardized_mse": 1.5306317788747437,
+      "standardized_rmse": 1.2371870428010243,
+      "standardized_mae": 0.9323327910019438,
+      "relative_to_saved_training_mean_baseline": 0.9855445577033493,
+      "variance_explained_vs_saved_training_mean": 0.014455442296650745,
+      "mean_channel_pearson_correlation": -0.008455923992629993,
+      "mean_channel_local_r_squared": -0.01137189753778195,
+      "sign_agreement": 0.4903718459495352,
+      "maximum_absolute_standardized_error": 5.200655860178279,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.6102787176540172,
+          "standardized_rmse": 1.2689675794337762,
+          "standardized_mae": 0.9768664283943735,
+          "pearson_correlation": -0.017850781586812563,
+          "local_r_squared": -0.01355739893907737,
+          "teacher_standard_deviation": 1.260452118041196
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.4510406212728448,
+          "standardized_rmse": 1.2045914748464912,
+          "standardized_mae": 0.9086655064477963,
+          "pearson_correlation": -0.007688424934353716,
+          "local_r_squared": -0.012748518412681209,
+          "teacher_standard_deviation": 1.1969857411561522
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.460943823990289,
+          "standardized_rmse": 1.2086950914065504,
+          "standardized_mae": 0.8900457118545393,
+          "pearson_correlation": -0.0008331838799127301,
+          "local_r_squared": -0.01010606735264652,
+          "teacher_standard_deviation": 1.2026334206459053
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 1.6002639525818232,
+          "standardized_rmse": 1.2650153961837078,
+          "standardized_mae": 0.9537535173110665,
+          "pearson_correlation": -0.007451305569440962,
+          "local_r_squared": -0.009075605446722701,
+          "teacher_standard_deviation": 1.2593137858293455
+        }
+      ]
+    },
+    "9": {
+      "examples": 2411,
+      "standardized_mse": 1.5989890445409667,
+      "standardized_rmse": 1.264511385690523,
+      "standardized_mae": 0.9609795871371557,
+      "relative_to_saved_training_mean_baseline": 0.9889644399977419,
+      "variance_explained_vs_saved_training_mean": 0.011035560002258138,
+      "mean_channel_pearson_correlation": -0.022387711621734547,
+      "mean_channel_local_r_squared": -0.010884440165033371,
+      "sign_agreement": 0.48786810452094564,
+      "maximum_absolute_standardized_error": 4.616413682488101,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.5941473769307757,
+          "standardized_rmse": 1.2625954922027782,
+          "standardized_mae": 0.9694845546088892,
+          "pearson_correlation": -0.03458907847398313,
+          "local_r_squared": -0.012187140599226653,
+          "teacher_standard_deviation": 1.2549713944289718
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.4224551325887285,
+          "standardized_rmse": 1.1926672346420557,
+          "standardized_mae": 0.8983427959223369,
+          "pearson_correlation": -0.03597436747738726,
+          "local_r_squared": -0.013087875035405094,
+          "teacher_standard_deviation": 1.1849382792732561
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.6089147422193832,
+          "standardized_rmse": 1.2684300304783798,
+          "standardized_mae": 0.9535861515075337,
+          "pearson_correlation": -0.0042285594392436655,
+          "local_r_squared": -0.009017209465978837,
+          "teacher_standard_deviation": 1.2627495685378864
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 1.7704389264249805,
+          "standardized_rmse": 1.3305784179915818,
+          "standardized_mae": 1.0225048465098634,
+          "pearson_correlation": -0.014758841096324126,
+          "local_r_squared": -0.0092455355595229,
+          "teacher_standard_deviation": 1.3244697886296084
+        }
+      ]
+    }
+  },
+  "by_length_and_braid_index": {
+    "05-14|B2": {
+      "examples": 2390,
+      "standardized_mse": 0.12350299888810976,
+      "standardized_rmse": 0.35142993453618854,
+      "standardized_mae": 0.25854080416341385,
+      "relative_to_saved_training_mean_baseline": 0.6113729175406967,
+      "variance_explained_vs_saved_training_mean": 0.38862708245930333,
+      "mean_channel_pearson_correlation": 0.6129434805919834,
+      "mean_channel_local_r_squared": 0.37661962604985694,
+      "sign_agreement": 0.5,
+      "maximum_absolute_standardized_error": 1.4664141393333368,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.14404664145240753,
+          "standardized_rmse": 0.3795347697542447,
+          "standardized_mae": 0.28900205277666585,
+          "pearson_correlation": 0.4536630934557024,
+          "local_r_squared": 0.2028358056181212,
+          "teacher_standard_deviation": 0.4250868561610158
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.16497820884071673,
+          "standardized_rmse": 0.4061750962832615,
+          "standardized_mae": 0.3228781355093457,
+          "pearson_correlation": 0.4707042453195777,
+          "local_r_squared": 0.2197667007554175,
+          "teacher_standard_deviation": 0.4598339699673644
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.09589089657913558,
+          "standardized_rmse": 0.30966255275563365,
+          "standardized_mae": 0.22085047712073286,
+          "pearson_correlation": 0.7723761061046616,
+          "local_r_squared": 0.560870054359613,
+          "teacher_standard_deviation": 0.4672961066459094
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.08909624868017925,
+          "standardized_rmse": 0.29848994736871665,
+          "standardized_mae": 0.20143255124691112,
+          "pearson_correlation": 0.7550304774879922,
+          "local_r_squared": 0.523005943466276,
+          "teacher_standard_deviation": 0.43218851883309073
+        }
+      ]
+    },
+    "05-14|B3": {
+      "examples": 3759,
+      "standardized_mse": 0.1834514121390256,
+      "standardized_rmse": 0.4283122834323405,
+      "standardized_mae": 0.28538329913394284,
+      "relative_to_saved_training_mean_baseline": 0.8901161809152972,
+      "variance_explained_vs_saved_training_mean": 0.1098838190847028,
+      "mean_channel_pearson_correlation": 0.2461200109400014,
+      "mean_channel_local_r_squared": 0.04049640634298504,
+      "sign_agreement": 0.45863261505719605,
+      "maximum_absolute_standardized_error": 3.0059066741526608,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.17369330543597225,
+          "standardized_rmse": 0.41676528818505537,
+          "standardized_mae": 0.2918854413520692,
+          "pearson_correlation": 0.14670392810941815,
+          "local_r_squared": 0.013715596262654062,
+          "teacher_standard_deviation": 0.41965312084784634
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.18316398200201683,
+          "standardized_rmse": 0.4279766138494215,
+          "standardized_mae": 0.3151957280516612,
+          "pearson_correlation": 0.1680349431363963,
+          "local_r_squared": 0.026199683342503777,
+          "teacher_standard_deviation": 0.43369566637723983
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.19043105375551725,
+          "standardized_rmse": 0.4363840667984078,
+          "standardized_mae": 0.2737549061197199,
+          "pearson_correlation": 0.3490905616399703,
+          "local_r_squared": 0.08347325239806014,
+          "teacher_standard_deviation": 0.4558230821807929
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.18651730736259606,
+          "standardized_rmse": 0.4318764954967983,
+          "standardized_mae": 0.26069712101232095,
+          "pearson_correlation": 0.3206506108742209,
+          "local_r_squared": 0.03859709336872219,
+          "teacher_standard_deviation": 0.44046038410894167
+        }
+      ]
+    },
+    "05-14|B4": {
+      "examples": 2286,
+      "standardized_mse": 0.1504848984011394,
+      "standardized_rmse": 0.3879238306692944,
+      "standardized_mae": 0.2559109255204061,
+      "relative_to_saved_training_mean_baseline": 0.8400669287838687,
+      "variance_explained_vs_saved_training_mean": 0.15993307121613132,
+      "mean_channel_pearson_correlation": 0.20325067374554273,
+      "mean_channel_local_r_squared": 0.024019983219863483,
+      "sign_agreement": 0.4948600174978128,
+      "maximum_absolute_standardized_error": 2.0776270747127215,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.14465910766532356,
+          "standardized_rmse": 0.38034077833611735,
+          "standardized_mae": 0.26639459442436775,
+          "pearson_correlation": 0.11708982000394713,
+          "local_r_squared": 0.011036215609672939,
+          "teacher_standard_deviation": 0.3824570728651381
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.14872841379029378,
+          "standardized_rmse": 0.3856532299751861,
+          "standardized_mae": 0.28910012159495585,
+          "pearson_correlation": 0.14331962380264116,
+          "local_r_squared": 0.0170456563569098,
+          "teacher_standard_deviation": 0.3889827120796757
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.15368361321589974,
+          "standardized_rmse": 0.3920250160587966,
+          "standardized_mae": 0.23963607871833403,
+          "pearson_correlation": 0.29109086465357337,
+          "local_r_squared": 0.055775827502279274,
+          "teacher_standard_deviation": 0.40343746299304817
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.15486845893304052,
+          "standardized_rmse": 0.39353330092006256,
+          "standardized_mae": 0.22851290734396681,
+          "pearson_correlation": 0.26150238652200936,
+          "local_r_squared": 0.01222223341059192,
+          "teacher_standard_deviation": 0.39596050100483693
+        }
+      ]
+    },
+    "05-14|B5": {
+      "examples": 1394,
+      "standardized_mse": 0.15246509438493908,
+      "standardized_rmse": 0.39046778917721126,
+      "standardized_mae": 0.2523057367257291,
+      "relative_to_saved_training_mean_baseline": 0.8059554123978666,
+      "variance_explained_vs_saved_training_mean": 0.1940445876021334,
+      "mean_channel_pearson_correlation": 0.16304834820841585,
+      "mean_channel_local_r_squared": 0.016052693104084997,
+      "sign_agreement": 0.4917503586800574,
+      "maximum_absolute_standardized_error": 2.812370887885065,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.1621838123272735,
+          "standardized_rmse": 0.40272051391414554,
+          "standardized_mae": 0.2719975168947877,
+          "pearson_correlation": 0.12347423144191413,
+          "local_r_squared": 0.015179184195787232,
+          "teacher_standard_deviation": 0.40581224062460997
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.16369324648316336,
+          "standardized_rmse": 0.4045902204492384,
+          "standardized_mae": 0.29367735762308705,
+          "pearson_correlation": 0.15239329625725126,
+          "local_r_squared": 0.017019593912916853,
+          "teacher_standard_deviation": 0.40807778242472836
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.14007849766560046,
+          "standardized_rmse": 0.37427062089563007,
+          "standardized_mae": 0.22756082520192342,
+          "pearson_correlation": 0.20532173918317892,
+          "local_r_squared": 0.031895006558543604,
+          "teacher_standard_deviation": 0.3803859851841312
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.143904821063719,
+          "standardized_rmse": 0.3793478892306098,
+          "standardized_mae": 0.21598724718311807,
+          "pearson_correlation": 0.1710041259513191,
+          "local_r_squared": 0.00011698774909230103,
+          "teacher_standard_deviation": 0.3793700807055688
+        }
+      ]
+    },
+    "05-14|B6": {
+      "examples": 577,
+      "standardized_mse": 0.13475374217581954,
+      "standardized_rmse": 0.3670881940022309,
+      "standardized_mae": 0.24103042946981085,
+      "relative_to_saved_training_mean_baseline": 0.7939627260151626,
+      "variance_explained_vs_saved_training_mean": 0.2060372739848374,
+      "mean_channel_pearson_correlation": 0.20709525113040853,
+      "mean_channel_local_r_squared": 0.021587674794295186,
+      "sign_agreement": 0.4948006932409012,
+      "maximum_absolute_standardized_error": 1.8685774702836717,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.13015842940538624,
+          "standardized_rmse": 0.3607747627057445,
+          "standardized_mae": 0.2505088493091713,
+          "pearson_correlation": 0.18872209190413727,
+          "local_r_squared": 0.027544563486841867,
+          "teacher_standard_deviation": 0.3658485140466443
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.1290580542384646,
+          "standardized_rmse": 0.35924650901360833,
+          "standardized_mae": 0.270772615523005,
+          "pearson_correlation": 0.2232950612198033,
+          "local_r_squared": 0.035359580643021915,
+          "teacher_standard_deviation": 0.36577147101056945
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.1379774460383244,
+          "standardized_rmse": 0.37145315456773875,
+          "standardized_mae": 0.22823630877009304,
+          "pearson_correlation": 0.2207104566827247,
+          "local_r_squared": 0.02857475154277711,
+          "teacher_standard_deviation": 0.37687675980299734
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.141821039021103,
+          "standardized_rmse": 0.3765913422014678,
+          "standardized_mae": 0.214603944276974,
+          "pearson_correlation": 0.19565339471496876,
+          "local_r_squared": -0.005128196495460147,
+          "teacher_standard_deviation": 0.3756294231064006
+        }
+      ]
+    },
+    "05-14|B7": {
+      "examples": 283,
+      "standardized_mse": 0.13100311303338083,
+      "standardized_rmse": 0.3619435218834298,
+      "standardized_mae": 0.2424836155667587,
+      "relative_to_saved_training_mean_baseline": 0.771362289730248,
+      "variance_explained_vs_saved_training_mean": 0.228637710269752,
+      "mean_channel_pearson_correlation": 0.250362842738069,
+      "mean_channel_local_r_squared": 0.04155094328861164,
+      "sign_agreement": 0.5229681978798587,
+      "maximum_absolute_standardized_error": 1.6777801878667966,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.12739164995590802,
+          "standardized_rmse": 0.356919668771431,
+          "standardized_mae": 0.2586505250286332,
+          "pearson_correlation": 0.20641940880000317,
+          "local_r_squared": 0.030825172986447824,
+          "teacher_standard_deviation": 0.3625512598127117
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.12578717507265735,
+          "standardized_rmse": 0.35466487713425665,
+          "standardized_mae": 0.2764260808071112,
+          "pearson_correlation": 0.23833227328920967,
+          "local_r_squared": 0.042152660943229225,
+          "teacher_standard_deviation": 0.3623848502332438
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.13276891129967527,
+          "standardized_rmse": 0.3643746853167427,
+          "standardized_mae": 0.22339353836500206,
+          "pearson_correlation": 0.2909614993240278,
+          "local_r_squared": 0.06105352317558943,
+          "teacher_standard_deviation": 0.3760345751213987
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.1380647158052827,
+          "standardized_rmse": 0.37157060675635084,
+          "standardized_mae": 0.21146431806628843,
+          "pearson_correlation": 0.2657381895390354,
+          "local_r_squared": 0.032172416049180086,
+          "teacher_standard_deviation": 0.3776959724574694
+        }
+      ]
+    },
+    "05-14|B8": {
+      "examples": 95,
+      "standardized_mse": 0.08181082223185196,
+      "standardized_rmse": 0.2860259118189329,
+      "standardized_mae": 0.17457876876219244,
+      "relative_to_saved_training_mean_baseline": 0.6138674559261533,
+      "variance_explained_vs_saved_training_mean": 0.3861325440738467,
+      "mean_channel_pearson_correlation": 0.27979914185548943,
+      "mean_channel_local_r_squared": 0.03269936434982651,
+      "sign_agreement": 0.5368421052631579,
+      "maximum_absolute_standardized_error": 1.6487947598061197,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.0688176251863081,
+          "standardized_rmse": 0.26233113651701373,
+          "standardized_mae": 0.18138472863907157,
+          "pearson_correlation": 0.2996420436828413,
+          "local_r_squared": 0.05531915086608097,
+          "teacher_standard_deviation": 0.2699027348313894
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.07009069170350239,
+          "standardized_rmse": 0.2647464668385631,
+          "standardized_mae": 0.20950746071918555,
+          "pearson_correlation": 0.3413108011872244,
+          "local_r_squared": 0.035655522139367624,
+          "teacher_standard_deviation": 0.2695963909137004
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.09414227140916319,
+          "standardized_rmse": 0.3068261256952595,
+          "standardized_mae": 0.15980003196622025,
+          "pearson_correlation": 0.2535491214274621,
+          "local_r_squared": 0.042991750981040466,
+          "teacher_standard_deviation": 0.3136422029888096
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.09419270062843413,
+          "standardized_rmse": 0.3069082935152358,
+          "standardized_mae": 0.1476228537242924,
+          "pearson_correlation": 0.22469460112443002,
+          "local_r_squared": -0.0031689665871830197,
+          "teacher_standard_deviation": 0.30642315518784446
+        }
+      ]
+    },
+    "05-14|B9": {
+      "examples": 54,
+      "standardized_mse": 0.1021598064529277,
+      "standardized_rmse": 0.3196244772431043,
+      "standardized_mae": 0.20565012316029715,
+      "relative_to_saved_training_mean_baseline": 0.6770542567635348,
+      "variance_explained_vs_saved_training_mean": 0.3229457432364652,
+      "mean_channel_pearson_correlation": 0.02291831704812786,
+      "mean_channel_local_r_squared": -0.04485503493033127,
+      "sign_agreement": 0.48148148148148145,
+      "maximum_absolute_standardized_error": 1.1562025014490154,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.06952527495783312,
+          "standardized_rmse": 0.263676458861676,
+          "standardized_mae": 0.193416162977693,
+          "pearson_correlation": 0.016524159823803848,
+          "local_r_squared": -0.03911713131664163,
+          "teacher_standard_deviation": 0.25866585580505336
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.07532343695382535,
+          "standardized_rmse": 0.274451155861704,
+          "standardized_mae": 0.2234549814948722,
+          "pearson_correlation": 0.045643714139630816,
+          "local_r_squared": -0.07882923543360021,
+          "teacher_standard_deviation": 0.2642340069791066
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.1307320318858022,
+          "standardized_rmse": 0.3615688480577416,
+          "standardized_mae": 0.21058836129265593,
+          "pearson_correlation": 0.03674583595438883,
+          "local_r_squared": -0.020657674792863734,
+          "teacher_standard_deviation": 0.35789114472945605
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.1330584820142501,
+          "standardized_rmse": 0.36477182184791923,
+          "standardized_mae": 0.19514098687596743,
+          "pearson_correlation": -0.007240441725312057,
+          "local_r_squared": -0.04081609817821952,
+          "teacher_standard_deviation": 0.3575479413663241
+        }
+      ]
+    },
+    "15-24|B2": {
+      "examples": 5890,
+      "standardized_mse": 0.21624865137677618,
+      "standardized_rmse": 0.46502543089252246,
+      "standardized_mae": 0.3483017651241266,
+      "relative_to_saved_training_mean_baseline": 0.6382854709806476,
+      "variance_explained_vs_saved_training_mean": 0.3617145290193524,
+      "mean_channel_pearson_correlation": 0.5826852727524459,
+      "mean_channel_local_r_squared": 0.3499593393388216,
+      "sign_agreement": 0.5,
+      "maximum_absolute_standardized_error": 2.109670572060554,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.24884268988492136,
+          "standardized_rmse": 0.49884134740909497,
+          "standardized_mae": 0.38218575285476525,
+          "pearson_correlation": 0.42321229472910404,
+          "local_r_squared": 0.17326677598454998,
+          "teacher_standard_deviation": 0.5486302479141901
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.2866176837300033,
+          "standardized_rmse": 0.5353668683529111,
+          "standardized_mae": 0.4203653937856629,
+          "pearson_correlation": 0.44057673544561976,
+          "local_r_squared": 0.1929257720091776,
+          "teacher_standard_deviation": 0.5959293170723241
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.17274443032886694,
+          "standardized_rmse": 0.41562534851578403,
+          "standardized_mae": 0.30646266491935914,
+          "pearson_correlation": 0.7422953110356445,
+          "local_r_squared": 0.5328699071819878,
+          "teacher_standard_deviation": 0.6081113425080212
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.15678980156331312,
+          "standardized_rmse": 0.39596691978410664,
+          "standardized_mae": 0.28419324893671916,
+          "pearson_correlation": 0.7246567497994152,
+          "local_r_squared": 0.500774902179571,
+          "teacher_standard_deviation": 0.5604162243515239
+        }
+      ]
+    },
+    "15-24|B3": {
+      "examples": 3833,
+      "standardized_mse": 0.5045115229130409,
+      "standardized_rmse": 0.7102897457467909,
+      "standardized_mae": 0.5065522315821451,
+      "relative_to_saved_training_mean_baseline": 1.0341307167754819,
+      "variance_explained_vs_saved_training_mean": -0.03413071677548185,
+      "mean_channel_pearson_correlation": 0.08820839273664637,
+      "mean_channel_local_r_squared": -0.03453336748113495,
+      "sign_agreement": 0.4686277067571093,
+      "maximum_absolute_standardized_error": 4.598118064760306,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.4984093478288732,
+          "standardized_rmse": 0.7059811242723655,
+          "standardized_mae": 0.5204868155592349,
+          "pearson_correlation": 0.03133524572006112,
+          "local_r_squared": -0.037393590304592994,
+          "teacher_standard_deviation": 0.6931405544003999
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.5151728822589066,
+          "standardized_rmse": 0.7177554473906183,
+          "standardized_mae": 0.5315792815473279,
+          "pearson_correlation": 0.044298281382524944,
+          "local_r_squared": -0.03350869728253181,
+          "teacher_standard_deviation": 0.7060239431821989
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.5098777782804255,
+          "standardized_rmse": 0.7140572654069318,
+          "standardized_mae": 0.4914847253753814,
+          "pearson_correlation": 0.148712273406558,
+          "local_r_squared": -0.026979514243250513,
+          "teacher_standard_deviation": 0.7046154344920368
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.4945860832839584,
+          "standardized_rmse": 0.703268144653203,
+          "standardized_mae": 0.48265810384663627,
+          "pearson_correlation": 0.12848777043744142,
+          "local_r_squared": -0.04025166809416447,
+          "teacher_standard_deviation": 0.6895277286142036
+        }
+      ]
+    },
+    "15-24|B4": {
+      "examples": 2983,
+      "standardized_mse": 0.48625619131136855,
+      "standardized_rmse": 0.6973207234202699,
+      "standardized_mae": 0.4972659510767586,
+      "relative_to_saved_training_mean_baseline": 1.0003299238251324,
+      "variance_explained_vs_saved_training_mean": -0.0003299238251324166,
+      "mean_channel_pearson_correlation": 0.0543763066881298,
+      "mean_channel_local_r_squared": -0.015831264800168998,
+      "sign_agreement": 0.47033188065705667,
+      "maximum_absolute_standardized_error": 3.366760103679896,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.4905896355408093,
+          "standardized_rmse": 0.7004210416176896,
+          "standardized_mae": 0.512498898170193,
+          "pearson_correlation": -0.025278418822870498,
+          "local_r_squared": -0.023577760591266372,
+          "teacher_standard_deviation": 0.6923070652063136
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.48296802703833697,
+          "standardized_rmse": 0.6949590110490956,
+          "standardized_mae": 0.5126380418312921,
+          "pearson_correlation": -0.010552214357372268,
+          "local_r_squared": -0.022624599291289016,
+          "teacher_standard_deviation": 0.68722835909132
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.4838219443300699,
+          "standardized_rmse": 0.6955731049502057,
+          "standardized_mae": 0.48158760337735684,
+          "pearson_correlation": 0.13965549540873576,
+          "local_r_squared": -0.0035728982128457876,
+          "teacher_standard_deviation": 0.6943338188936161
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.48764515833625804,
+          "standardized_rmse": 0.6983159444952249,
+          "standardized_mae": 0.4823392609281921,
+          "pearson_correlation": 0.11368036452402623,
+          "local_r_squared": -0.013549801105274817,
+          "teacher_standard_deviation": 0.6936324651956548
+        }
+      ]
+    },
+    "15-24|B5": {
+      "examples": 2009,
+      "standardized_mse": 0.494838409878163,
+      "standardized_rmse": 0.7034475175008886,
+      "standardized_mae": 0.5085399562462483,
+      "relative_to_saved_training_mean_baseline": 0.9919439443853165,
+      "variance_explained_vs_saved_training_mean": 0.008056055614683477,
+      "mean_channel_pearson_correlation": 0.036868916238112726,
+      "mean_channel_local_r_squared": -0.014124645201366692,
+      "sign_agreement": 0.4673967147834744,
+      "maximum_absolute_standardized_error": 2.9401465867676024,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.49793437523727124,
+          "standardized_rmse": 0.7056446522416727,
+          "standardized_mae": 0.5153864921427214,
+          "pearson_correlation": 0.008411357867963798,
+          "local_r_squared": -0.008696033039708562,
+          "teacher_standard_deviation": 0.7025963643012073
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.48499604666745,
+          "standardized_rmse": 0.696416575526064,
+          "standardized_mae": 0.5110518366128769,
+          "pearson_correlation": 0.012386930976716372,
+          "local_r_squared": -0.0091730612556713,
+          "teacher_standard_deviation": 0.6932442479317941
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.49299485113975694,
+          "standardized_rmse": 0.7021359207017948,
+          "standardized_mae": 0.5011323827131079,
+          "pearson_correlation": 0.07100236496192558,
+          "local_r_squared": -0.018346311921415115,
+          "teacher_standard_deviation": 0.6957824085871337
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.5034283664681739,
+          "standardized_rmse": 0.7095268609913045,
+          "standardized_mae": 0.5065891135162872,
+          "pearson_correlation": 0.05567501114584516,
+          "local_r_squared": -0.020283174588671793,
+          "teacher_standard_deviation": 0.702438778572544
+        }
+      ]
+    },
+    "15-24|B6": {
+      "examples": 1274,
+      "standardized_mse": 0.40449260006089965,
+      "standardized_rmse": 0.6359973270862855,
+      "standardized_mae": 0.451262289169256,
+      "relative_to_saved_training_mean_baseline": 0.9599641707375116,
+      "variance_explained_vs_saved_training_mean": 0.04003582926248839,
+      "mean_channel_pearson_correlation": 0.022412826766550577,
+      "mean_channel_local_r_squared": -0.011318032572026404,
+      "sign_agreement": 0.4664442700156986,
+      "maximum_absolute_standardized_error": 2.561158665247455,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.4051586846765862,
+          "standardized_rmse": 0.6365207653145232,
+          "standardized_mae": 0.46243586236465806,
+          "pearson_correlation": 0.057843932334661834,
+          "local_r_squared": 0.0011479562594306492,
+          "teacher_standard_deviation": 0.6368864291676395
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.3905259554334813,
+          "standardized_rmse": 0.6249207593235172,
+          "standardized_mae": 0.4617445844196279,
+          "pearson_correlation": 0.07852466838172521,
+          "local_r_squared": 0.005205074083864836,
+          "teacher_standard_deviation": 0.6265535154824698
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.40283541882195495,
+          "standardized_rmse": 0.6346931690367834,
+          "standardized_mae": 0.43851270319320435,
+          "pearson_correlation": -0.01352313124053663,
+          "local_r_squared": -0.02520728354963575,
+          "teacher_standard_deviation": 0.6268418486123489
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.41945034131157616,
+          "standardized_rmse": 0.6476498601185491,
+          "standardized_mae": 0.4423560066995337,
+          "pearson_correlation": -0.03319416240964811,
+          "local_r_squared": -0.02641787708176535,
+          "teacher_standard_deviation": 0.6392609447601114
+        }
+      ]
+    },
+    "15-24|B7": {
+      "examples": 770,
+      "standardized_mse": 0.391162618699552,
+      "standardized_rmse": 0.625429947076051,
+      "standardized_mae": 0.4457419509876905,
+      "relative_to_saved_training_mean_baseline": 0.9737246279190109,
+      "variance_explained_vs_saved_training_mean": 0.026275372080989068,
+      "mean_channel_pearson_correlation": -0.033073768301235054,
+      "mean_channel_local_r_squared": -0.025945710283113543,
+      "sign_agreement": 0.4792207792207792,
+      "maximum_absolute_standardized_error": 3.0718179404917114,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.39629936921284364,
+          "standardized_rmse": 0.6295231284177283,
+          "standardized_mae": 0.4663689334033558,
+          "pearson_correlation": -0.032398581980175,
+          "local_r_squared": -0.01517743582673714,
+          "teacher_standard_deviation": 0.6247995562663363
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.37620142274185536,
+          "standardized_rmse": 0.6133526088163768,
+          "standardized_mae": 0.46405369725936035,
+          "pearson_correlation": -0.013341082954808615,
+          "local_r_squared": -0.012909494592541204,
+          "teacher_standard_deviation": 0.6094314968229629
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.38721014442767376,
+          "standardized_rmse": 0.6222621187471352,
+          "standardized_mae": 0.4245235978813279,
+          "pearson_correlation": -0.03453233628912756,
+          "local_r_squared": -0.037260961047327346,
+          "teacher_standard_deviation": 0.6109833100186167
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.4049395384158351,
+          "standardized_rmse": 0.6363485981880019,
+          "standardized_mae": 0.428021575406718,
+          "pearson_correlation": -0.05202307198082903,
+          "local_r_squared": -0.038434949665848483,
+          "teacher_standard_deviation": 0.6244611773910519
+        }
+      ]
+    },
+    "15-24|B8": {
+      "examples": 405,
+      "standardized_mse": 0.325584274183961,
+      "standardized_rmse": 0.5705999248019238,
+      "standardized_mae": 0.39897498752553057,
+      "relative_to_saved_training_mean_baseline": 0.9782839627743589,
+      "variance_explained_vs_saved_training_mean": 0.021716037225641083,
+      "mean_channel_pearson_correlation": 0.09268470169048318,
+      "mean_channel_local_r_squared": -0.014508168410710676,
+      "sign_agreement": 0.4722222222222222,
+      "maximum_absolute_standardized_error": 2.4872139359461807,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.29104222246379696,
+          "standardized_rmse": 0.5394832921081032,
+          "standardized_mae": 0.38787219648763094,
+          "pearson_correlation": 0.11319197009933082,
+          "local_r_squared": 0.010392283143017989,
+          "teacher_standard_deviation": 0.5423085636056235
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.2825144270390416,
+          "standardized_rmse": 0.531520862280157,
+          "standardized_mae": 0.39597625190655533,
+          "pearson_correlation": 0.13747063787873076,
+          "local_r_squared": 0.016937453803668068,
+          "teacher_standard_deviation": 0.5360801670126888
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.36235500586011127,
+          "standardized_rmse": 0.6019593058173545,
+          "standardized_mae": 0.4087231161321199,
+          "pearson_correlation": 0.06826886651263264,
+          "local_r_squared": -0.036966652001332756,
+          "teacher_standard_deviation": 0.591132364552054
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.3664254413728943,
+          "standardized_rmse": 0.6053308528176093,
+          "standardized_mae": 0.4033283855758161,
+          "pearson_correlation": 0.051807332271238446,
+          "local_r_squared": -0.048395758588196,
+          "teacher_standard_deviation": 0.5911942238004201
+        }
+      ]
+    },
+    "15-24|B9": {
+      "examples": 196,
+      "standardized_mse": 0.35001355927832417,
+      "standardized_rmse": 0.5916194378807412,
+      "standardized_mae": 0.4154354689049278,
+      "relative_to_saved_training_mean_baseline": 0.9811257072689253,
+      "variance_explained_vs_saved_training_mean": 0.01887429273107466,
+      "mean_channel_pearson_correlation": -0.06865491055997683,
+      "mean_channel_local_r_squared": -0.036242124775067164,
+      "sign_agreement": 0.475765306122449,
+      "maximum_absolute_standardized_error": 2.2687911799810947,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.3467781024044711,
+          "standardized_rmse": 0.5888786822465821,
+          "standardized_mae": 0.4197809069879013,
+          "pearson_correlation": -0.04665649790101647,
+          "local_r_squared": -0.014998029814764724,
+          "teacher_standard_deviation": 0.5845117330178561
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.3354687064170309,
+          "standardized_rmse": 0.5791966042865159,
+          "standardized_mae": 0.42341515763315796,
+          "pearson_correlation": -0.039990193625026815,
+          "local_r_squared": -0.014193276419053102,
+          "teacher_standard_deviation": 0.5751294988505046
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.34367278607319673,
+          "standardized_rmse": 0.5862361180217377,
+          "standardized_mae": 0.4054202982882034,
+          "pearson_correlation": -0.08406266543777939,
+          "local_r_squared": -0.05675137129481067,
+          "teacher_standard_deviation": 0.5702774011574369
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.37413464221859777,
+          "standardized_rmse": 0.6116654659359132,
+          "standardized_mae": 0.4131255127104483,
+          "pearson_correlation": -0.10391028527608466,
+          "local_r_squared": -0.05902582157164016,
+          "teacher_standard_deviation": 0.5943752085200975
+        }
+      ]
+    },
+    "25-34|B2": {
+      "examples": 5969,
+      "standardized_mse": 0.34216581846367555,
+      "standardized_rmse": 0.5849494153033026,
+      "standardized_mae": 0.43869485507502354,
+      "relative_to_saved_training_mean_baseline": 0.6302994004431802,
+      "variance_explained_vs_saved_training_mean": 0.3697005995568198,
+      "mean_channel_pearson_correlation": 0.5704836109673919,
+      "mean_channel_local_r_squared": 0.3349913590453534,
+      "sign_agreement": 0.5,
+      "maximum_absolute_standardized_error": 3.011677994764626,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.3845282461865782,
+          "standardized_rmse": 0.6201034157191672,
+          "standardized_mae": 0.47643855513253736,
+          "pearson_correlation": 0.4300404753771787,
+          "local_r_squared": 0.1771249563216155,
+          "teacher_standard_deviation": 0.6835923249187453
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.44416258564609057,
+          "standardized_rmse": 0.6664552390416708,
+          "standardized_mae": 0.5200904293346763,
+          "pearson_correlation": 0.44657890654520926,
+          "local_r_squared": 0.19626285092832252,
+          "teacher_standard_deviation": 0.7433852937673634
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.28579362794250834,
+          "standardized_rmse": 0.5345966965316081,
+          "standardized_mae": 0.39293923116387347,
+          "pearson_correlation": 0.7109182610099047,
+          "local_r_squared": 0.4959331455688867,
+          "teacher_standard_deviation": 0.7529778490024983
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.2541788140795251,
+          "standardized_rmse": 0.5041614960303148,
+          "standardized_mae": 0.3653112046690068,
+          "pearson_correlation": 0.6943968009372748,
+          "local_r_squared": 0.4706444833625887,
+          "teacher_standard_deviation": 0.6929405123459259
+        }
+      ]
+    },
+    "25-34|B3": {
+      "examples": 3949,
+      "standardized_mse": 0.8948180844639694,
+      "standardized_rmse": 0.9459482461868458,
+      "standardized_mae": 0.6902504342588796,
+      "relative_to_saved_training_mean_baseline": 1.0199811662577707,
+      "variance_explained_vs_saved_training_mean": -0.01998116625777069,
+      "mean_channel_pearson_correlation": 0.048179571787682174,
+      "mean_channel_local_r_squared": -0.02110477705956504,
+      "sign_agreement": 0.4704355533046341,
+      "maximum_absolute_standardized_error": 4.726119432878085,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.8760892385102117,
+          "standardized_rmse": 0.9359963880860929,
+          "standardized_mae": 0.692765537906863,
+          "pearson_correlation": 0.006420555105733605,
+          "local_r_squared": -0.023374414171228874,
+          "teacher_standard_deviation": 0.9252453165705297
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.8874812904343605,
+          "standardized_rmse": 0.9420622540121011,
+          "standardized_mae": 0.6936756517527621,
+          "pearson_correlation": 0.010913786163692658,
+          "local_r_squared": -0.025884416936305277,
+          "teacher_standard_deviation": 0.930101589573641
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.9162537692778637,
+          "standardized_rmse": 0.9572114548404985,
+          "standardized_mae": 0.6874751979783186,
+          "pearson_correlation": 0.09453905428598945,
+          "local_r_squared": -0.01703815015192034,
+          "teacher_standard_deviation": 0.949159644697939
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.8994480396334414,
+          "standardized_rmse": 0.9483923447779624,
+          "standardized_mae": 0.6870853493975745,
+          "pearson_correlation": 0.080844891595313,
+          "local_r_squared": -0.018122126978805664,
+          "teacher_standard_deviation": 0.9399139637861049
+        }
+      ]
+    },
+    "25-34|B4": {
+      "examples": 2898,
+      "standardized_mse": 0.860445176664946,
+      "standardized_rmse": 0.9276018416675045,
+      "standardized_mae": 0.694973210732404,
+      "relative_to_saved_training_mean_baseline": 1.0170804066058357,
+      "variance_explained_vs_saved_training_mean": -0.017080406605835652,
+      "mean_channel_pearson_correlation": -0.004036645891942937,
+      "mean_channel_local_r_squared": -0.023704834839962163,
+      "sign_agreement": 0.4901656314699793,
+      "maximum_absolute_standardized_error": 4.594701338982706,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.8183648540860802,
+          "standardized_rmse": 0.904635204978272,
+          "standardized_mae": 0.6924762876689532,
+          "pearson_correlation": 0.0013264116025110376,
+          "local_r_squared": -0.012982406077280517,
+          "teacher_standard_deviation": 0.8988195987414468
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.7820437009220174,
+          "standardized_rmse": 0.8843323475492781,
+          "standardized_mae": 0.669536874832426,
+          "pearson_correlation": 0.002195226447620822,
+          "local_r_squared": -0.016204766979477148,
+          "teacher_standard_deviation": 0.8772530710029424
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.9056861549345533,
+          "standardized_rmse": 0.9516754462181701,
+          "standardized_mae": 0.696975391871833,
+          "pearson_correlation": 0.0017250447044420733,
+          "local_r_squared": -0.033793531216306016,
+          "teacher_standard_deviation": 0.9359916173278642
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.9356859967171328,
+          "standardized_rmse": 0.9673086357089618,
+          "standardized_mae": 0.720904288556404,
+          "pearson_correlation": -0.021393266322345682,
+          "local_r_squared": -0.03183863508678497,
+          "teacher_standard_deviation": 0.9522679602623735
+        }
+      ]
+    },
+    "25-34|B5": {
+      "examples": 2202,
+      "standardized_mse": 0.9307046208428362,
+      "standardized_rmse": 0.9647303358155771,
+      "standardized_mae": 0.7273022070988346,
+      "relative_to_saved_training_mean_baseline": 0.9961701576234514,
+      "variance_explained_vs_saved_training_mean": 0.003829842376548598,
+      "mean_channel_pearson_correlation": -0.0005631975609157893,
+      "mean_channel_local_r_squared": -0.01181428548199498,
+      "sign_agreement": 0.494550408719346,
+      "maximum_absolute_standardized_error": 3.694987188409024,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.943456538822724,
+          "standardized_rmse": 0.9713169095731444,
+          "standardized_mae": 0.744263510503529,
+          "pearson_correlation": -0.01449243101375952,
+          "local_r_squared": -0.009903770651899624,
+          "teacher_standard_deviation": 0.9665424940346319
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.8821327733657078,
+          "standardized_rmse": 0.9392192360496605,
+          "standardized_mae": 0.7109546991529865,
+          "pearson_correlation": 0.012844685688691194,
+          "local_r_squared": -0.006510068560410698,
+          "teacher_standard_deviation": 0.9361768916103798
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.927639205379195,
+          "standardized_rmse": 0.9631402833332199,
+          "standardized_mae": 0.7131102984165124,
+          "pearson_correlation": 0.0022166079116142635,
+          "local_r_squared": -0.016832137162551275,
+          "teacher_standard_deviation": 0.9551353432747389
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.969589965803718,
+          "standardized_rmse": 0.9846775948521008,
+          "standardized_mae": 0.7408803203223104,
+          "pearson_correlation": -0.002821652830209095,
+          "local_r_squared": -0.014011165553118321,
+          "teacher_standard_deviation": 0.97785100760872
+        }
+      ]
+    },
+    "25-34|B6": {
+      "examples": 1625,
+      "standardized_mse": 0.8641611777292798,
+      "standardized_rmse": 0.9296026988607982,
+      "standardized_mae": 0.6976234949068576,
+      "relative_to_saved_training_mean_baseline": 0.9811921047763968,
+      "variance_explained_vs_saved_training_mean": 0.018807895223603155,
+      "mean_channel_pearson_correlation": 0.0094343993814945,
+      "mean_channel_local_r_squared": -0.010895856854602759,
+      "sign_agreement": 0.47446153846153843,
+      "maximum_absolute_standardized_error": 3.457834043713662,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.8508308963919251,
+          "standardized_rmse": 0.9224049524975053,
+          "standardized_mae": 0.7007621388519136,
+          "pearson_correlation": 0.009591239656786483,
+          "local_r_squared": -0.013480682560998769,
+          "teacher_standard_deviation": 0.9162497907121069
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.7831538870438564,
+          "standardized_rmse": 0.8849598222766141,
+          "standardized_mae": 0.6649572699598079,
+          "pearson_correlation": 0.027517450733007605,
+          "local_r_squared": -0.006611329883762895,
+          "teacher_standard_deviation": 0.8820488676519888
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.8892418977109721,
+          "standardized_rmse": 0.9429962341976621,
+          "standardized_mae": 0.6998491369142829,
+          "pearson_correlation": 0.00331029519897522,
+          "local_r_squared": -0.01266140412042871,
+          "teacher_standard_deviation": 0.9370825042088495
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.9334180297703653,
+          "standardized_rmse": 0.966135616655532,
+          "standardized_mae": 0.7249254339014263,
+          "pearson_correlation": -0.0026813880627913067,
+          "local_r_squared": -0.010830010853220662,
+          "teacher_standard_deviation": 0.9609461010933988
+        }
+      ]
+    },
+    "25-34|B7": {
+      "examples": 1108,
+      "standardized_mse": 0.8517842456659377,
+      "standardized_rmse": 0.9229215815365559,
+      "standardized_mae": 0.6983447995574782,
+      "relative_to_saved_training_mean_baseline": 0.9903474714849192,
+      "variance_explained_vs_saved_training_mean": 0.009652528515080805,
+      "mean_channel_pearson_correlation": -0.026574085779345006,
+      "mean_channel_local_r_squared": -0.01392199952493528,
+      "sign_agreement": 0.48804151624548736,
+      "maximum_absolute_standardized_error": 4.456415542366333,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.8458026994087454,
+          "standardized_rmse": 0.9196753228225413,
+          "standardized_mae": 0.698303222189875,
+          "pearson_correlation": -0.011755593740188558,
+          "local_r_squared": -0.0074732496725054,
+          "teacher_standard_deviation": 0.9162579832596504
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.7831461727952324,
+          "standardized_rmse": 0.884955463735454,
+          "standardized_mae": 0.6665920580553956,
+          "pearson_correlation": -0.00564226958756286,
+          "local_r_squared": -0.007499539556800272,
+          "teacher_standard_deviation": 0.8816556333325377
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.8587023386312223,
+          "standardized_rmse": 0.9266619333021198,
+          "standardized_mae": 0.698205489423014,
+          "pearson_correlation": -0.03944257897203018,
+          "local_r_squared": -0.021589592120161427,
+          "teacher_standard_deviation": 0.9168179191823732
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.9194857718285505,
+          "standardized_rmse": 0.9588982072298136,
+          "standardized_mae": 0.7302784285616278,
+          "pearson_correlation": -0.04945590081759843,
+          "local_r_squared": -0.01912561675027402,
+          "teacher_standard_deviation": 0.9498579185212727
+        }
+      ]
+    },
+    "25-34|B8": {
+      "examples": 704,
+      "standardized_mse": 0.7884654010816874,
+      "standardized_rmse": 0.8879557427494275,
+      "standardized_mae": 0.6678974358480029,
+      "relative_to_saved_training_mean_baseline": 0.9820338559382632,
+      "variance_explained_vs_saved_training_mean": 0.0179661440617368,
+      "mean_channel_pearson_correlation": 0.01786550176560775,
+      "mean_channel_local_r_squared": -0.004008239056795204,
+      "sign_agreement": 0.49254261363636365,
+      "maximum_absolute_standardized_error": 3.0561172192754684,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.7637525120340874,
+          "standardized_rmse": 0.8739293518552215,
+          "standardized_mae": 0.668190075943593,
+          "pearson_correlation": -0.03913681486830727,
+          "local_r_squared": -0.011055763426737197,
+          "teacher_standard_deviation": 0.8691380658641894
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.7291962302091733,
+          "standardized_rmse": 0.8539298742924816,
+          "standardized_mae": 0.6486320747717629,
+          "pearson_correlation": -0.03392501368369122,
+          "local_r_squared": -0.012435088630196045,
+          "teacher_standard_deviation": 0.8486695365073268
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.8087854457564494,
+          "standardized_rmse": 0.8993249945133569,
+          "standardized_mae": 0.6640191356502592,
+          "pearson_correlation": 0.07272184474684812,
+          "local_r_squared": 0.0033097805390644996,
+          "teacher_standard_deviation": 0.9008169833358082
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.8521274163270395,
+          "standardized_rmse": 0.9231074782098991,
+          "standardized_mae": 0.6907484570263962,
+          "pearson_correlation": 0.07180199086758138,
+          "local_r_squared": 0.004148115290687926,
+          "teacher_standard_deviation": 0.9250280334155814
+        }
+      ]
+    },
+    "25-34|B9": {
+      "examples": 404,
+      "standardized_mse": 0.7343079220632166,
+      "standardized_rmse": 0.8569176868656736,
+      "standardized_mae": 0.6402219078094554,
+      "relative_to_saved_training_mean_baseline": 0.9939762365905738,
+      "variance_explained_vs_saved_training_mean": 0.0060237634094262305,
+      "mean_channel_pearson_correlation": -0.033452985520074155,
+      "mean_channel_local_r_squared": -0.01866438861433173,
+      "sign_agreement": 0.4771039603960396,
+      "maximum_absolute_standardized_error": 3.0071125105694203,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.6343435102245351,
+          "standardized_rmse": 0.7964568476851305,
+          "standardized_mae": 0.5994508581983186,
+          "pearson_correlation": 0.012061034964635833,
+          "local_r_squared": -0.006568679021113466,
+          "teacher_standard_deviation": 0.7938538297869653
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.5903684039820224,
+          "standardized_rmse": 0.7683543479294058,
+          "standardized_mae": 0.5802944605826604,
+          "pearson_correlation": 0.007581040622140675,
+          "local_r_squared": -0.009788537966962663,
+          "teacher_standard_deviation": 0.7646211993786687
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.8335320305538182,
+          "standardized_rmse": 0.9129797536385011,
+          "standardized_mae": 0.6808190543695204,
+          "pearson_correlation": -0.07129330018461293,
+          "local_r_squared": -0.030519649092127343,
+          "teacher_standard_deviation": 0.899358840818739
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.8789877434924909,
+          "standardized_rmse": 0.9375434621885488,
+          "standardized_mae": 0.7003232580873222,
+          "pearson_correlation": -0.0821607174824602,
+          "local_r_squared": -0.02778068837712344,
+          "teacher_standard_deviation": 0.9247858649657655
+        }
+      ]
+    },
+    "35-44|B2": {
+      "examples": 5926,
+      "standardized_mse": 0.4462739203909016,
+      "standardized_rmse": 0.6680373645170617,
+      "standardized_mae": 0.5068769537565642,
+      "relative_to_saved_training_mean_baseline": 0.6254727436824828,
+      "variance_explained_vs_saved_training_mean": 0.37452725631751715,
+      "mean_channel_pearson_correlation": 0.5533066753938262,
+      "mean_channel_local_r_squared": 0.3151906426173161,
+      "sign_agreement": 0.5,
+      "maximum_absolute_standardized_error": 3.9599083050208215,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.49266861597301703,
+          "standardized_rmse": 0.7019035660067678,
+          "standardized_mae": 0.5456847725280616,
+          "pearson_correlation": 0.4068866265379761,
+          "local_r_squared": 0.15612814047986967,
+          "teacher_standard_deviation": 0.7640806411133462
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.5703759673155645,
+          "standardized_rmse": 0.7552323929199306,
+          "standardized_mae": 0.5941904306018412,
+          "pearson_correlation": 0.42271335161412543,
+          "local_r_squared": 0.17338368472506627,
+          "teacher_standard_deviation": 0.8306701849489788
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.383571469134451,
+          "standardized_rmse": 0.6193314695172941,
+          "standardized_mae": 0.45967076861766,
+          "pearson_correlation": 0.6993712758443841,
+          "local_r_squared": 0.47663913160978755,
+          "teacher_standard_deviation": 0.8560961111991666
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.3384796291405739,
+          "standardized_rmse": 0.5817900215202851,
+          "standardized_mae": 0.4279618432786938,
+          "pearson_correlation": 0.6842554475788191,
+          "local_r_squared": 0.45461161365454084,
+          "teacher_standard_deviation": 0.7877951910019221
+        }
+      ]
+    },
+    "35-44|B3": {
+      "examples": 3969,
+      "standardized_mse": 1.3184588087977671,
+      "standardized_rmse": 1.1482416160363493,
+      "standardized_mae": 0.8577470060420715,
+      "relative_to_saved_training_mean_baseline": 1.025127225444981,
+      "variance_explained_vs_saved_training_mean": -0.025127225444981027,
+      "mean_channel_pearson_correlation": 0.036865871415534324,
+      "mean_channel_local_r_squared": -0.02528415693028846,
+      "sign_agreement": 0.495275888133031,
+      "maximum_absolute_standardized_error": 5.845740207492022,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.352155222516432,
+          "standardized_rmse": 1.1628220940954088,
+          "standardized_mae": 0.8943023854821296,
+          "pearson_correlation": 0.005203329693642372,
+          "local_r_squared": -0.02296809141754874,
+          "teacher_standard_deviation": 1.1496939110504483
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.3592144133713902,
+          "standardized_rmse": 1.1658535128271434,
+          "standardized_mae": 0.8862469588637851,
+          "pearson_correlation": 0.0024325112864418655,
+          "local_r_squared": -0.028683966768645597,
+          "teacher_standard_deviation": 1.1494841841753065
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.2882855636387363,
+          "standardized_rmse": 1.1350266797034934,
+          "standardized_mae": 0.8212459435569239,
+          "pearson_correlation": 0.07571593423315955,
+          "local_r_squared": -0.025434748565444476,
+          "teacher_standard_deviation": 1.1208617658056734
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 1.274180035664509,
+          "standardized_rmse": 1.1287958343582372,
+          "standardized_mae": 0.8291927362654475,
+          "pearson_correlation": 0.06411171044889352,
+          "local_r_squared": -0.024049820969515023,
+          "teacher_standard_deviation": 1.1154621929651491
+        }
+      ]
+    },
+    "35-44|B4": {
+      "examples": 2938,
+      "standardized_mse": 1.3710103134709586,
+      "standardized_rmse": 1.170901496058041,
+      "standardized_mae": 0.89962668948198,
+      "relative_to_saved_training_mean_baseline": 1.015272725678431,
+      "variance_explained_vs_saved_training_mean": -0.015272725678431076,
+      "mean_channel_pearson_correlation": -0.01330745001251357,
+      "mean_channel_local_r_squared": -0.024222496730854637,
+      "sign_agreement": 0.49753233492171545,
+      "maximum_absolute_standardized_error": 5.328636576051837,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.405089894270618,
+          "standardized_rmse": 1.185364878115856,
+          "standardized_mae": 0.9353847403720155,
+          "pearson_correlation": -0.0186214494084043,
+          "local_r_squared": -0.020313866509520606,
+          "teacher_standard_deviation": 1.1735055844543218
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.3335525044802974,
+          "standardized_rmse": 1.1547954383700594,
+          "standardized_mae": 0.8911445303019793,
+          "pearson_correlation": -0.028087137370841033,
+          "local_r_squared": -0.022974872479632147,
+          "teacher_standard_deviation": 1.141754091497342
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.340140992224019,
+          "standardized_rmse": 1.1576445880424695,
+          "standardized_mae": 0.8646346384419834,
+          "pearson_correlation": 0.0030204755082767305,
+          "local_r_squared": -0.02790147857006664,
+          "teacher_standard_deviation": 1.1418248760601468
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 1.4052578629088994,
+          "standardized_rmse": 1.1854357270256788,
+          "standardized_mae": 0.9073428488119418,
+          "pearson_correlation": -0.00954168877908568,
+          "local_r_squared": -0.025699769364199154,
+          "teacher_standard_deviation": 1.1704904726915963
+        }
+      ]
+    },
+    "35-44|B5": {
+      "examples": 2291,
+      "standardized_mse": 1.4752090322141813,
+      "standardized_rmse": 1.2145818343010821,
+      "standardized_mae": 0.941188171492082,
+      "relative_to_saved_training_mean_baseline": 0.9970605313718853,
+      "variance_explained_vs_saved_training_mean": 0.002939468628114672,
+      "mean_channel_pearson_correlation": 0.004823630819442036,
+      "mean_channel_local_r_squared": -0.011692006561629165,
+      "sign_agreement": 0.5033828022697512,
+      "maximum_absolute_standardized_error": 4.384450320902127,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.5234521641821452,
+          "standardized_rmse": 1.2342820440167415,
+          "standardized_mae": 0.9712648349833801,
+          "pearson_correlation": 0.009839070441720067,
+          "local_r_squared": -0.010588735029279928,
+          "teacher_standard_deviation": 1.2277987435289275
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.395582690960363,
+          "standardized_rmse": 1.181347828101598,
+          "standardized_mae": 0.9051312047040455,
+          "pearson_correlation": 0.030416082627407713,
+          "local_r_squared": -0.004749887277889719,
+          "teacher_standard_deviation": 1.1785521490293882
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.4436854344656271,
+          "standardized_rmse": 1.2015346164241907,
+          "standardized_mae": 0.9172798729372947,
+          "pearson_correlation": -0.0013559985188824626,
+          "local_r_squared": -0.015183769775934053,
+          "teacher_standard_deviation": 1.1925152855265346
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 1.5381158392485894,
+          "standardized_rmse": 1.240207982254827,
+          "standardized_mae": 0.9710767733436072,
+          "pearson_correlation": -0.019604631272477177,
+          "local_r_squared": -0.01624563416341296,
+          "teacher_standard_deviation": 1.2302551049217754
+        }
+      ]
+    },
+    "35-44|B6": {
+      "examples": 1691,
+      "standardized_mse": 1.4278789452104206,
+      "standardized_rmse": 1.1949388876467368,
+      "standardized_mae": 0.9251725464772627,
+      "relative_to_saved_training_mean_baseline": 0.9930085722149583,
+      "variance_explained_vs_saved_training_mean": 0.006991427785041693,
+      "mean_channel_pearson_correlation": 0.006454517277439585,
+      "mean_channel_local_r_squared": -0.008186671137442536,
+      "sign_agreement": 0.498521584861029,
+      "maximum_absolute_standardized_error": 4.597941356701284,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.4220434055285989,
+          "standardized_rmse": 1.1924946144652389,
+          "standardized_mae": 0.9369452691396114,
+          "pearson_correlation": -0.0019723303922701517,
+          "local_r_squared": -0.00953541989232276,
+          "teacher_standard_deviation": 1.1868494856087084
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.2999696750388954,
+          "standardized_rmse": 1.1401621266464237,
+          "standardized_mae": 0.8723144266409456,
+          "pearson_correlation": 0.0052291776168307885,
+          "local_r_squared": -0.007323685125786739,
+          "teacher_standard_deviation": 1.1360098261794425
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.4480662593666844,
+          "standardized_rmse": 1.2033562479027915,
+          "standardized_mae": 0.9205610091260807,
+          "pearson_correlation": 0.014521993736927807,
+          "local_r_squared": -0.008136168203862315,
+          "teacher_standard_deviation": 1.1984905644465649
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 1.5414364409075025,
+          "standardized_rmse": 1.2415459882370457,
+          "standardized_mae": 0.9708694810024129,
+          "pearson_correlation": 0.008039228148269894,
+          "local_r_squared": -0.00775141132779833,
+          "teacher_standard_deviation": 1.236761916006001
+        }
+      ]
+    },
+    "35-44|B7": {
+      "examples": 1301,
+      "standardized_mse": 1.4471671998008082,
+      "standardized_rmse": 1.202982626558176,
+      "standardized_mae": 0.9430617271026859,
+      "relative_to_saved_training_mean_baseline": 0.9900769109342152,
+      "variance_explained_vs_saved_training_mean": 0.009923089065784763,
+      "mean_channel_pearson_correlation": -0.025802323193692005,
+      "mean_channel_local_r_squared": -0.014708563763748073,
+      "sign_agreement": 0.49039200614911604,
+      "maximum_absolute_standardized_error": 4.221206377834261,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.4803235358808813,
+          "standardized_rmse": 1.2166854712212525,
+          "standardized_mae": 0.9699757145533823,
+          "pearson_correlation": 0.007114737097910882,
+          "local_r_squared": -0.007216563118985331,
+          "teacher_standard_deviation": 1.2123189467844968
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.3617216363523161,
+          "standardized_rmse": 1.1669282910069136,
+          "standardized_mae": 0.9086550520192873,
+          "pearson_correlation": -0.00779754752824656,
+          "local_r_squared": -0.008706144121457982,
+          "teacher_standard_deviation": 1.161881497843225
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.4119777912023526,
+          "standardized_rmse": 1.1882667171987746,
+          "standardized_mae": 0.9168445645806739,
+          "pearson_correlation": -0.05171812056380319,
+          "local_r_squared": -0.02314403989249114,
+          "teacher_standard_deviation": 1.1747502430667935
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 1.5346458357676827,
+          "standardized_rmse": 1.2388082320390363,
+          "standardized_mae": 0.9767715772573999,
+          "pearson_correlation": -0.050808361780629155,
+          "local_r_squared": -0.019767507922057836,
+          "teacher_standard_deviation": 1.2267427429685003
+        }
+      ]
+    },
+    "35-44|B8": {
+      "examples": 821,
+      "standardized_mse": 1.3445599253227591,
+      "standardized_rmse": 1.1595516052866122,
+      "standardized_mae": 0.8988951042132849,
+      "relative_to_saved_training_mean_baseline": 0.9840376637684352,
+      "variance_explained_vs_saved_training_mean": 0.015962336231564844,
+      "mean_channel_pearson_correlation": 0.005691631111273723,
+      "mean_channel_local_r_squared": -0.006742418030645014,
+      "sign_agreement": 0.5115712545676004,
+      "maximum_absolute_standardized_error": 3.874154961226503,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.4169469966250148,
+          "standardized_rmse": 1.190355827735982,
+          "standardized_mae": 0.9480057966049258,
+          "pearson_correlation": -0.0005992276723565589,
+          "local_r_squared": -0.007247356921762371,
+          "teacher_standard_deviation": 1.1860656661785025
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.2661576418289828,
+          "standardized_rmse": 1.1252367047999203,
+          "standardized_mae": 0.8752160078304022,
+          "pearson_correlation": 0.01778428977556073,
+          "local_r_squared": -0.0037892524144342854,
+          "teacher_standard_deviation": 1.1231108415199602
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.2861971718219163,
+          "standardized_rmse": 1.1341063317969424,
+          "standardized_mae": 0.8550162755815527,
+          "pearson_correlation": 0.003979608595931978,
+          "local_r_squared": -0.008688113210861825,
+          "teacher_standard_deviation": 1.1292115813125723
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 1.4089378910151231,
+          "standardized_rmse": 1.1869868958902297,
+          "standardized_mae": 0.9173423368362587,
+          "pearson_correlation": 0.0016018537459587432,
+          "local_r_squared": -0.007244949575521575,
+          "teacher_standard_deviation": 1.1827102896547037
+        }
+      ]
+    },
+    "35-44|B9": {
+      "examples": 614,
+      "standardized_mse": 1.3829980828408923,
+      "standardized_rmse": 1.1760093889254848,
+      "standardized_mae": 0.9247903591888431,
+      "relative_to_saved_training_mean_baseline": 0.9804683498934549,
+      "variance_explained_vs_saved_training_mean": 0.019531650106545118,
+      "mean_channel_pearson_correlation": -0.034159179027918735,
+      "mean_channel_local_r_squared": -0.014302798875412748,
+      "sign_agreement": 0.4812703583061889,
+      "maximum_absolute_standardized_error": 3.8926245600288656,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.4578735720877443,
+          "standardized_rmse": 1.207424354602699,
+          "standardized_mae": 0.9599757868721603,
+          "pearson_correlation": -0.08244959155615529,
+          "local_r_squared": -0.021953366362878368,
+          "teacher_standard_deviation": 1.194385142435264
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.3295106393143952,
+          "standardized_rmse": 1.1530440751829025,
+          "standardized_mae": 0.9001412949312818,
+          "pearson_correlation": -0.07761154892278606,
+          "local_r_squared": -0.021304115787403877,
+          "teacher_standard_deviation": 1.1409546101307506
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.3094805273291503,
+          "standardized_rmse": 1.1443253590343745,
+          "standardized_mae": 0.8886418971386056,
+          "pearson_correlation": 0.005271128486772067,
+          "local_r_squared": -0.007830092245202591,
+          "teacher_standard_deviation": 1.1398714115884379
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 1.4351275926322795,
+          "standardized_rmse": 1.197968110023084,
+          "standardized_mae": 0.9504024578133248,
+          "pearson_correlation": 0.018153295880494354,
+          "local_r_squared": -0.006123621106166155,
+          "teacher_standard_deviation": 1.1943169189733993
+        }
+      ]
+    },
+    "45-52|B2": {
+      "examples": 4711,
+      "standardized_mse": 0.5868536075461921,
+      "standardized_rmse": 0.7660637098480727,
+      "standardized_mae": 0.5778697460390632,
+      "relative_to_saved_training_mean_baseline": 0.6232878536413472,
+      "variance_explained_vs_saved_training_mean": 0.3767121463586528,
+      "mean_channel_pearson_correlation": 0.5489022078301783,
+      "mean_channel_local_r_squared": 0.30441410943647385,
+      "sign_agreement": 0.5,
+      "maximum_absolute_standardized_error": 4.437584406769897,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.637678948594735,
+          "standardized_rmse": 0.7985480252274969,
+          "standardized_mae": 0.6172152069360187,
+          "pearson_correlation": 0.43423537852361066,
+          "local_r_squared": 0.177081003176758,
+          "teacher_standard_deviation": 0.8802833672369068
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.738317844803424,
+          "standardized_rmse": 0.8592542375824654,
+          "standardized_mae": 0.6711284176158628,
+          "pearson_correlation": 0.4487992459995981,
+          "local_r_squared": 0.19445927200564395,
+          "teacher_standard_deviation": 0.9573658483465597
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.5178801311785453,
+          "standardized_rmse": 0.7196388894289588,
+          "standardized_mae": 0.5299511838631799,
+          "pearson_correlation": 0.6636586020636606,
+          "local_r_squared": 0.4326660287065728,
+          "teacher_standard_deviation": 0.955421983810347
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.4535375056080643,
+          "standardized_rmse": 0.6734519326633968,
+          "standardized_mae": 0.4931841757411907,
+          "pearson_correlation": 0.6489156047338437,
+          "local_r_squared": 0.41345013385692075,
+          "teacher_standard_deviation": 0.8793345422829586
+        }
+      ]
+    },
+    "45-52|B3": {
+      "examples": 3194,
+      "standardized_mse": 1.8634290014976802,
+      "standardized_rmse": 1.3650747237780356,
+      "standardized_mae": 1.0263249194788262,
+      "relative_to_saved_training_mean_baseline": 1.0341955987420535,
+      "variance_explained_vs_saved_training_mean": -0.03419559874205347,
+      "mean_channel_pearson_correlation": -0.011596126807530275,
+      "mean_channel_local_r_squared": -0.037031840475017785,
+      "sign_agreement": 0.4966343143393864,
+      "maximum_absolute_standardized_error": 5.897713599290445,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.8292385508846376,
+          "standardized_rmse": 1.352493456873133,
+          "standardized_mae": 1.0424398413154008,
+          "pearson_correlation": -0.019839545634877602,
+          "local_r_squared": -0.030521489695656268,
+          "teacher_standard_deviation": 1.3323141684809994
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.8258228434258794,
+          "standardized_rmse": 1.351230122305553,
+          "standardized_mae": 1.0251307456480387,
+          "pearson_correlation": -0.01707240056142483,
+          "local_r_squared": -0.03355185054429999,
+          "teacher_standard_deviation": 1.3291169108490182
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.9043267761078713,
+          "standardized_rmse": 1.3799734693492738,
+          "standardized_mae": 1.0111755912684521,
+          "pearson_correlation": -0.001849135476836746,
+          "local_r_squared": -0.04443761646912714,
+          "teacher_standard_deviation": 1.3502975649287392
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 1.8943278355723325,
+          "standardized_rmse": 1.376345827026163,
+          "standardized_mae": 1.0265534996834136,
+          "pearson_correlation": -0.007623425556981924,
+          "local_r_squared": -0.03961640519098775,
+          "teacher_standard_deviation": 1.3498670872819138
+        }
+      ]
+    },
+    "45-52|B4": {
+      "examples": 2311,
+      "standardized_mse": 1.895700656629675,
+      "standardized_rmse": 1.3768444562221527,
+      "standardized_mae": 1.0744598472244042,
+      "relative_to_saved_training_mean_baseline": 1.0171608090785014,
+      "variance_explained_vs_saved_training_mean": -0.01716080907850137,
+      "mean_channel_pearson_correlation": -0.023365084892898833,
+      "mean_channel_local_r_squared": -0.02444083306112227,
+      "sign_agreement": 0.512440501947209,
+      "maximum_absolute_standardized_error": 4.982763639683359,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.9998773233540135,
+          "standardized_rmse": 1.4141701889638367,
+          "standardized_mae": 1.1330203367536131,
+          "pearson_correlation": -0.03311736584446903,
+          "local_r_squared": -0.021339722156525243,
+          "teacher_standard_deviation": 1.3993184699239065
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.8954317606530726,
+          "standardized_rmse": 1.3767468033930832,
+          "standardized_mae": 1.0740377758847082,
+          "pearson_correlation": -0.04422186381839687,
+          "local_r_squared": -0.023841406620133565,
+          "teacher_standard_deviation": 1.3606227619962181
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.790591833553548,
+          "standardized_rmse": 1.3381299763302323,
+          "standardized_mae": 1.014881798472122,
+          "pearson_correlation": 0.005360627313761819,
+          "local_r_squared": -0.0247763787910229,
+          "teacher_standard_deviation": 1.3218547822188043
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 1.8969017089580653,
+          "standardized_rmse": 1.3772805483844115,
+          "standardized_mae": 1.075899477787174,
+          "pearson_correlation": -0.021481737222491238,
+          "local_r_squared": -0.027805824676807367,
+          "teacher_standard_deviation": 1.3585226281881329
+        }
+      ]
+    },
+    "45-52|B5": {
+      "examples": 1920,
+      "standardized_mse": 2.051750576080573,
+      "standardized_rmse": 1.4323933035589678,
+      "standardized_mae": 1.1394934220119908,
+      "relative_to_saved_training_mean_baseline": 1.0018650902207613,
+      "variance_explained_vs_saved_training_mean": -0.0018650902207613118,
+      "mean_channel_pearson_correlation": -0.029024402180445726,
+      "mean_channel_local_r_squared": -0.027203235878391296,
+      "sign_agreement": 0.4861979166666667,
+      "maximum_absolute_standardized_error": 5.367791216152378,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 2.135102737289532,
+          "standardized_rmse": 1.4611990751740613,
+          "standardized_mae": 1.1875215409685387,
+          "pearson_correlation": -0.017762129994298163,
+          "local_r_squared": -0.02840539029434752,
+          "teacher_standard_deviation": 1.4408780203089235
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.965593730313097,
+          "standardized_rmse": 1.4019963374820552,
+          "standardized_mae": 1.1064849851497949,
+          "pearson_correlation": -0.03406534000907177,
+          "local_r_squared": -0.029044245486580023,
+          "teacher_standard_deviation": 1.3820694108726863
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.974683482939331,
+          "standardized_rmse": 1.405234316026808,
+          "standardized_mae": 1.0909769280984383,
+          "pearson_correlation": -0.03798617281122258,
+          "local_r_squared": -0.028221473487169302,
+          "teacher_standard_deviation": 1.385815492166792
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 2.1316223537803323,
+          "standardized_rmse": 1.4600076553841532,
+          "standardized_mae": 1.1729902338311906,
+          "pearson_correlation": -0.02628396590719039,
+          "local_r_squared": -0.02314183424546834,
+          "teacher_standard_deviation": 1.44340169756078
+        }
+      ]
+    },
+    "45-52|B6": {
+      "examples": 1452,
+      "standardized_mse": 1.9174511561938947,
+      "standardized_rmse": 1.3847206058241117,
+      "standardized_mae": 1.1100114877944578,
+      "relative_to_saved_training_mean_baseline": 0.999166865598185,
+      "variance_explained_vs_saved_training_mean": 0.0008331344018149833,
+      "mean_channel_pearson_correlation": -0.02115979370975827,
+      "mean_channel_local_r_squared": -0.014156636716889326,
+      "sign_agreement": 0.5139462809917356,
+      "maximum_absolute_standardized_error": 4.481073050828327,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.9973804205458634,
+          "standardized_rmse": 1.413287097707279,
+          "standardized_mae": 1.1509609715254885,
+          "pearson_correlation": -0.024391707228179207,
+          "local_r_squared": -0.010037317825637215,
+          "teacher_standard_deviation": 1.4062472436504505
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.8201601029281793,
+          "standardized_rmse": 1.3491330931113428,
+          "standardized_mae": 1.0648185630561962,
+          "pearson_correlation": -0.024247120154449665,
+          "local_r_squared": -0.010912996986368384,
+          "teacher_standard_deviation": 1.3418312600279996
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.8252566029267052,
+          "standardized_rmse": 1.3510205782765505,
+          "standardized_mae": 1.0679647312487823,
+          "pearson_correlation": -0.016579949092481935,
+          "local_r_squared": -0.017294304627017976,
+          "teacher_standard_deviation": 1.3394874765410305
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 2.027007498374832,
+          "standardized_rmse": 1.4237301353749705,
+          "standardized_mae": 1.1563016853473647,
+          "pearson_correlation": -0.01942039836392228,
+          "local_r_squared": -0.01838192742853373,
+          "teacher_standard_deviation": 1.4108223655133056
+        }
+      ]
+    },
+    "45-52|B7": {
+      "examples": 1084,
+      "standardized_mse": 2.0248008347555237,
+      "standardized_rmse": 1.4229549658213094,
+      "standardized_mae": 1.1448254671682785,
+      "relative_to_saved_training_mean_baseline": 0.9918938474669841,
+      "variance_explained_vs_saved_training_mean": 0.008106152533015942,
+      "mean_channel_pearson_correlation": -0.010850630013493207,
+      "mean_channel_local_r_squared": -0.017315599797657732,
+      "sign_agreement": 0.49746309963099633,
+      "maximum_absolute_standardized_error": 5.743881289971365,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 2.169207508392081,
+          "standardized_rmse": 1.472822972523202,
+          "standardized_mae": 1.2015566923504506,
+          "pearson_correlation": 0.037813528079621184,
+          "local_r_squared": -0.006047577458144993,
+          "teacher_standard_deviation": 1.4683895654450358
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.9177327096461552,
+          "standardized_rmse": 1.3848222664465484,
+          "standardized_mae": 1.0968427902724578,
+          "pearson_correlation": 0.03597823971978415,
+          "local_r_squared": -0.001510405450698915,
+          "teacher_standard_deviation": 1.3837776281185368
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.8970688181272657,
+          "standardized_rmse": 1.3773412133989404,
+          "standardized_mae": 1.0898877274441645,
+          "pearson_correlation": -0.04678174620075802,
+          "local_r_squared": -0.02855762869924483,
+          "teacher_standard_deviation": 1.3580858616087252
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 2.115194302856594,
+          "standardized_rmse": 1.454370758388862,
+          "standardized_mae": 1.1910146586060404,
+          "pearson_correlation": -0.07041254165262013,
+          "local_r_squared": -0.03314678758254219,
+          "teacher_standard_deviation": 1.4308500374218782
+        }
+      ]
+    },
+    "45-52|B8": {
+      "examples": 780,
+      "standardized_mse": 1.9165306057764155,
+      "standardized_rmse": 1.3843881701952006,
+      "standardized_mae": 1.1137859706978848,
+      "relative_to_saved_training_mean_baseline": 0.9835412657921788,
+      "variance_explained_vs_saved_training_mean": 0.01645873420782118,
+      "mean_channel_pearson_correlation": -0.0003373328746689597,
+      "mean_channel_local_r_squared": -0.016973592257605752,
+      "sign_agreement": 0.4740384615384615,
+      "maximum_absolute_standardized_error": 4.814236191488031,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 2.08871659997667,
+          "standardized_rmse": 1.4452392881376668,
+          "standardized_mae": 1.190785438959575,
+          "pearson_correlation": -0.004750794709854152,
+          "local_r_squared": -0.023873968358880004,
+          "teacher_standard_deviation": 1.4282903713783668
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.8525903379129367,
+          "standardized_rmse": 1.3610989449385877,
+          "standardized_mae": 1.0948312890104295,
+          "pearson_correlation": 0.0009634263624576346,
+          "local_r_squared": -0.020761180732917328,
+          "teacher_standard_deviation": 1.3471861971889194
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 1.7754464331665754,
+          "standardized_rmse": 1.3324587922958726,
+          "standardized_mae": 1.0424497603863312,
+          "pearson_correlation": 0.0033671545802626676,
+          "local_r_squared": -0.012012824870285765,
+          "teacher_standard_deviation": 1.3245268875600562
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 1.9493690520494804,
+          "standardized_rmse": 1.3961980704933954,
+          "standardized_mae": 1.1270773944352035,
+          "pearson_correlation": -0.0009291177315419888,
+          "local_r_squared": -0.01124639506833991,
+          "teacher_standard_deviation": 1.3884125807648375
+        }
+      ]
+    },
+    "45-52|B9": {
+      "examples": 519,
+      "standardized_mse": 1.9374609068486988,
+      "standardized_rmse": 1.3919270479621764,
+      "standardized_mae": 1.1173148548740561,
+      "relative_to_saved_training_mean_baseline": 0.9867179363668082,
+      "variance_explained_vs_saved_training_mean": 0.013282063633191843,
+      "mean_channel_pearson_correlation": 0.004540458605070745,
+      "mean_channel_local_r_squared": -0.007191664804560072,
+      "sign_agreement": 0.5028901734104047,
+      "maximum_absolute_standardized_error": 4.348202551715217,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 1.8587201140102592,
+          "standardized_rmse": 1.3633488599805477,
+          "standardized_mae": 1.1126983993138437,
+          "pearson_correlation": -0.016423359877151437,
+          "local_r_squared": -0.009784148709048424,
+          "teacher_standard_deviation": 1.3567278026219087
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 1.667609501931969,
+          "standardized_rmse": 1.2913595556358302,
+          "standardized_mae": 1.0264713904054878,
+          "pearson_correlation": -0.018982910573476206,
+          "local_r_squared": -0.008112416963834468,
+          "teacher_standard_deviation": 1.2861531878941044
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 2.011095174042656,
+          "standardized_rmse": 1.4181308733832205,
+          "standardized_mae": 1.1208281522900283,
+          "pearson_correlation": 0.035831624989588674,
+          "local_r_squared": -0.004201595326344343,
+          "teacher_standard_deviation": 1.4151610226716145
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 2.2124188374099107,
+          "standardized_rmse": 1.4874201953079402,
+          "standardized_mae": 1.2092614774868642,
+          "pearson_correlation": 0.01773647988132195,
+          "local_r_squared": -0.006668498219013053,
+          "teacher_standard_deviation": 1.4824854327680128
+        }
+      ]
+    },
+    "53-60|B2": {
+      "examples": 5271,
+      "standardized_mse": 0.6952737654442933,
+      "standardized_rmse": 0.8338307774628455,
+      "standardized_mae": 0.6296454948886738,
+      "relative_to_saved_training_mean_baseline": 0.6217764556035045,
+      "variance_explained_vs_saved_training_mean": 0.3782235443964955,
+      "mean_channel_pearson_correlation": 0.5391690479627984,
+      "mean_channel_local_r_squared": 0.2917293571494438,
+      "sign_agreement": 0.5,
+      "maximum_absolute_standardized_error": 4.9160258315815435,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 0.7432206117885876,
+          "standardized_rmse": 0.8621024369462063,
+          "standardized_mae": 0.6661059480652978,
+          "pearson_correlation": 0.43088319853439877,
+          "local_r_squared": 0.1750688551776025,
+          "teacher_standard_deviation": 0.9491831555342871
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 0.860849973407467,
+          "standardized_rmse": 0.9278200113208741,
+          "standardized_mae": 0.72387108295626,
+          "pearson_correlation": 0.44528823498216485,
+          "local_r_squared": 0.19163928819410325,
+          "teacher_standard_deviation": 1.0319558952271515
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 0.6282545653602726,
+          "standardized_rmse": 0.7926251102256807,
+          "standardized_mae": 0.5841755350136949,
+          "pearson_correlation": 0.6472455938437311,
+          "local_r_squared": 0.40925416013073335,
+          "teacher_standard_deviation": 1.03125837993437
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 0.5487699112208461,
+          "standardized_rmse": 0.7407900588026584,
+          "standardized_mae": 0.544429413519443,
+          "pearson_correlation": 0.633259164490899,
+          "local_r_squared": 0.39095512509533614,
+          "teacher_standard_deviation": 0.9492279097603727
+        }
+      ]
+    },
+    "53-60|B3": {
+      "examples": 3205,
+      "standardized_mse": 2.2804797461843362,
+      "standardized_rmse": 1.510125738534489,
+      "standardized_mae": 1.15543234838394,
+      "relative_to_saved_training_mean_baseline": 1.030311456040004,
+      "variance_explained_vs_saved_training_mean": -0.03031145604000396,
+      "mean_channel_pearson_correlation": -0.0016830339356610085,
+      "mean_channel_local_r_squared": -0.03209935555387855,
+      "sign_agreement": 0.502418096723869,
+      "maximum_absolute_standardized_error": 6.1325407070536375,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 2.168428657638302,
+          "standardized_rmse": 1.4725585413280866,
+          "standardized_mae": 1.1537591957448325,
+          "pearson_correlation": 0.0030535984230269336,
+          "local_r_squared": -0.02285022273530557,
+          "teacher_standard_deviation": 1.4560173398875933
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 2.1263518405750954,
+          "standardized_rmse": 1.4582015774834065,
+          "standardized_mae": 1.1228505388639025,
+          "pearson_correlation": 0.003483484891768281,
+          "local_r_squared": -0.026492187343481133,
+          "teacher_standard_deviation": 1.439261603822382
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 2.40847181555631,
+          "standardized_rmse": 1.5519251965079728,
+          "standardized_mae": 1.1595779172935592,
+          "pearson_correlation": -0.005324588161926296,
+          "local_r_squared": -0.04238674429284783,
+          "teacher_standard_deviation": 1.520044646862324
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 2.4186666709676374,
+          "standardized_rmse": 1.5552063113836818,
+          "standardized_mae": 1.185541741633466,
+          "pearson_correlation": -0.007944630895512953,
+          "local_r_squared": -0.036668267843879665,
+          "teacher_standard_deviation": 1.5274538852648685
+        }
+      ]
+    },
+    "53-60|B4": {
+      "examples": 2611,
+      "standardized_mse": 2.4013756334881786,
+      "standardized_rmse": 1.5496372586796494,
+      "standardized_mae": 1.2317127457008332,
+      "relative_to_saved_training_mean_baseline": 1.0058504448899912,
+      "variance_explained_vs_saved_training_mean": -0.005850444889991202,
+      "mean_channel_pearson_correlation": 0.02059985303199642,
+      "mean_channel_local_r_squared": -0.013787959334633393,
+      "sign_agreement": 0.5127345844504021,
+      "maximum_absolute_standardized_error": 5.1384225089471,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 2.4267621446067995,
+          "standardized_rmse": 1.5578068380280012,
+          "standardized_mae": 1.2588637452196465,
+          "pearson_correlation": -0.010725055752400871,
+          "local_r_squared": -0.020618258703448245,
+          "teacher_standard_deviation": 1.5419913556766756
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 2.2722725189957287,
+          "standardized_rmse": 1.5074058905934158,
+          "standardized_mae": 1.1808205745210965,
+          "pearson_correlation": -0.025452302035033517,
+          "local_r_squared": -0.021750403706835453,
+          "teacher_standard_deviation": 1.4912752120101267
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 2.3810086128648895,
+          "standardized_rmse": 1.543051720735533,
+          "standardized_mae": 1.2074450760802122,
+          "pearson_correlation": 0.06357684791070592,
+          "local_r_squared": -0.005579582096445046,
+          "teacher_standard_deviation": 1.5387648597099517
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 2.5254592574852976,
+          "standardized_rmse": 1.5891693608565758,
+          "standardized_mae": 1.279721586982378,
+          "pearson_correlation": 0.05499992200471415,
+          "local_r_squared": -0.007203592831804828,
+          "teacher_standard_deviation": 1.5834762361646153
+        }
+      ]
+    },
+    "53-60|B5": {
+      "examples": 1916,
+      "standardized_mse": 2.5524364735667064,
+      "standardized_rmse": 1.5976346495887934,
+      "standardized_mae": 1.2873191568612898,
+      "relative_to_saved_training_mean_baseline": 1.005331627756091,
+      "variance_explained_vs_saved_training_mean": -0.005331627756091084,
+      "mean_channel_pearson_correlation": -0.016769871330823864,
+      "mean_channel_local_r_squared": -0.019590321195916027,
+      "sign_agreement": 0.4964770354906054,
+      "maximum_absolute_standardized_error": 6.42593429349314,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 2.6509499323876318,
+          "standardized_rmse": 1.6281738028808939,
+          "standardized_mae": 1.345305295057967,
+          "pearson_correlation": -0.008875122237851698,
+          "local_r_squared": -0.018590280880533827,
+          "teacher_standard_deviation": 1.613247492504261
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 2.3938121723137957,
+          "standardized_rmse": 1.5471949367528952,
+          "standardized_mae": 1.2372776915511527,
+          "pearson_correlation": -0.006764086037826392,
+          "local_r_squared": -0.015087886621197422,
+          "teacher_standard_deviation": 1.535653425635235
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 2.465850683194217,
+          "standardized_rmse": 1.5703027361608388,
+          "standardized_mae": 1.2309470994089136,
+          "pearson_correlation": -0.02841045301142631,
+          "local_r_squared": -0.023002857309889713,
+          "teacher_standard_deviation": 1.5525477424517435
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 2.699133106371182,
+          "standardized_rmse": 1.6429038640076241,
+          "standardized_mae": 1.3357465414271261,
+          "pearson_correlation": -0.02302982403619105,
+          "local_r_squared": -0.021680259972043148,
+          "teacher_standard_deviation": 1.6253790206149532
+        }
+      ]
+    },
+    "53-60|B6": {
+      "examples": 1633,
+      "standardized_mse": 2.6529419879618246,
+      "standardized_rmse": 1.6287854333710823,
+      "standardized_mae": 1.3145972147443452,
+      "relative_to_saved_training_mean_baseline": 1.0084626913894446,
+      "variance_explained_vs_saved_training_mean": -0.008462691389444554,
+      "mean_channel_pearson_correlation": -0.03995563455337482,
+      "mean_channel_local_r_squared": -0.023133365738675027,
+      "sign_agreement": 0.49617268830373545,
+      "maximum_absolute_standardized_error": 6.676211088314866,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 2.698059463682674,
+          "standardized_rmse": 1.6425770799821462,
+          "standardized_mae": 1.3540719386870606,
+          "pearson_correlation": 0.03452116075352217,
+          "local_r_squared": -0.007343139075765226,
+          "teacher_standard_deviation": 1.6365792560138974
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 2.4343873866714896,
+          "standardized_rmse": 1.5602523471129564,
+          "standardized_mae": 1.241744012948759,
+          "pearson_correlation": 0.011223011162135624,
+          "local_r_squared": -0.008632256424510487,
+          "teacher_standard_deviation": 1.5535613854840817
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 2.6109229181036895,
+          "standardized_rmse": 1.6158350528762797,
+          "standardized_mae": 1.2794522710815663,
+          "pearson_correlation": -0.1102637579606645,
+          "local_r_squared": -0.04236859258616987,
+          "teacher_standard_deviation": 1.5826554097299415
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 2.8683981833894463,
+          "standardized_rmse": 1.6936346074019173,
+          "standardized_mae": 1.3831206362599957,
+          "pearson_correlation": -0.09530295216849258,
+          "local_r_squared": -0.03418947486825452,
+          "teacher_standard_deviation": 1.6654042269704747
+        }
+      ]
+    },
+    "53-60|B7": {
+      "examples": 1201,
+      "standardized_mse": 2.5909091981316497,
+      "standardized_rmse": 1.6096301432725624,
+      "standardized_mae": 1.3111088639880872,
+      "relative_to_saved_training_mean_baseline": 0.9952249886957816,
+      "variance_explained_vs_saved_training_mean": 0.004775011304218424,
+      "mean_channel_pearson_correlation": 0.006839238276804559,
+      "mean_channel_local_r_squared": -0.00902902193979277,
+      "sign_agreement": 0.5049958368026645,
+      "maximum_absolute_standardized_error": 4.959969576529546,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 2.6194580855931693,
+          "standardized_rmse": 1.618473999047612,
+          "standardized_mae": 1.3481341814799646,
+          "pearson_correlation": 0.007358037758453941,
+          "local_r_squared": -0.008065622197289901,
+          "teacher_standard_deviation": 1.611986218856562
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 2.32390508533665,
+          "standardized_rmse": 1.5244359892552557,
+          "standardized_mae": 1.224543420822369,
+          "pearson_correlation": 0.019431974354727696,
+          "local_r_squared": -0.00878369251541189,
+          "teacher_standard_deviation": 1.5177846860791633
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 2.576360023785727,
+          "standardized_rmse": 1.6051043653874122,
+          "standardized_mae": 1.279623695740156,
+          "pearson_correlation": -0.00753073830294754,
+          "local_r_squared": -0.009971265002159946,
+          "teacher_standard_deviation": 1.5971612579030023
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 2.8439135978110524,
+          "standardized_rmse": 1.686390701412651,
+          "standardized_mae": 1.39213415790986,
+          "pearson_correlation": 0.00809767929698414,
+          "local_r_squared": -0.009295508044309342,
+          "teacher_standard_deviation": 1.6786069955317906
+        }
+      ]
+    },
+    "53-60|B8": {
+      "examples": 960,
+      "standardized_mse": 2.572226848697692,
+      "standardized_rmse": 1.6038163388298836,
+      "standardized_mae": 1.3074139297933594,
+      "relative_to_saved_training_mean_baseline": 0.9905201364497934,
+      "variance_explained_vs_saved_training_mean": 0.00947986355020658,
+      "mean_channel_pearson_correlation": -0.009174540916069932,
+      "mean_channel_local_r_squared": -0.01872983227783953,
+      "sign_agreement": 0.4869791666666667,
+      "maximum_absolute_standardized_error": 5.200655860178279,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 2.7167660383269747,
+          "standardized_rmse": 1.6482615200043271,
+          "standardized_mae": 1.3813032283762747,
+          "pearson_correlation": -0.0011416372962579073,
+          "local_r_squared": -0.022678710294862237,
+          "teacher_standard_deviation": 1.629883308684273
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 2.441875986300693,
+          "standardized_rmse": 1.5626503083865864,
+          "standardized_mae": 1.2621815755096681,
+          "pearson_correlation": 0.009292055702637138,
+          "local_r_squared": -0.026166800036783178,
+          "teacher_standard_deviation": 1.542598206753642
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 2.4318282858520557,
+          "standardized_rmse": 1.559432039510557,
+          "standardized_mae": 1.23724957626089,
+          "pearson_correlation": -0.02120231690530891,
+          "local_r_squared": -0.01357113956864886,
+          "teacher_standard_deviation": 1.5489569044545866
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 2.698437084311044,
+          "standardized_rmse": 1.642692023573209,
+          "standardized_mae": 1.3489213390266044,
+          "pearson_correlation": -0.023646265165350046,
+          "local_r_squared": -0.01250267921106385,
+          "teacher_standard_deviation": 1.632518298206198
+        }
+      ]
+    },
+    "53-60|B9": {
+      "examples": 624,
+      "standardized_mse": 2.611666450623298,
+      "standardized_rmse": 1.6160651133612463,
+      "standardized_mae": 1.3109518991266955,
+      "relative_to_saved_training_mean_baseline": 0.9958335944777177,
+      "variance_explained_vs_saved_training_mean": 0.004166405522282313,
+      "mean_channel_pearson_correlation": -0.02137379203795583,
+      "mean_channel_local_r_squared": -0.01169031636060841,
+      "sign_agreement": 0.4931891025641026,
+      "maximum_absolute_standardized_error": 4.616413682488101,
+      "channels": [
+        {
+          "point": 0.65,
+          "standardized_mse": 2.6533358370147275,
+          "standardized_rmse": 1.6289063315656698,
+          "standardized_mae": 1.3391217652181109,
+          "pearson_correlation": -0.018335024759666686,
+          "local_r_squared": -0.0127927150109155,
+          "teacher_standard_deviation": 1.6185861765393688
+        },
+        {
+          "point": 0.8,
+          "standardized_mse": 2.306734444499545,
+          "standardized_rmse": 1.5187937465302999,
+          "standardized_mae": 1.2035002761030116,
+          "pearson_correlation": -0.025802571165246015,
+          "local_r_squared": -0.01707821548584132,
+          "teacher_standard_deviation": 1.5059883910962886
+        },
+        {
+          "point": 1.25,
+          "standardized_mse": 2.5963904939852047,
+          "standardized_rmse": 1.6113319006291673,
+          "standardized_mae": 1.2914667106786262,
+          "pearson_correlation": -0.017555803549664385,
+          "local_r_squared": -0.008457861150998003,
+          "teacher_standard_deviation": 1.6045606127003302
+        },
+        {
+          "point": 1.5,
+          "standardized_mse": 2.8902050269937134,
+          "standardized_rmse": 1.7000603009875013,
+          "standardized_mae": 1.4097188445070334,
+          "pearson_correlation": -0.023801768677246225,
+          "local_r_squared": -0.008432473794678819,
+          "teacher_standard_deviation": 1.6929374598747424
+        }
+      ]
+    }
+  },
+  "test_status": "fresh_random_fidelity_only_no_unknot_test"
+}

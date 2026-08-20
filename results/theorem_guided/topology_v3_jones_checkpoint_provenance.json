@@ -1,0 +1,61 @@
+{
+  "protocol": "topology_unknot_v3_jones_checkpoint_provenance_v1",
+  "evaluated_pretraining_checkpoint": {
+    "path": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_jones_distill_seed42.pt",
+    "file_sha256": "711dc5c4289b678da6ef9990bf0eb14e565046c7ef7e190d7235b152c96debaa",
+    "protocol": "topology_unknot_v3_jones_distillation_v1",
+    "encoder_state_sha256": "9391874ede65155178092f9253000a2e2ceadf9c3aec8adeb07f0ee3834fe096",
+    "auxiliary_head_state_sha256": "6f9e7708a59c24a40fecf6c3124c5c78b94fa2d9b83220712d09aa3809059c7c",
+    "selected_training_examples": 8000,
+    "validation_gate_passed": true
+  },
+  "fidelity_report": {
+    "path": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_jones_student_fidelity_b2_b9_100k.json",
+    "file_sha256": "2896f74df689dc3c876484f8aee1b667bb9e1790207b21538c5598d0be35955c",
+    "configured_checkpoint_sha256": "711dc5c4289b678da6ef9990bf0eb14e565046c7ef7e190d7235b152c96debaa",
+    "examples": 100000
+  },
+  "downstream_discriminative_checkpoints": [
+    {
+      "path": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_prejones_family_distilled_tuned_seed42.pt",
+      "file_sha256": "4ea51f35ac1c311ce4ae4fbaf6da069f7df32c2d14bb9ddb6f56b0d824bfd810",
+      "protocol": "topology_unknot_v3_prejones_family_orbit_v1",
+      "encoder_state_sha256": "e953f7b074a8cb1dcdfe4d7f4b60b67e2ab1ff865d3682d8f53a7fb4dd22a873",
+      "has_auxiliary_jones_head": false,
+      "different_from_evaluated_pretraining_encoder": true,
+      "confirmation_evaluated": false,
+      "test_evaluated": false
+    },
+    {
+      "path": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_prejones_family_distilled_tuned_seed43.pt",
+      "file_sha256": "3de91fc875bcb439dad70f4ad08a89d615f36cc54b8bde486c8b95dae194cd27",
+      "protocol": "topology_unknot_v3_prejones_family_orbit_v1",
+      "encoder_state_sha256": "c8cd819072d61648125bd78e06fef8a537d9c682caa8dcff0316281e266e5ce7",
+      "has_auxiliary_jones_head": false,
+      "different_from_evaluated_pretraining_encoder": true,
+      "confirmation_evaluated": false,
+      "test_evaluated": false
+    },
+    {
+      "path": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_prejones_family_distilled_tuned_seed44.pt",
+      "file_sha256": "2d059032eddda40e53ee1b3f45a80896b7f0533a13635071cbd07b75f8e53723",
+      "protocol": "topology_unknot_v3_prejones_family_orbit_v1",
+      "encoder_state_sha256": "fd84a196924296ae06a490b33b344cb97ce175243e9c389e8513a2015be38ce5",
+      "has_auxiliary_jones_head": false,
+      "different_from_evaluated_pretraining_encoder": true,
+      "confirmation_evaluated": false,
+      "test_evaluated": false
+    }
+  ],
+  "checks": {
+    "fidelity_file_hash_matches_pretraining_checkpoint": true,
+    "evaluated_checkpoint_has_pretraining_protocol": true,
+    "evaluated_checkpoint_contains_jones_head": true,
+    "all_downstream_checkpoints_have_different_encoder_state": true,
+    "no_downstream_checkpoint_contains_jones_head": true,
+    "no_downstream_confirmation_or_test_evaluated": true
+  },
+  "passed": true,
+  "diagnosis": "fidelity_was_measured_before_discriminative_fine_tuning; catastrophic_forgetting_cannot_explain_the_reported_failure",
+  "confirmation_status": "not_materialized_not_loaded_not_evaluated"
+}

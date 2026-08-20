@@ -1,0 +1,2202 @@
+{
+  "protocol": "topology_unknot_v3_exact_representation_ladder_v1",
+  "predeclared_criterion": {
+    "continuous_variance_explained_exclusive": 0.99,
+    "continuous_maximum_absolute_error": 1e-09,
+    "discrete_exact_match_accuracy": 1.0,
+    "required_globally_and_in_every_populated_length_index_bucket": true,
+    "predeclared_date": "2026-08-04"
+  },
+  "profile": "full",
+  "rung_order": [
+    "z_b2",
+    "symmetric_group",
+    "reduced_burau",
+    "lkb"
+  ],
+  "rungs": [
+    {
+      "key": "z_b2",
+      "order": 1,
+      "label": "Z (B2)",
+      "configuration": {
+        "key": "z_b2",
+        "order": 1,
+        "label": "Z (B2)",
+        "indices": [
+          2
+        ],
+        "minimum_length": 5,
+        "maximum_length": 60,
+        "batch_size": 1024,
+        "seed": 20260821,
+        "target": {
+          "key": "exponent_sum",
+          "kind": "continuous",
+          "description": "the isomorphism B2 -> Z",
+          "normalization": "none",
+          "maximum_dimension": 1
+        },
+        "exact_reference": "integer exponent sum in NumPy",
+        "parametrized_model": "learnable scalar generator image in Torch",
+        "parameter_values": {
+          "generator_image": 1.0
+        },
+        "source_urls": [
+          "https://web.math.ucsb.edu/~bigelow/books/kasselturaev.pdf"
+        ],
+        "execution_scope": "full plumbing check",
+        "profile": "full",
+        "examples_by_index": {
+          "2": 10000
+        }
+      },
+      "component_contract": {
+        "target_invariant": {
+          "key": "exponent_sum",
+          "kind": "continuous",
+          "description": "the isomorphism B2 -> Z",
+          "normalization": "none",
+          "maximum_dimension": 1
+        },
+        "exact_reference": "integer exponent sum in NumPy",
+        "parametrized_model": "learnable scalar generator image in Torch",
+        "fidelity_reporter": "masked_continuous_variance",
+        "independent_reference_model_code_paths": true,
+        "by_index": {
+          "2": {
+            "reference": {
+              "implementation": "numpy_integer_exponent_sum",
+              "group": "B2_isomorphic_to_Z"
+            },
+            "model": {
+              "implementation": "torch_learnable_generator_image",
+              "generator_image": 1.0,
+              "output_dimension": 1
+            },
+            "trainable_parameters": 1
+          }
+        }
+      },
+      "algebra_audit": {
+        "group_isomorphism": "B2 ~= Z",
+        "free_inverse_cancellation_error": 0.0,
+        "passed": true
+      },
+      "freshness_audit": {
+        "fresh_unique_words": 10000,
+        "fresh_duplicate_rejections": 510,
+        "generation_attempts": 10510,
+        "ordered_index_word_stream_sha256": "a7aeed74bdad22752092be96a4d97aebd0311d10e40fa6ffe5fddd840fd9a0b3"
+      },
+      "timing": {
+        "wall_seconds": 0.14666104200296104,
+        "exact_reference_seconds": 0.000400415388867259,
+        "parametrized_model_seconds": 0.0021809169556945562,
+        "examples_per_wall_second": 68184.43305344922
+      },
+      "global": {
+        "examples": 10000,
+        "active_target_values": 10000,
+        "standardized_mse": 0.0,
+        "standardized_rmse": 0.0,
+        "standardized_mae": 0.0,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 0.0,
+        "passed": true
+      },
+      "by_length": {
+        "05-14": {
+          "examples": 1367,
+          "active_target_values": 1367,
+          "standardized_mse": 0.0,
+          "standardized_rmse": 0.0,
+          "standardized_mae": 0.0,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 0.0,
+          "passed": true
+        },
+        "15-24": {
+          "examples": 1919,
+          "active_target_values": 1919,
+          "standardized_mse": 0.0,
+          "standardized_rmse": 0.0,
+          "standardized_mae": 0.0,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 0.0,
+          "passed": true
+        },
+        "25-34": {
+          "examples": 1837,
+          "active_target_values": 1837,
+          "standardized_mse": 0.0,
+          "standardized_rmse": 0.0,
+          "standardized_mae": 0.0,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 0.0,
+          "passed": true
+        },
+        "35-44": {
+          "examples": 1874,
+          "active_target_values": 1874,
+          "standardized_mse": 0.0,
+          "standardized_rmse": 0.0,
+          "standardized_mae": 0.0,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 0.0,
+          "passed": true
+        },
+        "45-52": {
+          "examples": 1456,
+          "active_target_values": 1456,
+          "standardized_mse": 0.0,
+          "standardized_rmse": 0.0,
+          "standardized_mae": 0.0,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 0.0,
+          "passed": true
+        },
+        "53-60": {
+          "examples": 1547,
+          "active_target_values": 1547,
+          "standardized_mse": 0.0,
+          "standardized_rmse": 0.0,
+          "standardized_mae": 0.0,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 0.0,
+          "passed": true
+        }
+      },
+      "by_index": {
+        "2": {
+          "examples": 10000,
+          "active_target_values": 10000,
+          "standardized_mse": 0.0,
+          "standardized_rmse": 0.0,
+          "standardized_mae": 0.0,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 0.0,
+          "passed": true
+        }
+      },
+      "by_length_and_index": {
+        "05-14|B2": {
+          "examples": 1367,
+          "active_target_values": 1367,
+          "standardized_mse": 0.0,
+          "standardized_rmse": 0.0,
+          "standardized_mae": 0.0,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 0.0,
+          "passed": true
+        },
+        "15-24|B2": {
+          "examples": 1919,
+          "active_target_values": 1919,
+          "standardized_mse": 0.0,
+          "standardized_rmse": 0.0,
+          "standardized_mae": 0.0,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 0.0,
+          "passed": true
+        },
+        "25-34|B2": {
+          "examples": 1837,
+          "active_target_values": 1837,
+          "standardized_mse": 0.0,
+          "standardized_rmse": 0.0,
+          "standardized_mae": 0.0,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 0.0,
+          "passed": true
+        },
+        "35-44|B2": {
+          "examples": 1874,
+          "active_target_values": 1874,
+          "standardized_mse": 0.0,
+          "standardized_rmse": 0.0,
+          "standardized_mae": 0.0,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 0.0,
+          "passed": true
+        },
+        "45-52|B2": {
+          "examples": 1456,
+          "active_target_values": 1456,
+          "standardized_mse": 0.0,
+          "standardized_rmse": 0.0,
+          "standardized_mae": 0.0,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 0.0,
+          "passed": true
+        },
+        "53-60|B2": {
+          "examples": 1547,
+          "active_target_values": 1547,
+          "standardized_mse": 0.0,
+          "standardized_rmse": 0.0,
+          "standardized_mae": 0.0,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 0.0,
+          "passed": true
+        }
+      },
+      "success_gate": {
+        "criterion": {
+          "continuous_variance_explained_exclusive": 0.99,
+          "continuous_maximum_absolute_error": 1e-09,
+          "discrete_exact_match_accuracy": 1.0,
+          "required_globally_and_in_every_populated_length_index_bucket": true,
+          "predeclared_date": "2026-08-04"
+        },
+        "all_populated_global_length_index_groups_passed": true,
+        "passed": true
+      },
+      "verdict": "rung_validated"
+    },
+    {
+      "key": "symmetric_group",
+      "order": 2,
+      "label": "S_n",
+      "configuration": {
+        "key": "symmetric_group",
+        "order": 2,
+        "label": "S_n",
+        "indices": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "minimum_length": 5,
+        "maximum_length": 60,
+        "batch_size": 1024,
+        "seed": 20260822,
+        "target": {
+          "key": "forgetful_permutation",
+          "kind": "discrete",
+          "description": "permutation vector under B_n -> S_n",
+          "normalization": "masked variable-length vector",
+          "maximum_dimension": 9
+        },
+        "exact_reference": "direct adjacent value swaps in NumPy",
+        "parametrized_model": "exact adjacent permutation matrices in Torch",
+        "parameter_values": {},
+        "source_urls": [
+          "https://arxiv.org/pdf/math/0405198"
+        ],
+        "execution_scope": "all indices B2--B9; non-scalar discrete target",
+        "profile": "full",
+        "examples_by_index": {
+          "2": 5000,
+          "3": 5000,
+          "4": 5000,
+          "5": 5000,
+          "6": 5000,
+          "7": 5000,
+          "8": 5000,
+          "9": 5000
+        }
+      },
+      "component_contract": {
+        "target_invariant": {
+          "key": "forgetful_permutation",
+          "kind": "discrete",
+          "description": "permutation vector under B_n -> S_n",
+          "normalization": "masked variable-length vector",
+          "maximum_dimension": 9
+        },
+        "exact_reference": "direct adjacent value swaps in NumPy",
+        "parametrized_model": "exact adjacent permutation matrices in Torch",
+        "fidelity_reporter": "masked_discrete_exact_match",
+        "independent_reference_model_code_paths": true,
+        "by_index": {
+          "2": {
+            "reference": {
+              "implementation": "numpy_direct_adjacent_value_swaps",
+              "output": "permutation_vector_length_2"
+            },
+            "model": {
+              "implementation": "torch_exact_adjacent_permutation_matrices",
+              "output_dimension": 2,
+              "trainable_parameters": 0
+            },
+            "trainable_parameters": 0
+          },
+          "3": {
+            "reference": {
+              "implementation": "numpy_direct_adjacent_value_swaps",
+              "output": "permutation_vector_length_3"
+            },
+            "model": {
+              "implementation": "torch_exact_adjacent_permutation_matrices",
+              "output_dimension": 3,
+              "trainable_parameters": 0
+            },
+            "trainable_parameters": 0
+          },
+          "4": {
+            "reference": {
+              "implementation": "numpy_direct_adjacent_value_swaps",
+              "output": "permutation_vector_length_4"
+            },
+            "model": {
+              "implementation": "torch_exact_adjacent_permutation_matrices",
+              "output_dimension": 4,
+              "trainable_parameters": 0
+            },
+            "trainable_parameters": 0
+          },
+          "5": {
+            "reference": {
+              "implementation": "numpy_direct_adjacent_value_swaps",
+              "output": "permutation_vector_length_5"
+            },
+            "model": {
+              "implementation": "torch_exact_adjacent_permutation_matrices",
+              "output_dimension": 5,
+              "trainable_parameters": 0
+            },
+            "trainable_parameters": 0
+          },
+          "6": {
+            "reference": {
+              "implementation": "numpy_direct_adjacent_value_swaps",
+              "output": "permutation_vector_length_6"
+            },
+            "model": {
+              "implementation": "torch_exact_adjacent_permutation_matrices",
+              "output_dimension": 6,
+              "trainable_parameters": 0
+            },
+            "trainable_parameters": 0
+          },
+          "7": {
+            "reference": {
+              "implementation": "numpy_direct_adjacent_value_swaps",
+              "output": "permutation_vector_length_7"
+            },
+            "model": {
+              "implementation": "torch_exact_adjacent_permutation_matrices",
+              "output_dimension": 7,
+              "trainable_parameters": 0
+            },
+            "trainable_parameters": 0
+          },
+          "8": {
+            "reference": {
+              "implementation": "numpy_direct_adjacent_value_swaps",
+              "output": "permutation_vector_length_8"
+            },
+            "model": {
+              "implementation": "torch_exact_adjacent_permutation_matrices",
+              "output_dimension": 8,
+              "trainable_parameters": 0
+            },
+            "trainable_parameters": 0
+          },
+          "9": {
+            "reference": {
+              "implementation": "numpy_direct_adjacent_value_swaps",
+              "output": "permutation_vector_length_9"
+            },
+            "model": {
+              "implementation": "torch_exact_adjacent_permutation_matrices",
+              "output_dimension": 9,
+              "trainable_parameters": 0
+            },
+            "trainable_parameters": 0
+          }
+        }
+      },
+      "algebra_audit": {
+        "rows": [
+          {
+            "braid_index": 2,
+            "maximum_residual": 0.0
+          },
+          {
+            "braid_index": 3,
+            "maximum_residual": 0.0
+          },
+          {
+            "braid_index": 4,
+            "maximum_residual": 0.0
+          },
+          {
+            "braid_index": 5,
+            "maximum_residual": 0.0
+          },
+          {
+            "braid_index": 6,
+            "maximum_residual": 0.0
+          },
+          {
+            "braid_index": 7,
+            "maximum_residual": 0.0
+          },
+          {
+            "braid_index": 8,
+            "maximum_residual": 0.0
+          },
+          {
+            "braid_index": 9,
+            "maximum_residual": 0.0
+          }
+        ],
+        "maximum_relation_involution_residual": 0.0,
+        "passed": true
+      },
+      "freshness_audit": {
+        "fresh_unique_words": 40000,
+        "fresh_duplicate_rejections": 175,
+        "generation_attempts": 40175,
+        "ordered_index_word_stream_sha256": "9c8d4dd69e79fcab139c0683318e452ccde51a4daebee84b3298956b00a06828"
+      },
+      "timing": {
+        "wall_seconds": 3.0379127920605242,
+        "exact_reference_seconds": 1.7591887544840574,
+        "parametrized_model_seconds": 0.6715249996632338,
+        "examples_per_wall_second": 13166.934911541424
+      },
+      "global": {
+        "examples": 40000,
+        "active_target_values": 220000,
+        "exact_match_accuracy": 1.0,
+        "element_accuracy": 1.0,
+        "maximum_hamming_distance": 0,
+        "passed": true
+      },
+      "by_length": {
+        "05-14": {
+          "examples": 7024,
+          "active_target_values": 39014,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "15-24": {
+          "examples": 7091,
+          "active_target_values": 38709,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "25-34": {
+          "examples": 7267,
+          "active_target_values": 39910,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "35-44": {
+          "examples": 7113,
+          "active_target_values": 39044,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "45-52": {
+          "examples": 5784,
+          "active_target_values": 31576,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "53-60": {
+          "examples": 5721,
+          "active_target_values": 31747,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        }
+      },
+      "by_index": {
+        "2": {
+          "examples": 5000,
+          "active_target_values": 10000,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "3": {
+          "examples": 5000,
+          "active_target_values": 15000,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "4": {
+          "examples": 5000,
+          "active_target_values": 20000,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "5": {
+          "examples": 5000,
+          "active_target_values": 25000,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "6": {
+          "examples": 5000,
+          "active_target_values": 30000,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "7": {
+          "examples": 5000,
+          "active_target_values": 35000,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "8": {
+          "examples": 5000,
+          "active_target_values": 40000,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "9": {
+          "examples": 5000,
+          "active_target_values": 45000,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        }
+      },
+      "by_length_and_index": {
+        "05-14|B2": {
+          "examples": 762,
+          "active_target_values": 1524,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "05-14|B3": {
+          "examples": 875,
+          "active_target_values": 2625,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "05-14|B4": {
+          "examples": 918,
+          "active_target_values": 3672,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "05-14|B5": {
+          "examples": 935,
+          "active_target_values": 4675,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "05-14|B6": {
+          "examples": 871,
+          "active_target_values": 5226,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "05-14|B7": {
+          "examples": 893,
+          "active_target_values": 6251,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "05-14|B8": {
+          "examples": 889,
+          "active_target_values": 7112,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "05-14|B9": {
+          "examples": 881,
+          "active_target_values": 7929,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "15-24|B2": {
+          "examples": 947,
+          "active_target_values": 1894,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "15-24|B3": {
+          "examples": 927,
+          "active_target_values": 2781,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "15-24|B4": {
+          "examples": 843,
+          "active_target_values": 3372,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "15-24|B5": {
+          "examples": 858,
+          "active_target_values": 4290,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "15-24|B6": {
+          "examples": 869,
+          "active_target_values": 5214,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "15-24|B7": {
+          "examples": 898,
+          "active_target_values": 6286,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "15-24|B8": {
+          "examples": 869,
+          "active_target_values": 6952,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "15-24|B9": {
+          "examples": 880,
+          "active_target_values": 7920,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "25-34|B2": {
+          "examples": 887,
+          "active_target_values": 1774,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "25-34|B3": {
+          "examples": 881,
+          "active_target_values": 2643,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "25-34|B4": {
+          "examples": 966,
+          "active_target_values": 3864,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "25-34|B5": {
+          "examples": 918,
+          "active_target_values": 4590,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "25-34|B6": {
+          "examples": 938,
+          "active_target_values": 5628,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "25-34|B7": {
+          "examples": 924,
+          "active_target_values": 6468,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "25-34|B8": {
+          "examples": 834,
+          "active_target_values": 6672,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "25-34|B9": {
+          "examples": 919,
+          "active_target_values": 8271,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "35-44|B2": {
+          "examples": 919,
+          "active_target_values": 1838,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "35-44|B3": {
+          "examples": 882,
+          "active_target_values": 2646,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "35-44|B4": {
+          "examples": 855,
+          "active_target_values": 3420,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "35-44|B5": {
+          "examples": 899,
+          "active_target_values": 4495,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "35-44|B6": {
+          "examples": 918,
+          "active_target_values": 5508,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "35-44|B7": {
+          "examples": 859,
+          "active_target_values": 6013,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "35-44|B8": {
+          "examples": 905,
+          "active_target_values": 7240,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "35-44|B9": {
+          "examples": 876,
+          "active_target_values": 7884,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "45-52|B2": {
+          "examples": 784,
+          "active_target_values": 1568,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "45-52|B3": {
+          "examples": 733,
+          "active_target_values": 2199,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "45-52|B4": {
+          "examples": 731,
+          "active_target_values": 2924,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "45-52|B5": {
+          "examples": 682,
+          "active_target_values": 3410,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "45-52|B6": {
+          "examples": 685,
+          "active_target_values": 4110,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "45-52|B7": {
+          "examples": 704,
+          "active_target_values": 4928,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "45-52|B8": {
+          "examples": 748,
+          "active_target_values": 5984,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "45-52|B9": {
+          "examples": 717,
+          "active_target_values": 6453,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "53-60|B2": {
+          "examples": 701,
+          "active_target_values": 1402,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "53-60|B3": {
+          "examples": 702,
+          "active_target_values": 2106,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "53-60|B4": {
+          "examples": 687,
+          "active_target_values": 2748,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "53-60|B5": {
+          "examples": 708,
+          "active_target_values": 3540,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "53-60|B6": {
+          "examples": 719,
+          "active_target_values": 4314,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "53-60|B7": {
+          "examples": 722,
+          "active_target_values": 5054,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "53-60|B8": {
+          "examples": 755,
+          "active_target_values": 6040,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        },
+        "53-60|B9": {
+          "examples": 727,
+          "active_target_values": 6543,
+          "exact_match_accuracy": 1.0,
+          "element_accuracy": 1.0,
+          "maximum_hamming_distance": 0,
+          "passed": true
+        }
+      },
+      "success_gate": {
+        "criterion": {
+          "continuous_variance_explained_exclusive": 0.99,
+          "continuous_maximum_absolute_error": 1e-09,
+          "discrete_exact_match_accuracy": 1.0,
+          "required_globally_and_in_every_populated_length_index_bucket": true,
+          "predeclared_date": "2026-08-04"
+        },
+        "all_populated_global_length_index_groups_passed": true,
+        "passed": true
+      },
+      "verdict": "rung_validated"
+    },
+    {
+      "key": "reduced_burau",
+      "order": 3,
+      "label": "Reduced Burau (all n)",
+      "configuration": {
+        "key": "reduced_burau",
+        "order": 3,
+        "label": "Reduced Burau (all n)",
+        "indices": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "minimum_length": 5,
+        "maximum_length": 60,
+        "batch_size": 512,
+        "seed": 20260823,
+        "target": {
+          "key": "reduced_burau_matrix",
+          "kind": "continuous",
+          "description": "normalized complex reduced-Burau matrix plus log scale",
+          "normalization": "per-letter Frobenius plus accumulated log scale",
+          "maximum_dimension": 129
+        },
+        "exact_reference": "unreduced Burau conjugated into cumulative quotient basis, then transposed",
+        "parametrized_model": "source-verified direct reduced boundary/interior blocks with learnable q=exp(i theta)",
+        "parameter_values": {
+          "theta": 0.7
+        },
+        "source_urls": [
+          "https://web.math.ucsb.edu/~bigelow/books/kasselturaev.pdf"
+        ],
+        "execution_scope": "B2--B8 calibration plus decisive 100k B9 length-60 gate",
+        "profile": "full",
+        "examples_by_index": {
+          "2": 5000,
+          "3": 5000,
+          "4": 5000,
+          "5": 5000,
+          "6": 5000,
+          "7": 5000,
+          "8": 5000,
+          "9": 100000
+        }
+      },
+      "component_contract": {
+        "target_invariant": {
+          "key": "reduced_burau_matrix",
+          "kind": "continuous",
+          "description": "normalized complex reduced-Burau matrix plus log scale",
+          "normalization": "per-letter Frobenius plus accumulated log scale",
+          "maximum_dimension": 129
+        },
+        "exact_reference": "unreduced Burau conjugated into cumulative quotient basis, then transposed",
+        "parametrized_model": "source-verified direct reduced boundary/interior blocks with learnable q=exp(i theta)",
+        "fidelity_reporter": "masked_continuous_variance",
+        "independent_reference_model_code_paths": true,
+        "by_index": {
+          "2": {
+            "reference": {
+              "implementation": "numpy_unreduced_Burau_then_cumulative_basis_quotient_and_transpose",
+              "matrix_dimension": 1,
+              "q_real": 0.7648421872844885,
+              "q_imag": 0.644217687237691,
+              "normalization": "per_letter_frobenius_plus_log_scale"
+            },
+            "model": {
+              "implementation": "torch_direct_Kassel_Turaev_transposed_boundary_interior_reduced_blocks",
+              "matrix_dimension": 1,
+              "learnable_parameters": [
+                "theta"
+              ],
+              "q_real": 0.7648421872844885,
+              "q_imag": 0.644217687237691,
+              "normalization": "per_letter_frobenius_plus_log_scale"
+            },
+            "trainable_parameters": 1
+          },
+          "3": {
+            "reference": {
+              "implementation": "numpy_unreduced_Burau_then_cumulative_basis_quotient_and_transpose",
+              "matrix_dimension": 2,
+              "q_real": 0.7648421872844885,
+              "q_imag": 0.644217687237691,
+              "normalization": "per_letter_frobenius_plus_log_scale"
+            },
+            "model": {
+              "implementation": "torch_direct_Kassel_Turaev_transposed_boundary_interior_reduced_blocks",
+              "matrix_dimension": 2,
+              "learnable_parameters": [
+                "theta"
+              ],
+              "q_real": 0.7648421872844885,
+              "q_imag": 0.644217687237691,
+              "normalization": "per_letter_frobenius_plus_log_scale"
+            },
+            "trainable_parameters": 1
+          },
+          "4": {
+            "reference": {
+              "implementation": "numpy_unreduced_Burau_then_cumulative_basis_quotient_and_transpose",
+              "matrix_dimension": 3,
+              "q_real": 0.7648421872844885,
+              "q_imag": 0.644217687237691,
+              "normalization": "per_letter_frobenius_plus_log_scale"
+            },
+            "model": {
+              "implementation": "torch_direct_Kassel_Turaev_transposed_boundary_interior_reduced_blocks",
+              "matrix_dimension": 3,
+              "learnable_parameters": [
+                "theta"
+              ],
+              "q_real": 0.7648421872844885,
+              "q_imag": 0.644217687237691,
+              "normalization": "per_letter_frobenius_plus_log_scale"
+            },
+            "trainable_parameters": 1
+          },
+          "5": {
+            "reference": {
+              "implementation": "numpy_unreduced_Burau_then_cumulative_basis_quotient_and_transpose",
+              "matrix_dimension": 4,
+              "q_real": 0.7648421872844885,
+              "q_imag": 0.644217687237691,
+              "normalization": "per_letter_frobenius_plus_log_scale"
+            },
+            "model": {
+              "implementation": "torch_direct_Kassel_Turaev_transposed_boundary_interior_reduced_blocks",
+              "matrix_dimension": 4,
+              "learnable_parameters": [
+                "theta"
+              ],
+              "q_real": 0.7648421872844885,
+              "q_imag": 0.644217687237691,
+              "normalization": "per_letter_frobenius_plus_log_scale"
+            },
+            "trainable_parameters": 1
+          },
+          "6": {
+            "reference": {
+              "implementation": "numpy_unreduced_Burau_then_cumulative_basis_quotient_and_transpose",
+              "matrix_dimension": 5,
+              "q_real": 0.7648421872844885,
+              "q_imag": 0.644217687237691,
+              "normalization": "per_letter_frobenius_plus_log_scale"
+            },
+            "model": {
+              "implementation": "torch_direct_Kassel_Turaev_transposed_boundary_interior_reduced_blocks",
+              "matrix_dimension": 5,
+              "learnable_parameters": [
+                "theta"
+              ],
+              "q_real": 0.7648421872844885,
+              "q_imag": 0.644217687237691,
+              "normalization": "per_letter_frobenius_plus_log_scale"
+            },
+            "trainable_parameters": 1
+          },
+          "7": {
+            "reference": {
+              "implementation": "numpy_unreduced_Burau_then_cumulative_basis_quotient_and_transpose",
+              "matrix_dimension": 6,
+              "q_real": 0.7648421872844885,
+              "q_imag": 0.644217687237691,
+              "normalization": "per_letter_frobenius_plus_log_scale"
+            },
+            "model": {
+              "implementation": "torch_direct_Kassel_Turaev_transposed_boundary_interior_reduced_blocks",
+              "matrix_dimension": 6,
+              "learnable_parameters": [
+                "theta"
+              ],
+              "q_real": 0.7648421872844885,
+              "q_imag": 0.644217687237691,
+              "normalization": "per_letter_frobenius_plus_log_scale"
+            },
+            "trainable_parameters": 1
+          },
+          "8": {
+            "reference": {
+              "implementation": "numpy_unreduced_Burau_then_cumulative_basis_quotient_and_transpose",
+              "matrix_dimension": 7,
+              "q_real": 0.7648421872844885,
+              "q_imag": 0.644217687237691,
+              "normalization": "per_letter_frobenius_plus_log_scale"
+            },
+            "model": {
+              "implementation": "torch_direct_Kassel_Turaev_transposed_boundary_interior_reduced_blocks",
+              "matrix_dimension": 7,
+              "learnable_parameters": [
+                "theta"
+              ],
+              "q_real": 0.7648421872844885,
+              "q_imag": 0.644217687237691,
+              "normalization": "per_letter_frobenius_plus_log_scale"
+            },
+            "trainable_parameters": 1
+          },
+          "9": {
+            "reference": {
+              "implementation": "numpy_unreduced_Burau_then_cumulative_basis_quotient_and_transpose",
+              "matrix_dimension": 8,
+              "q_real": 0.7648421872844885,
+              "q_imag": 0.644217687237691,
+              "normalization": "per_letter_frobenius_plus_log_scale"
+            },
+            "model": {
+              "implementation": "torch_direct_Kassel_Turaev_transposed_boundary_interior_reduced_blocks",
+              "matrix_dimension": 8,
+              "learnable_parameters": [
+                "theta"
+              ],
+              "q_real": 0.7648421872844885,
+              "q_imag": 0.644217687237691,
+              "normalization": "per_letter_frobenius_plus_log_scale"
+            },
+            "trainable_parameters": 1
+          }
+        }
+      },
+      "algebra_audit": {
+        "source_convention": "transpose of Kassel--Turaev Theorem 3.9 reduced matrices",
+        "independent_reference_construction": "unreduced Burau -> cumulative basis quotient -> transpose",
+        "rows": [
+          {
+            "braid_index": 2,
+            "matrix_dimension": 1,
+            "generator_reference_error": 0.0,
+            "maximum_relation_residual": 0.0,
+            "maximum_inverse_residual": 2.0849856140276212e-17,
+            "maximum_determinant_error": 0.0,
+            "generator_types": [
+              "B2_scalar"
+            ]
+          },
+          {
+            "braid_index": 3,
+            "matrix_dimension": 2,
+            "generator_reference_error": 0.0,
+            "maximum_relation_residual": 0.0,
+            "maximum_inverse_residual": 7.368011468186451e-17,
+            "maximum_determinant_error": 0.0,
+            "generator_types": [
+              "left_boundary",
+              "right_boundary"
+            ]
+          },
+          {
+            "braid_index": 4,
+            "matrix_dimension": 3,
+            "generator_reference_error": 0.0,
+            "maximum_relation_residual": 0.0,
+            "maximum_inverse_residual": 9.614813431917819e-17,
+            "maximum_determinant_error": 0.0,
+            "generator_types": [
+              "left_boundary",
+              "interior",
+              "right_boundary"
+            ]
+          },
+          {
+            "braid_index": 5,
+            "matrix_dimension": 4,
+            "generator_reference_error": 0.0,
+            "maximum_relation_residual": 0.0,
+            "maximum_inverse_residual": 1.1806356978376094e-16,
+            "maximum_determinant_error": 0.0,
+            "generator_types": [
+              "left_boundary",
+              "interior",
+              "interior",
+              "right_boundary"
+            ]
+          },
+          {
+            "braid_index": 6,
+            "matrix_dimension": 5,
+            "generator_reference_error": 0.0,
+            "maximum_relation_residual": 0.0,
+            "maximum_inverse_residual": 1.1806356978376094e-16,
+            "maximum_determinant_error": 0.0,
+            "generator_types": [
+              "left_boundary",
+              "interior",
+              "interior",
+              "interior",
+              "right_boundary"
+            ]
+          },
+          {
+            "braid_index": 7,
+            "matrix_dimension": 6,
+            "generator_reference_error": 0.0,
+            "maximum_relation_residual": 0.0,
+            "maximum_inverse_residual": 1.1806356978376094e-16,
+            "maximum_determinant_error": 0.0,
+            "generator_types": [
+              "left_boundary",
+              "interior",
+              "interior",
+              "interior",
+              "interior",
+              "right_boundary"
+            ]
+          },
+          {
+            "braid_index": 8,
+            "matrix_dimension": 7,
+            "generator_reference_error": 0.0,
+            "maximum_relation_residual": 0.0,
+            "maximum_inverse_residual": 1.1806356978376094e-16,
+            "maximum_determinant_error": 0.0,
+            "generator_types": [
+              "left_boundary",
+              "interior",
+              "interior",
+              "interior",
+              "interior",
+              "interior",
+              "right_boundary"
+            ]
+          },
+          {
+            "braid_index": 9,
+            "matrix_dimension": 8,
+            "generator_reference_error": 0.0,
+            "maximum_relation_residual": 0.0,
+            "maximum_inverse_residual": 1.1806356978376094e-16,
+            "maximum_determinant_error": 0.0,
+            "generator_types": [
+              "left_boundary",
+              "interior",
+              "interior",
+              "interior",
+              "interior",
+              "interior",
+              "interior",
+              "right_boundary"
+            ]
+          }
+        ],
+        "maximum_generator_reference_error": 0.0,
+        "maximum_relation_residual": 0.0,
+        "maximum_inverse_residual": 1.1806356978376094e-16,
+        "maximum_determinant_error": 0.0,
+        "passed": true
+      },
+      "freshness_audit": {
+        "fresh_unique_words": 135000,
+        "fresh_duplicate_rejections": 161,
+        "generation_attempts": 135161,
+        "ordered_index_word_stream_sha256": "e2f586bb8465e79c60cd3a2934eed13e3e71401c85fa3732be61846382dbc1d0"
+      },
+      "timing": {
+        "wall_seconds": 14.809830292128026,
+        "exact_reference_seconds": 2.485437493538484,
+        "parametrized_model_seconds": 9.725737506290898,
+        "examples_per_wall_second": 9115.566980653215
+      },
+      "global": {
+        "examples": 135000,
+        "active_target_values": 14335000,
+        "standardized_mse": 7.036835522263554e-33,
+        "standardized_rmse": 8.38858481644166e-17,
+        "standardized_mae": 3.504158046653698e-17,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 5.218048215738236e-15,
+        "passed": true
+      },
+      "by_length": {
+        "05-14": {
+          "examples": 23988,
+          "active_target_values": 2560540,
+          "standardized_mse": 1.3153564346239434e-33,
+          "standardized_rmse": 3.6267842982784947e-17,
+          "standardized_mae": 1.1425915797285048e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.5543122344752192e-15,
+          "passed": true
+        },
+        "15-24": {
+          "examples": 24124,
+          "active_target_values": 2555402,
+          "standardized_mse": 3.181809169137912e-33,
+          "standardized_rmse": 5.640752759284803e-17,
+          "standardized_mae": 2.20214644903372e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 2.4424906541753444e-15,
+          "passed": true
+        },
+        "25-34": {
+          "examples": 23661,
+          "active_target_values": 2519803,
+          "standardized_mse": 5.562388829667447e-33,
+          "standardized_rmse": 7.458142415955495e-17,
+          "standardized_mae": 3.23213511930595e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 3.3306690738754696e-15,
+          "passed": true
+        },
+        "35-44": {
+          "examples": 24231,
+          "active_target_values": 2567871,
+          "standardized_mse": 8.475753726875103e-33,
+          "standardized_rmse": 9.206385678905214e-17,
+          "standardized_mae": 4.2378125622086197e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 3.9968028886505635e-15,
+          "passed": true
+        },
+        "45-52": {
+          "examples": 19530,
+          "active_target_values": 2064714,
+          "standardized_mse": 1.153975808120834e-32,
+          "standardized_rmse": 1.0742326601443628e-16,
+          "standardized_mae": 5.1125295271256325e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 4.551914400963142e-15,
+          "passed": true
+        },
+        "53-60": {
+          "examples": 19466,
+          "active_target_values": 2066670,
+          "standardized_mse": 1.440343480413984e-32,
+          "standardized_rmse": 1.200143108305832e-16,
+          "standardized_mae": 5.853219755953144e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 5.218048215738236e-15,
+          "passed": true
+        }
+      },
+      "by_index": {
+        "2": {
+          "examples": 5000,
+          "active_target_values": 15000,
+          "standardized_mse": 1.5092256093180188e-30,
+          "standardized_rmse": 1.2285054372358384e-15,
+          "standardized_mae": 7.767073147923214e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 5.218048215738236e-15,
+          "passed": true
+        },
+        "3": {
+          "examples": 5000,
+          "active_target_values": 45000,
+          "standardized_mse": 1.0628637416357683e-31,
+          "standardized_rmse": 3.2601591090555204e-16,
+          "standardized_mae": 2.1784995470226372e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 3.2751579226442118e-15,
+          "passed": true
+        },
+        "4": {
+          "examples": 5000,
+          "active_target_values": 95000,
+          "standardized_mse": 3.907381973395307e-32,
+          "standardized_rmse": 1.9767098859962498e-16,
+          "standardized_mae": 1.3554204137771126e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.887379141862766e-15,
+          "passed": true
+        },
+        "5": {
+          "examples": 5000,
+          "active_target_values": 165000,
+          "standardized_mse": 2.357449665332987e-32,
+          "standardized_rmse": 1.5353988619681164e-16,
+          "standardized_mae": 9.75670573700464e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 2.220446049250313e-15,
+          "passed": true
+        },
+        "6": {
+          "examples": 5000,
+          "active_target_values": 255000,
+          "standardized_mse": 1.4156692732217042e-32,
+          "standardized_rmse": 1.1898190085982423e-16,
+          "standardized_mae": 7.067003448895419e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 2.4424906541753444e-15,
+          "passed": true
+        },
+        "7": {
+          "examples": 5000,
+          "active_target_values": 365000,
+          "standardized_mse": 8.575793720532949e-33,
+          "standardized_rmse": 9.26055814761343e-17,
+          "standardized_mae": 5.07466288226599e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 2.4424906541753444e-15,
+          "passed": true
+        },
+        "8": {
+          "examples": 5000,
+          "active_target_values": 495000,
+          "standardized_mse": 5.7441236583601786e-33,
+          "standardized_rmse": 7.578999708642414e-17,
+          "standardized_mae": 3.850165396533401e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 2.4424906541753444e-15,
+          "passed": true
+        },
+        "9": {
+          "examples": 100000,
+          "active_target_values": 12900000,
+          "standardized_mse": 4.3617440966196654e-33,
+          "standardized_rmse": 6.604350154723525e-17,
+          "standardized_mae": 3.072018937051055e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 3.1086244689504383e-15,
+          "passed": true
+        }
+      },
+      "by_length_and_index": {
+        "05-14|B2": {
+          "examples": 792,
+          "active_target_values": 2376,
+          "standardized_mse": 1.5792224346358144e-31,
+          "standardized_rmse": 3.973943173518985e-16,
+          "standardized_mae": 2.6410494717597547e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.5543122344752192e-15,
+          "passed": true
+        },
+        "05-14|B3": {
+          "examples": 867,
+          "active_target_values": 7803,
+          "standardized_mse": 2.23256186820362e-32,
+          "standardized_rmse": 1.4941759830099064e-16,
+          "standardized_mae": 1.005511731018064e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.2212453270876722e-15,
+          "passed": true
+        },
+        "05-14|B4": {
+          "examples": 902,
+          "active_target_values": 17138,
+          "standardized_mse": 7.608124300860986e-33,
+          "standardized_rmse": 8.722456248592472e-17,
+          "standardized_mae": 5.606848865663867e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 7.771561172376096e-16,
+          "passed": true
+        },
+        "05-14|B5": {
+          "examples": 915,
+          "active_target_values": 30195,
+          "standardized_mse": 4.318575353329464e-33,
+          "standardized_rmse": 6.571586835254834e-17,
+          "standardized_mae": 3.6278123309206534e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 8.881784197001252e-16,
+          "passed": true
+        },
+        "05-14|B6": {
+          "examples": 870,
+          "active_target_values": 44370,
+          "standardized_mse": 2.8583738806564263e-33,
+          "standardized_rmse": 5.346376231295761e-17,
+          "standardized_mae": 2.427234997636926e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 8.881784197001252e-16,
+          "passed": true
+        },
+        "05-14|B7": {
+          "examples": 875,
+          "active_target_values": 63875,
+          "standardized_mse": 1.6591154387481855e-33,
+          "standardized_rmse": 4.0732240777401205e-17,
+          "standardized_mae": 1.648741164108134e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 8.881784197001252e-16,
+          "passed": true
+        },
+        "05-14|B8": {
+          "examples": 872,
+          "active_target_values": 86328,
+          "standardized_mse": 1.2602948069581374e-33,
+          "standardized_rmse": 3.5500631078308135e-17,
+          "standardized_mae": 1.2272408081449496e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.1102230246251565e-15,
+          "passed": true
+        },
+        "05-14|B9": {
+          "examples": 17895,
+          "active_target_values": 2308455,
+          "standardized_mse": 9.600379982173389e-34,
+          "standardized_rmse": 3.0984479957187256e-17,
+          "standardized_mae": 9.78946115630447e-18,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.3322676295501878e-15,
+          "passed": true
+        },
+        "15-24|B2": {
+          "examples": 885,
+          "active_target_values": 2655,
+          "standardized_mse": 4.838524984467719e-31,
+          "standardized_rmse": 6.9559506787122345e-16,
+          "standardized_mae": 4.792536622616162e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 2.4424906541753444e-15,
+          "passed": true
+        },
+        "15-24|B3": {
+          "examples": 949,
+          "active_target_values": 8541,
+          "standardized_mse": 5.337937138282953e-32,
+          "standardized_rmse": 2.3103976147587567e-16,
+          "standardized_mae": 1.6363258698547064e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.887379141862766e-15,
+          "passed": true
+        },
+        "15-24|B4": {
+          "examples": 902,
+          "active_target_values": 17138,
+          "standardized_mse": 2.1055197013033075e-32,
+          "standardized_rmse": 1.4510409026982345e-16,
+          "standardized_mae": 1.0280793844889724e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.3322676295501878e-15,
+          "passed": true
+        },
+        "15-24|B5": {
+          "examples": 887,
+          "active_target_values": 29271,
+          "standardized_mse": 1.1615855962102654e-32,
+          "standardized_rmse": 1.0777688046191843e-16,
+          "standardized_mae": 6.89059341352819e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.3322676295501878e-15,
+          "passed": true
+        },
+        "15-24|B6": {
+          "examples": 901,
+          "active_target_values": 45951,
+          "standardized_mse": 6.640615556465988e-33,
+          "standardized_rmse": 8.148997212213284e-17,
+          "standardized_mae": 4.6140751805372834e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.5543122344752192e-15,
+          "passed": true
+        },
+        "15-24|B7": {
+          "examples": 894,
+          "active_target_values": 65262,
+          "standardized_mse": 4.185496827228568e-33,
+          "standardized_rmse": 6.469541581308963e-17,
+          "standardized_mae": 3.241824425988499e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.3322676295501878e-15,
+          "passed": true
+        },
+        "15-24|B8": {
+          "examples": 883,
+          "active_target_values": 87417,
+          "standardized_mse": 2.717597099846748e-33,
+          "standardized_rmse": 5.213057739797966e-17,
+          "standardized_mae": 2.390377913430393e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.5543122344752192e-15,
+          "passed": true
+        },
+        "15-24|B9": {
+          "examples": 17823,
+          "active_target_values": 2299167,
+          "standardized_mse": 2.1197012782235054e-33,
+          "standardized_rmse": 4.6040213707404805e-17,
+          "standardized_mae": 1.8919605297004252e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.7763568394002505e-15,
+          "passed": true
+        },
+        "25-34|B2": {
+          "examples": 887,
+          "active_target_values": 2661,
+          "standardized_mse": 1.0544845887480914e-30,
+          "standardized_rmse": 1.0268810002858615e-15,
+          "standardized_mae": 7.137369915184317e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 3.3306690738754696e-15,
+          "passed": true
+        },
+        "25-34|B3": {
+          "examples": 830,
+          "active_target_values": 7470,
+          "standardized_mse": 9.023848301929656e-32,
+          "standardized_rmse": 3.0039720874085456e-16,
+          "standardized_mae": 2.1044020073119176e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 2.0539125955565396e-15,
+          "passed": true
+        },
+        "25-34|B4": {
+          "examples": 860,
+          "active_target_values": 16340,
+          "standardized_mse": 3.452346455696924e-32,
+          "standardized_rmse": 1.8580490993773344e-16,
+          "standardized_mae": 1.3464713204873385e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.4432899320127035e-15,
+          "passed": true
+        },
+        "25-34|B5": {
+          "examples": 884,
+          "active_target_values": 29172,
+          "standardized_mse": 2.041767540799349e-32,
+          "standardized_rmse": 1.4289043147808566e-16,
+          "standardized_mae": 9.607022370804014e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.5543122344752192e-15,
+          "passed": true
+        },
+        "25-34|B6": {
+          "examples": 844,
+          "active_target_values": 43044,
+          "standardized_mse": 1.1709145616775008e-32,
+          "standardized_rmse": 1.0820880563417659e-16,
+          "standardized_mae": 6.702394173071678e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.7763568394002505e-15,
+          "passed": true
+        },
+        "25-34|B7": {
+          "examples": 893,
+          "active_target_values": 65189,
+          "standardized_mse": 6.94229262199057e-33,
+          "standardized_rmse": 8.33204213983017e-17,
+          "standardized_mae": 4.6942169508483174e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.7763568394002505e-15,
+          "passed": true
+        },
+        "25-34|B8": {
+          "examples": 860,
+          "active_target_values": 85140,
+          "standardized_mse": 4.5445561463688064e-33,
+          "standardized_rmse": 6.741332321113391e-17,
+          "standardized_mae": 3.5383557973660285e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.7763568394002505e-15,
+          "passed": true
+        },
+        "25-34|B9": {
+          "examples": 17603,
+          "active_target_values": 2270787,
+          "standardized_mse": 3.5374644013382147e-33,
+          "standardized_rmse": 5.947658700142616e-17,
+          "standardized_mae": 2.8189280985368587e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.9984014443252818e-15,
+          "passed": true
+        },
+        "35-44|B2": {
+          "examples": 949,
+          "active_target_values": 2847,
+          "standardized_mse": 1.738180415968591e-30,
+          "standardized_rmse": 1.3184007038713954e-15,
+          "standardized_mae": 9.079354782958448e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 3.9968028886505635e-15,
+          "passed": true
+        },
+        "35-44|B3": {
+          "examples": 876,
+          "active_target_values": 7884,
+          "standardized_mse": 1.3189327929568523e-31,
+          "standardized_rmse": 3.6317114325849906e-16,
+          "standardized_mae": 2.582832434100702e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 2.6645352591003757e-15,
+          "passed": true
+        },
+        "35-44|B4": {
+          "examples": 932,
+          "active_target_values": 17708,
+          "standardized_mse": 4.847552585699679e-32,
+          "standardized_rmse": 2.2017158276443576e-16,
+          "standardized_mae": 1.605746568211381e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.5543122344752192e-15,
+          "passed": true
+        },
+        "35-44|B5": {
+          "examples": 843,
+          "active_target_values": 27819,
+          "standardized_mse": 2.8359641123952476e-32,
+          "standardized_rmse": 1.684032099573891e-16,
+          "standardized_mae": 1.1698280584766118e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.7763568394002505e-15,
+          "passed": true
+        },
+        "35-44|B6": {
+          "examples": 921,
+          "active_target_values": 46971,
+          "standardized_mse": 1.6948827133494956e-32,
+          "standardized_rmse": 1.3018766121831575e-16,
+          "standardized_mae": 8.498420540698702e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.7763568394002505e-15,
+          "passed": true
+        },
+        "35-44|B7": {
+          "examples": 913,
+          "active_target_values": 66649,
+          "standardized_mse": 1.0123021327477925e-32,
+          "standardized_rmse": 1.0061322640427512e-16,
+          "standardized_mae": 6.134348708034052e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.7763568394002505e-15,
+          "passed": true
+        },
+        "35-44|B8": {
+          "examples": 894,
+          "active_target_values": 88506,
+          "standardized_mse": 6.984126074281483e-33,
+          "standardized_rmse": 8.357108396019213e-17,
+          "standardized_mae": 4.628215187130023e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.9984014443252818e-15,
+          "passed": true
+        },
+        "35-44|B9": {
+          "examples": 17903,
+          "active_target_values": 2309487,
+          "standardized_mse": 5.213246405707837e-33,
+          "standardized_rmse": 7.2202814389107e-17,
+          "standardized_mae": 3.720568178412934e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 2.220446049250313e-15,
+          "passed": true
+        },
+        "45-52|B2": {
+          "examples": 750,
+          "active_target_values": 2250,
+          "standardized_mse": 2.551690409937081e-30,
+          "standardized_rmse": 1.5974011424614297e-15,
+          "standardized_mae": 1.1018453862587794e-15,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 4.551914400963142e-15,
+          "passed": true
+        },
+        "45-52|B3": {
+          "examples": 775,
+          "active_target_values": 6975,
+          "standardized_mse": 1.6909863696832958e-31,
+          "standardized_rmse": 4.112160465841886e-16,
+          "standardized_mae": 2.898693220205698e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 2.9976021664879227e-15,
+          "passed": true
+        },
+        "45-52|B4": {
+          "examples": 720,
+          "active_target_values": 13680,
+          "standardized_mse": 6.272276269596059e-32,
+          "standardized_rmse": 2.5044512911206837e-16,
+          "standardized_mae": 1.8495193797931016e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.887379141862766e-15,
+          "passed": true
+        },
+        "45-52|B5": {
+          "examples": 732,
+          "active_target_values": 24156,
+          "standardized_mse": 3.8067062953716654e-32,
+          "standardized_rmse": 1.9510782391722956e-16,
+          "standardized_mae": 1.3542601023414113e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.9984014443252818e-15,
+          "passed": true
+        },
+        "45-52|B6": {
+          "examples": 721,
+          "active_target_values": 36771,
+          "standardized_mse": 2.2934562102830092e-32,
+          "standardized_rmse": 1.5144161285072902e-16,
+          "standardized_mae": 9.970198517052903e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 2.4424906541753444e-15,
+          "passed": true
+        },
+        "45-52|B7": {
+          "examples": 696,
+          "active_target_values": 50808,
+          "standardized_mse": 1.4068981319778718e-32,
+          "standardized_rmse": 1.1861273675191344e-16,
+          "standardized_mae": 7.378774534142845e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 2.4424906541753444e-15,
+          "passed": true
+        },
+        "45-52|B8": {
+          "examples": 749,
+          "active_target_values": 74151,
+          "standardized_mse": 8.738812233328473e-33,
+          "standardized_rmse": 9.348161441336191e-17,
+          "standardized_mae": 5.5521170405479e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.7763568394002505e-15,
+          "passed": true
+        },
+        "45-52|B9": {
+          "examples": 14387,
+          "active_target_values": 1855923,
+          "standardized_mse": 6.962467210864205e-33,
+          "standardized_rmse": 8.34413998616047e-17,
+          "standardized_mae": 4.511207053148144e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 2.6645352591003757e-15,
+          "passed": true
+        },
+        "53-60|B2": {
+          "examples": 737,
+          "active_target_values": 2211,
+          "standardized_mse": 3.384281297442311e-30,
+          "standardized_rmse": 1.8396416220129156e-15,
+          "standardized_mae": 1.2606871704518507e-15,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 5.218048215738236e-15,
+          "passed": true
+        },
+        "53-60|B3": {
+          "examples": 703,
+          "active_target_values": 6327,
+          "standardized_mse": 1.9904785029695827e-31,
+          "standardized_rmse": 4.461477897479245e-16,
+          "standardized_mae": 3.1467193311918717e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 3.2751579226442118e-15,
+          "passed": true
+        },
+        "53-60|B4": {
+          "examples": 684,
+          "active_target_values": 12996,
+          "standardized_mse": 7.234652644126719e-32,
+          "standardized_rmse": 2.689730961290872e-16,
+          "standardized_mae": 1.9851777861849095e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.887379141862766e-15,
+          "passed": true
+        },
+        "53-60|B5": {
+          "examples": 739,
+          "active_target_values": 24387,
+          "standardized_mse": 4.5732381555736215e-32,
+          "standardized_rmse": 2.1385130711720285e-16,
+          "standardized_mae": 1.499956939992364e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 2.220446049250313e-15,
+          "passed": true
+        },
+        "53-60|B6": {
+          "examples": 743,
+          "active_target_values": 37893,
+          "standardized_mse": 2.7301851684913594e-32,
+          "standardized_rmse": 1.6523271977702719e-16,
+          "standardized_mae": 1.1296987790064245e-16,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 2.220446049250313e-15,
+          "passed": true
+        },
+        "53-60|B7": {
+          "examples": 729,
+          "active_target_values": 53217,
+          "standardized_mse": 1.708040006615477e-32,
+          "standardized_rmse": 1.3069200459919027e-16,
+          "standardized_mae": 8.373459084493216e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 2.220446049250313e-15,
+          "passed": true
+        },
+        "53-60|B8": {
+          "examples": 742,
+          "active_target_values": 73458,
+          "standardized_mse": 1.1488552051106294e-32,
+          "standardized_rmse": 1.0718466332039437e-16,
+          "standardized_mae": 6.375772606477318e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 2.4424906541753444e-15,
+          "passed": true
+        },
+        "53-60|B9": {
+          "examples": 14389,
+          "active_target_values": 1856181,
+          "standardized_mse": 8.718002764698206e-33,
+          "standardized_rmse": 9.337024560692879e-17,
+          "standardized_mae": 5.200471273523838e-17,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 3.1086244689504383e-15,
+          "passed": true
+        }
+      },
+      "success_gate": {
+        "criterion": {
+          "continuous_variance_explained_exclusive": 0.99,
+          "continuous_maximum_absolute_error": 1e-09,
+          "discrete_exact_match_accuracy": 1.0,
+          "required_globally_and_in_every_populated_length_index_bucket": true,
+          "predeclared_date": "2026-08-04"
+        },
+        "all_populated_global_length_index_groups_passed": true,
+        "passed": true
+      },
+      "verdict": "rung_validated"
+    },
+    {
+      "key": "lkb",
+      "order": 4,
+      "label": "Lawrence--Krammer--Bigelow",
+      "configuration": {
+        "key": "lkb",
+        "order": 4,
+        "label": "Lawrence--Krammer--Bigelow",
+        "indices": [
+          9
+        ],
+        "minimum_length": 5,
+        "maximum_length": 20,
+        "batch_size": 16,
+        "seed": 20260824,
+        "target": {
+          "key": "lkb_matrix",
+          "kind": "continuous",
+          "description": "normalized LKB matrix plus log scale",
+          "normalization": "per-letter Frobenius plus accumulated log scale",
+          "maximum_dimension": 1297
+        },
+        "exact_reference": "Krammer Section-3 seven-case action in NumPy",
+        "parametrized_model": "Krammer Section-3 seven-case action with learnable q,t in Torch",
+        "parameter_values": {
+          "q": 0.55,
+          "t": 1.3
+        },
+        "source_urls": [
+          "https://arxiv.org/pdf/math/0405198",
+          "https://arxiv.org/pdf/math/0005038",
+          "https://web.math.ucsb.edu/~bigelow/books/kasselturaev.pdf"
+        ],
+        "execution_scope": "bounded B9 d=36 formula/fidelity smoke; symbolic theorem supplies faithfulness",
+        "profile": "full",
+        "examples_by_index": {
+          "9": 500
+        }
+      },
+      "component_contract": {
+        "target_invariant": {
+          "key": "lkb_matrix",
+          "kind": "continuous",
+          "description": "normalized LKB matrix plus log scale",
+          "normalization": "per-letter Frobenius plus accumulated log scale",
+          "maximum_dimension": 1297
+        },
+        "exact_reference": "Krammer Section-3 seven-case action in NumPy",
+        "parametrized_model": "Krammer Section-3 seven-case action with learnable q,t in Torch",
+        "fidelity_reporter": "masked_continuous_variance",
+        "independent_reference_model_code_paths": true,
+        "by_index": {
+          "9": {
+            "reference": {
+              "implementation": "numpy_Krammer_2002_section_3_seven_cases",
+              "matrix_dimension": 36,
+              "q": 0.55,
+              "t": 1.3,
+              "normalization": "per_letter_frobenius_plus_log_scale",
+              "faithfulness_scope": "symbolic LKB representation; numeric specialization is a fidelity smoke test, not a proof of injectivity"
+            },
+            "model": {
+              "implementation": "torch_Krammer_2002_section_3_seven_cases",
+              "matrix_dimension": 36,
+              "learnable_parameters": [
+                "q",
+                "t"
+              ],
+              "q": 0.55,
+              "t": 1.3,
+              "normalization": "per_letter_frobenius_plus_log_scale",
+              "faithfulness_scope": "symbolic LKB representation; numeric specialization is a fidelity smoke test, not a proof of injectivity"
+            },
+            "trainable_parameters": 2
+          }
+        }
+      },
+      "algebra_audit": {
+        "source_formula": "Krammer 2002 Section 3, x_ij basis",
+        "faithfulness_statement": "Krammer Theorem 4.6 and Bigelow: symbolic LKB is faithful for all n",
+        "numeric_specialization_caveat": "the executed q,t specialization validates formulas and fidelity; it is not itself an injectivity proof",
+        "rows": [
+          {
+            "braid_index": 9,
+            "matrix_dimension": 36,
+            "dimension_formula": "n(n-1)/2",
+            "generator_reference_error": 0.0,
+            "maximum_relation_residual": 4.1612393393797303e-17,
+            "maximum_inverse_residual": 1.6396770678061688e-16
+          }
+        ],
+        "maximum_generator_reference_error": 0.0,
+        "maximum_relation_residual": 4.1612393393797303e-17,
+        "maximum_inverse_residual": 1.6396770678061688e-16,
+        "passed": true
+      },
+      "freshness_audit": {
+        "fresh_unique_words": 500,
+        "fresh_duplicate_rejections": 0,
+        "generation_attempts": 500,
+        "ordered_index_word_stream_sha256": "a9d1dff0a854db2d3c833e1f2462c07dc58c4fac84de628709aeb9bc2752359f"
+      },
+      "timing": {
+        "wall_seconds": 0.21970833302475512,
+        "exact_reference_seconds": 0.03737908136099577,
+        "parametrized_model_seconds": 0.15483516547828913,
+        "examples_per_wall_second": 2275.7443612467064
+      },
+      "global": {
+        "examples": 500,
+        "active_target_values": 648500,
+        "standardized_mse": 4.134945236169469e-34,
+        "standardized_rmse": 2.0334564751106597e-17,
+        "standardized_mae": 2.5451551602902106e-18,
+        "variance_explained": 1.0,
+        "maximum_absolute_error": 2.6645352591003757e-15,
+        "passed": true
+      },
+      "by_length": {
+        "05-14": {
+          "examples": 326,
+          "active_target_values": 422822,
+          "standardized_mse": 2.937446739562201e-34,
+          "standardized_rmse": 1.713898112363218e-17,
+          "standardized_mae": 2.0847860774019217e-18,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.7763568394002505e-15,
+          "passed": true
+        },
+        "15-24": {
+          "examples": 174,
+          "active_target_values": 225678,
+          "standardized_mse": 6.3785343734911315e-34,
+          "standardized_rmse": 2.5255760478534657e-17,
+          "standardized_mae": 3.4076857408740156e-18,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 2.6645352591003757e-15,
+          "passed": true
+        }
+      },
+      "by_index": {
+        "9": {
+          "examples": 500,
+          "active_target_values": 648500,
+          "standardized_mse": 4.134945236169469e-34,
+          "standardized_rmse": 2.0334564751106597e-17,
+          "standardized_mae": 2.5451551602902106e-18,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 2.6645352591003757e-15,
+          "passed": true
+        }
+      },
+      "by_length_and_index": {
+        "05-14|B9": {
+          "examples": 326,
+          "active_target_values": 422822,
+          "standardized_mse": 2.937446739562201e-34,
+          "standardized_rmse": 1.713898112363218e-17,
+          "standardized_mae": 2.0847860774019217e-18,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 1.7763568394002505e-15,
+          "passed": true
+        },
+        "15-24|B9": {
+          "examples": 174,
+          "active_target_values": 225678,
+          "standardized_mse": 6.3785343734911315e-34,
+          "standardized_rmse": 2.5255760478534657e-17,
+          "standardized_mae": 3.4076857408740156e-18,
+          "variance_explained": 1.0,
+          "maximum_absolute_error": 2.6645352591003757e-15,
+          "passed": true
+        }
+      },
+      "success_gate": {
+        "criterion": {
+          "continuous_variance_explained_exclusive": 0.99,
+          "continuous_maximum_absolute_error": 1e-09,
+          "discrete_exact_match_accuracy": 1.0,
+          "required_globally_and_in_every_populated_length_index_bucket": true,
+          "predeclared_date": "2026-08-04"
+        },
+        "all_populated_global_length_index_groups_passed": true,
+        "passed": true
+      },
+      "verdict": "rung_validated"
+    }
+  ],
+  "timing": {
+    "wall_seconds": 18.23182204202749
+  },
+  "success_gate": {
+    "all_executed_rungs_passed": true,
+    "passed": true
+  },
+  "verdict": "ladder_validated",
+  "artifact": {
+    "path": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_exact_representation_ladder.json",
+    "schema_stable_single_json_report": true
+  }
+}

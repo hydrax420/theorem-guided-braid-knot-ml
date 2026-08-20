@@ -1,0 +1,623 @@
+{
+  "protocol": "topology_unknot_v3_jones_distillation_v1",
+  "changes": [
+    "Pretrain the topology-free d=8 encoder on exact Jones targets.",
+    "Enforce target and embedding consistency across verified Markov views.",
+    "Discard the auxiliary head for downstream unknot training.",
+    "Keep every unknot test and Jones inference input unavailable."
+  ],
+  "configuration": {
+    "seed": 42,
+    "examples": 10000,
+    "minimum_length": 5,
+    "maximum_length": 60,
+    "maximum_strands": 6,
+    "view_moves": 10,
+    "training_limits": [
+      2000,
+      8000
+    ],
+    "epochs": 12,
+    "batch_size": 64,
+    "learning_rate": 0.0005,
+    "prediction_consistency_weight": 0.25,
+    "embedding_consistency_weight": 0.25,
+    "relation_weight": 0.05,
+    "diversity_weight": 0.05,
+    "maximum_relative_loss": 0.95,
+    "minimum_view_cosine": 0.9,
+    "corpus": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_jones_distill_seed42_corpus.json",
+    "run_name": "topology_v3_jones_distill_seed42",
+    "output_dir": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs",
+    "device": "cpu",
+    "overwrite": true,
+    "corpus_sha256": "ed052e6e949d44828f8cb4efa9884b4f88165811c70d9d4686b3a908fd870b34"
+  },
+  "corpus_metadata": {
+    "generation_attempts": 10103,
+    "train_base_words": 8000,
+    "validation_base_words": 2000,
+    "exact_word_or_view_overlap": 0,
+    "identical_view_count": 0,
+    "labels_used_for_split": false,
+    "all_views_exactly_verified": true,
+    "test_status": "not_created_not_loaded_not_evaluated"
+  },
+  "learning_curve": [
+    {
+      "training_examples": 2000,
+      "best_epoch": 9,
+      "validation": {
+        "standardized_mse": 0.9707538509368896,
+        "constant_train_mean_mse": 1.0442507934570313,
+        "relative_to_constant_baseline": 0.929617537299802,
+        "variance_explained": 0.07038246270019799,
+        "mean_view_prediction_absolute_gap": 0.034008469566702844,
+        "mean_view_embedding_cosine": 0.9888586616516113,
+        "examples": 2000
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "training_losses": {
+            "total": 1.0186215171813964,
+            "regression": 0.9995673675537109,
+            "prediction_consistency": 5.030725547112524e-05,
+            "embedding_consistency": 0.0252670955657959,
+            "relation": 0.25449618136882785,
+            "diversity": 0.0
+          },
+          "learning_rate": 0.0004914814565722671,
+          "validation": {
+            "standardized_mse": 1.0337476854324341,
+            "constant_train_mean_mse": 1.0442507934570313,
+            "relative_to_constant_baseline": 0.9899419678774423,
+            "variance_explained": 0.010058032122557736,
+            "mean_view_prediction_absolute_gap": 0.005874116394668817,
+            "mean_view_embedding_cosine": 0.9865718102455139,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 2,
+          "training_losses": {
+            "total": 1.0001715607643127,
+            "regression": 0.9846536998748779,
+            "prediction_consistency": 0.00019945489143719897,
+            "embedding_consistency": 0.014791086494922638,
+            "relation": 0.23540444350242615,
+            "diversity": 0.0
+          },
+          "learning_rate": 0.00046650635094610973,
+          "validation": {
+            "standardized_mse": 1.0145629396438598,
+            "constant_train_mean_mse": 1.0442507934570313,
+            "relative_to_constant_baseline": 0.9715701879288128,
+            "variance_explained": 0.02842981207118722,
+            "mean_view_prediction_absolute_gap": 0.012725050073117018,
+            "mean_view_embedding_cosine": 0.9822374725341797,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 3,
+          "training_losses": {
+            "total": 0.978056643486023,
+            "regression": 0.9629440984725952,
+            "prediction_consistency": 0.0006181939862581203,
+            "embedding_consistency": 0.017209147542715072,
+            "relation": 0.21311439764499665,
+            "diversity": 0.0
+          },
+          "learning_rate": 0.00042677669529663686,
+          "validation": {
+            "standardized_mse": 0.9953291649818421,
+            "constant_train_mean_mse": 1.0442507934570313,
+            "relative_to_constant_baseline": 0.9531514567365256,
+            "variance_explained": 0.04684854326347443,
+            "mean_view_prediction_absolute_gap": 0.019093552023172377,
+            "mean_view_embedding_cosine": 0.9824920816421508,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 4,
+          "training_losses": {
+            "total": 0.9566486425399781,
+            "regression": 0.942886043548584,
+            "prediction_consistency": 0.0010103245223872363,
+            "embedding_consistency": 0.015072603046894074,
+            "relation": 0.19483739721775056,
+            "diversity": 0.0
+          },
+          "learning_rate": 0.000375,
+          "validation": {
+            "standardized_mse": 0.9853864517211914,
+            "constant_train_mean_mse": 1.0442507934570313,
+            "relative_to_constant_baseline": 0.9436300722923396,
+            "variance_explained": 0.05636992770766036,
+            "mean_view_prediction_absolute_gap": 0.02597948396205902,
+            "mean_view_embedding_cosine": 0.9841174364089966,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 5,
+          "training_losses": {
+            "total": 0.9448493919372558,
+            "regression": 0.931355562210083,
+            "prediction_consistency": 0.001638283720239997,
+            "embedding_consistency": 0.015351776897907256,
+            "relation": 0.1849261256456375,
+            "diversity": 0.0
+          },
+          "learning_rate": 0.0003147047612756302,
+          "validation": {
+            "standardized_mse": 0.9803574304580689,
+            "constant_train_mean_mse": 1.0442507934570313,
+            "relative_to_constant_baseline": 0.938814159013046,
+            "variance_explained": 0.06118584098695401,
+            "mean_view_prediction_absolute_gap": 0.028713584780693056,
+            "mean_view_embedding_cosine": 0.9868049631118775,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 6,
+          "training_losses": {
+            "total": 0.9357705750465393,
+            "regression": 0.922690920829773,
+            "prediction_consistency": 0.0020503866951912643,
+            "embedding_consistency": 0.014683309197425842,
+            "relation": 0.1779245501756668,
+            "diversity": 5.978880642183108e-08
+          },
+          "learning_rate": 0.00025,
+          "validation": {
+            "standardized_mse": 0.9782263898849487,
+            "constant_train_mean_mse": 1.0442507934570313,
+            "relative_to_constant_baseline": 0.9367734226435143,
+            "variance_explained": 0.06322657735648574,
+            "mean_view_prediction_absolute_gap": 0.03436237069964409,
+            "mean_view_embedding_cosine": 0.985937264919281,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 7,
+          "training_losses": {
+            "total": 0.9306342220306396,
+            "regression": 0.9182298774719239,
+            "prediction_consistency": 0.0020835278332233427,
+            "embedding_consistency": 0.012826442092657089,
+            "relation": 0.17353094351291656,
+            "diversity": 6.126254018454347e-06
+          },
+          "learning_rate": 0.00018529523872436984,
+          "validation": {
+            "standardized_mse": 0.9752198915481567,
+            "constant_train_mean_mse": 1.0442507934570313,
+            "relative_to_constant_baseline": 0.9338943265914644,
+            "variance_explained": 0.06610567340853557,
+            "mean_view_prediction_absolute_gap": 0.032593387350440026,
+            "mean_view_embedding_cosine": 0.9881498003005982,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 8,
+          "training_losses": {
+            "total": 0.9253978252410888,
+            "regression": 0.9132283878326416,
+            "prediction_consistency": 0.0022812898252159357,
+            "embedding_consistency": 0.012429108411073685,
+            "relation": 0.16981612145900726,
+            "diversity": 2.069547872815747e-05
+          },
+          "learning_rate": 0.00012500000000000006,
+          "validation": {
+            "standardized_mse": 0.9726648349761963,
+            "constant_train_mean_mse": 1.0442507934570313,
+            "relative_to_constant_baseline": 0.9314475421715055,
+            "variance_explained": 0.0685524578284945,
+            "mean_view_prediction_absolute_gap": 0.03379755535721779,
+            "mean_view_embedding_cosine": 0.9888024573326111,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 9,
+          "training_losses": {
+            "total": 0.9206879281997681,
+            "regression": 0.9085133514404297,
+            "prediction_consistency": 0.0024911187272518872,
+            "embedding_consistency": 0.012662006825208664,
+            "relation": 0.16769067800045012,
+            "diversity": 3.528375944006257e-05
+          },
+          "learning_rate": 7.322330470336314e-05,
+          "validation": {
+            "standardized_mse": 0.9707538509368896,
+            "constant_train_mean_mse": 1.0442507934570313,
+            "relative_to_constant_baseline": 0.929617537299802,
+            "variance_explained": 0.07038246270019799,
+            "mean_view_prediction_absolute_gap": 0.034008469566702844,
+            "mean_view_embedding_cosine": 0.9888586616516113,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 10,
+          "training_losses": {
+            "total": 0.9153033170700073,
+            "regression": 0.9031448593139648,
+            "prediction_consistency": 0.002587150598876178,
+            "embedding_consistency": 0.012663202464580536,
+            "relation": 0.16687131667137145,
+            "diversity": 4.6022627473575995e-05
+          },
+          "learning_rate": 3.3493649053890325e-05,
+          "validation": {
+            "standardized_mse": 0.9742668075561524,
+            "constant_train_mean_mse": 1.0442507934570313,
+            "relative_to_constant_baseline": 0.9329816301415541,
+            "variance_explained": 0.06701836985844589,
+            "mean_view_prediction_absolute_gap": 0.03786321958899498,
+            "mean_view_embedding_cosine": 0.9862349290847778,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 11,
+          "training_losses": {
+            "total": 0.9146444110870361,
+            "regression": 0.9018847255706787,
+            "prediction_consistency": 0.0031060583014041183,
+            "embedding_consistency": 0.014608722120523453,
+            "relation": 0.16656580126285553,
+            "diversity": 5.3760825365316125e-05
+          },
+          "learning_rate": 8.51854342773295e-06,
+          "validation": {
+            "standardized_mse": 0.9783751420974731,
+            "constant_train_mean_mse": 1.0442507934570313,
+            "relative_to_constant_baseline": 0.9369158713861501,
+            "variance_explained": 0.06308412861384993,
+            "mean_view_prediction_absolute_gap": 0.04393841388821602,
+            "mean_view_embedding_cosine": 0.9826736574172974,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 12,
+          "training_losses": {
+            "total": 0.9125344939231873,
+            "regression": 0.900058391571045,
+            "prediction_consistency": 0.002870342457666993,
+            "embedding_consistency": 0.013720171958208084,
+            "relation": 0.1665128083229065,
+            "diversity": 5.678525814437307e-05
+          },
+          "learning_rate": 0.0,
+          "validation": {
+            "standardized_mse": 0.9742132601737976,
+            "constant_train_mean_mse": 1.0442507934570313,
+            "relative_to_constant_baseline": 0.9329303518636822,
+            "variance_explained": 0.06706964813631777,
+            "mean_view_prediction_absolute_gap": 0.04025382852554321,
+            "mean_view_embedding_cosine": 0.9851011090278625,
+            "examples": 2000
+          }
+        }
+      ],
+      "target_mean": [
+        -2.643582344055176,
+        -1.2564702033996582,
+        -1.2901045083999634,
+        -2.4452266693115234
+      ],
+      "target_scale": [
+        11.998125076293945,
+        5.69685173034668,
+        5.435856819152832,
+        10.778070449829102
+      ]
+    },
+    {
+      "training_examples": 8000,
+      "best_epoch": 8,
+      "validation": {
+        "standardized_mse": 0.9485848436355591,
+        "constant_train_mean_mse": 1.0457991981506347,
+        "relative_to_constant_baseline": 0.9070430014796463,
+        "variance_explained": 0.09295699852035366,
+        "mean_view_prediction_absolute_gap": 0.042500348269939425,
+        "mean_view_embedding_cosine": 0.9954969754219055,
+        "examples": 2000
+      },
+      "history": [
+        {
+          "epoch": 1,
+          "training_losses": {
+            "total": 0.9917424111366272,
+            "regression": 0.9756393957138062,
+            "prediction_consistency": 0.00047129973616392816,
+            "embedding_consistency": 0.01887231745570898,
+            "relation": 0.22534225606918334,
+            "diversity": 0.0
+          },
+          "learning_rate": 0.0004914814565722671,
+          "validation": {
+            "standardized_mse": 0.9849393510818482,
+            "constant_train_mean_mse": 1.0457991981506347,
+            "relative_to_constant_baseline": 0.9418054181181152,
+            "variance_explained": 0.058194581881884755,
+            "mean_view_prediction_absolute_gap": 0.023399524226784707,
+            "mean_view_embedding_cosine": 0.9861126823425292,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 2,
+          "training_losses": {
+            "total": 0.9553901624679565,
+            "regression": 0.9434111099243164,
+            "prediction_consistency": 0.00176877934159711,
+            "embedding_consistency": 0.010728112548589706,
+            "relation": 0.17704720962047577,
+            "diversity": 4.950842010363488e-05
+          },
+          "learning_rate": 0.00046650635094610973,
+          "validation": {
+            "standardized_mse": 0.9651421132087707,
+            "constant_train_mean_mse": 1.0457991981506347,
+            "relative_to_constant_baseline": 0.9228751704108246,
+            "variance_explained": 0.07712482958917544,
+            "mean_view_prediction_absolute_gap": 0.024579949975013733,
+            "mean_view_embedding_cosine": 0.9943805961608887,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 3,
+          "training_losses": {
+            "total": 0.9460083594322205,
+            "regression": 0.9363637614250183,
+            "prediction_consistency": 0.0018322229993063955,
+            "embedding_consistency": 0.0067508891597390175,
+            "relation": 0.14951167869567872,
+            "diversity": 0.0004647274629678577
+          },
+          "learning_rate": 0.00042677669529663686,
+          "validation": {
+            "standardized_mse": 0.9587846150398255,
+            "constant_train_mean_mse": 1.0457991981506347,
+            "relative_to_constant_baseline": 0.9167960892830253,
+            "variance_explained": 0.08320391071697475,
+            "mean_view_prediction_absolute_gap": 0.03228208962082863,
+            "mean_view_embedding_cosine": 0.9932920389175415,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 4,
+          "training_losses": {
+            "total": 0.932923273563385,
+            "regression": 0.924010972738266,
+            "prediction_consistency": 0.002184451651992276,
+            "embedding_consistency": 0.005780926376581192,
+            "relation": 0.13723262095451355,
+            "diversity": 0.0011863835523836315
+          },
+          "learning_rate": 0.000375,
+          "validation": {
+            "standardized_mse": 0.9583066916465759,
+            "constant_train_mean_mse": 1.0457991981506347,
+            "relative_to_constant_baseline": 0.9163390958237696,
+            "variance_explained": 0.0836609041762304,
+            "mean_view_prediction_absolute_gap": 0.03667870117723942,
+            "mean_view_embedding_cosine": 0.9940554962158203,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 5,
+          "training_losses": {
+            "total": 0.9337808208465577,
+            "regression": 0.9253433599472046,
+            "prediction_consistency": 0.002540563487680629,
+            "embedding_consistency": 0.005197192490100861,
+            "relation": 0.12811707937717437,
+            "diversity": 0.0019433736819773912
+          },
+          "learning_rate": 0.0003147047612756302,
+          "validation": {
+            "standardized_mse": 0.9590087895393371,
+            "constant_train_mean_mse": 1.0457991981506347,
+            "relative_to_constant_baseline": 0.9170104463985289,
+            "variance_explained": 0.08298955360147109,
+            "mean_view_prediction_absolute_gap": 0.02916094283759594,
+            "mean_view_embedding_cosine": 0.9972557902336121,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 6,
+          "training_losses": {
+            "total": 0.9310947961807251,
+            "regression": 0.9228114833831788,
+            "prediction_consistency": 0.0025141535378061233,
+            "embedding_consistency": 0.004533406518399716,
+            "relation": 0.1279492962360382,
+            "diversity": 0.002479150278493762
+          },
+          "learning_rate": 0.00025,
+          "validation": {
+            "standardized_mse": 0.9547739391326904,
+            "constant_train_mean_mse": 1.0457991981506347,
+            "relative_to_constant_baseline": 0.9129610548765852,
+            "variance_explained": 0.08703894512341481,
+            "mean_view_prediction_absolute_gap": 0.03480782799422741,
+            "mean_view_embedding_cosine": 0.9963121347427368,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 7,
+          "training_losses": {
+            "total": 0.9261670227050781,
+            "regression": 0.9180961122512817,
+            "prediction_consistency": 0.002815574448555708,
+            "embedding_consistency": 0.0043350433334708215,
+            "relation": 0.12269247061014175,
+            "diversity": 0.0029725621808320284
+          },
+          "learning_rate": 0.00018529523872436984,
+          "validation": {
+            "standardized_mse": 0.9535525312423706,
+            "constant_train_mean_mse": 1.0457991981506347,
+            "relative_to_constant_baseline": 0.9117931367021597,
+            "variance_explained": 0.08820686329784033,
+            "mean_view_prediction_absolute_gap": 0.04163466975092888,
+            "mean_view_embedding_cosine": 0.995667459487915,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 8,
+          "training_losses": {
+            "total": 0.9212261786460877,
+            "regression": 0.9131818881034851,
+            "prediction_consistency": 0.003292946708854288,
+            "embedding_consistency": 0.004521489158272743,
+            "relation": 0.118544693171978,
+            "diversity": 0.003268893461674452
+          },
+          "learning_rate": 0.00012500000000000006,
+          "validation": {
+            "standardized_mse": 0.9485848436355591,
+            "constant_train_mean_mse": 1.0457991981506347,
+            "relative_to_constant_baseline": 0.9070430014796463,
+            "variance_explained": 0.09295699852035366,
+            "mean_view_prediction_absolute_gap": 0.042500348269939425,
+            "mean_view_embedding_cosine": 0.9954969754219055,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 9,
+          "training_losses": {
+            "total": 0.9198514261245727,
+            "regression": 0.9117642812728882,
+            "prediction_consistency": 0.003531753002200276,
+            "embedding_consistency": 0.004580180406570435,
+            "relation": 0.11772256726026535,
+            "diversity": 0.0034606160558760166
+          },
+          "learning_rate": 7.322330470336314e-05,
+          "validation": {
+            "standardized_mse": 0.9492214140892029,
+            "constant_train_mean_mse": 1.0457991981506347,
+            "relative_to_constant_baseline": 0.9076516942906272,
+            "variance_explained": 0.0923483057093728,
+            "mean_view_prediction_absolute_gap": 0.045048389106988905,
+            "mean_view_embedding_cosine": 0.995266716003418,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 10,
+          "training_losses": {
+            "total": 0.9173462734222412,
+            "regression": 0.9092439560890198,
+            "prediction_consistency": 0.0036583704813383518,
+            "embedding_consistency": 0.004586585499346256,
+            "relation": 0.11725545281171798,
+            "diversity": 0.0035662506986409424
+          },
+          "learning_rate": 3.3493649053890325e-05,
+          "validation": {
+            "standardized_mse": 0.9502008876800537,
+            "constant_train_mean_mse": 1.0457991981506347,
+            "relative_to_constant_baseline": 0.9085882733132377,
+            "variance_explained": 0.09141172668676234,
+            "mean_view_prediction_absolute_gap": 0.04418044498562813,
+            "mean_view_embedding_cosine": 0.9954829502105713,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 11,
+          "training_losses": {
+            "total": 0.9158775424957275,
+            "regression": 0.9078976621627808,
+            "prediction_consistency": 0.003557980515062809,
+            "embedding_consistency": 0.004411865644156933,
+            "relation": 0.11612978219985962,
+            "diversity": 0.00361845569498837
+          },
+          "learning_rate": 8.51854342773295e-06,
+          "validation": {
+            "standardized_mse": 0.9510207481384277,
+            "constant_train_mean_mse": 1.0457991981506347,
+            "relative_to_constant_baseline": 0.9093722292197098,
+            "variance_explained": 0.09062777078029016,
+            "mean_view_prediction_absolute_gap": 0.04567265683412552,
+            "mean_view_embedding_cosine": 0.9952014627456665,
+            "examples": 2000
+          }
+        },
+        {
+          "epoch": 12,
+          "training_losses": {
+            "total": 0.9133082718849183,
+            "regression": 0.9053584599494934,
+            "prediction_consistency": 0.0035451837219297884,
+            "embedding_consistency": 0.004356524549424649,
+            "relation": 0.11586617022752761,
+            "diversity": 0.003621743522584438
+          },
+          "learning_rate": 0.0,
+          "validation": {
+            "standardized_mse": 0.9505531964302063,
+            "constant_train_mean_mse": 1.0457991981506347,
+            "relative_to_constant_baseline": 0.9089251532331837,
+            "variance_explained": 0.09107484676681632,
+            "mean_view_prediction_absolute_gap": 0.04526340451836586,
+            "mean_view_embedding_cosine": 0.9952857789993286,
+            "examples": 2000
+          }
+        }
+      ],
+      "target_mean": [
+        -2.6648755073547363,
+        -1.2611403465270996,
+        -1.2381142377853394,
+        -2.3816728591918945
+      ],
+      "target_scale": [
+        11.838862419128418,
+        5.618807315826416,
+        5.5018815994262695,
+        10.902884483337402
+      ]
+    }
+  ],
+  "selected_training_examples": 8000,
+  "validation_gate": {
+    "passed": true,
+    "checks": {
+      "beats_constant_target_baseline": true,
+      "minimum_markov_view_cosine": true,
+      "corpus_has_no_test_split": true,
+      "deployment_uses_no_jones_input": true
+    },
+    "thresholds": {
+      "maximum_relative_loss": 0.95,
+      "minimum_view_cosine": 0.9
+    }
+  },
+  "unknot_test_evaluated": false,
+  "jones_used_at_deployment_inference": false,
+  "checkpoint": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_jones_distill_seed42.pt"
+}

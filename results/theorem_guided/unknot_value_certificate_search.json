@@ -1,0 +1,522 @@
+{
+  "protocol": "unknot_value_guided_certificate_search_v1",
+  "predeclaration": {
+    "path": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/unknot/PREDECLARATION_certificate_search.json",
+    "sha256": "0b419bb75a6884f019451fe77387d833b2a3c4c9e07846c4c4bca1949a97783f",
+    "criterion": {
+      "protocol": "unknot_value_guided_certificate_search_v1",
+      "predeclared_date": "2026-08-05",
+      "predeclared_before_any_training_or_search_run": true,
+      "question": "Can a learned value function over the Markov move graph drive a search that returns mechanically verified unknotting certificates on states where breadth-first search fails within the same budget?",
+      "why_this_matters": "A returned path is a proof. It is replayed move by move by verify_certificate, which is independent of whatever produced it, so a valid certificate is valid regardless of how good or bad the value function is. This removes the project's first stated limitation: unlike a learned probability, a certificate does not need to be trusted.",
+      "premise_correction_made_before_any_run": {
+        "the_plan_said": "ground truth is free: generate unknots by k random moves; the value function should recover k",
+        "measured_before_predeclaring": "k is an UPPER BOUND on the true distance, and often a loose one. Bounded BFS on scrambles of known k returns true distances well below k: k=4 scrambles gave true distances including 1, 1, 2, 2; k=6 scrambles gave 2 and 4; k=7 scrambles gave 2, 3, 5. Random move sequences partially undo themselves.",
+        "consequence": "training a value function to recover k would fit a systematically biased target, not distance-to-trivial. Recovering k is therefore NOT adopted as the success criterion.",
+        "what_is_done_instead": "k is used only as a generation parameter. Label noise is measured explicitly against BFS-exact distances wherever BFS is feasible, and the value function is evaluated by SEARCH PERFORMANCE rather than by label recovery."
+      },
+      "move_grammar": {
+        "source": "markov_equivalence/unknot/path_search.py, unchanged",
+        "kinds": [
+          "free_cancel",
+          "free_insert",
+          "braid_relation",
+          "far_commute",
+          "cyclic",
+          "conjugate",
+          "stabilize",
+          "destabilize"
+        ],
+        "soundness_note": "every move is closure-preserving, so ANY returned path is a valid certificate. Restricting which moves the search explores can only affect completeness, never soundness. No restriction adopted here can produce a false certificate.",
+        "measured_branching_factor": "15 to 44 with expansions enabled at word length 2 to 10, growing with word length; 2 to 4 with expansions disabled"
+      },
+      "stage_1_label_noise_calibration": {
+        "purpose": "quantify how far k sits above the true distance, so the rest of the study is interpreted correctly",
+        "method": "scrambles of known k, exact bounded BFS for the true distance wherever it terminates within the state cap",
+        "reported": [
+          "distribution of k minus true distance",
+          "fraction where k equals the true distance",
+          "BFS solve rate and median states explored by k"
+        ],
+        "gated": false,
+        "reason_not_gated": "this is a measurement of the benchmark itself, not of any method"
+      },
+      "stage_2_value_function": {
+        "target": "BFS-exact distance where available, otherwise the shortest generation length observed for that state",
+        "declared_limitation": "the target is an upper bound on true distance for the long tail, so the value function is a heuristic and is never claimed to be admissible",
+        "architecture": "token embedding over signed generators plus a small transformer encoder, mean pooled, with word length, strand count and writhe as auxiliary inputs",
+        "gated": false,
+        "reason_not_gated": "regression quality is diagnostic only; the value function is judged by what the search does with it"
+      },
+      "stage_3_search_gate": {
+        "comparison": "value-guided best-first search versus three non-learned baselines at an EQUAL state-expansion budget: breadth-first search, a length-greedy heuristic, and uniform-random exploration",
+        "test_set": "fresh scrambles with zero overlap with training, state-stream sha256 logged",
+        "primary_criterion": "value-guided search solves strictly more fresh instances than every non-learned baseline at equal budget",
+        "predeclared_expectation_value_guided_solve_rate_at_least": 0.6,
+        "predeclared_expectation_bfs_solve_rate_at_most": 0.35,
+        "predeclared_expectation_margin_over_best_baseline_at_least": 0.15,
+        "every_returned_certificate_must_verify": true,
+        "certificates_that_fail_verify_certificate_are_counted_as_failures": true
+      },
+      "what_would_count_as_a_null_result": {
+        "null": "value-guided search matches or trails the length-greedy baseline, which would mean the learned value adds nothing over the obvious heuristic that shorter words are closer to trivial",
+        "weak_success": "value-guided search beats BFS but not length-greedy; that is a statement about BFS's branching factor, not about learning, and must be written up as such",
+        "informative_success": "value-guided search beats length-greedy by a clear margin on instances where word length alone is uninformative, for example scrambles whose shortest path must first LENGTHEN the word before it can shorten it"
+      },
+      "standing_conventions_applied": [
+        "outcomes predeclared in writing before the gate runs",
+        "certificate verification is independent of the search that produced it",
+        "fresh test instances, zero overlap with training, stream hash logged",
+        "non-learned baselines reported at equal budget",
+        "unimplemented work is never presented as a completed result"
+      ]
+    }
+  },
+  "configuration": {
+    "profile": "full",
+    "budget": 4000,
+    "seed": 20260805,
+    "train_counts": {
+      "3": 900,
+      "4": 900,
+      "5": 900,
+      "6": 900,
+      "7": 900,
+      "8": 900,
+      "9": 600,
+      "10": 600
+    },
+    "test_counts": {
+      "4": 60,
+      "6": 60,
+      "8": 60,
+      "10": 60,
+      "12": 60
+    },
+    "max_word_length": 12,
+    "max_strands": 5
+  },
+  "freshness_audit": {
+    "training_instances": 5796,
+    "test_instances": 300,
+    "train_test_overlap": 0,
+    "training_state_stream_sha256": "7bc2d584d128f37c25617c723a722abaabeac2374fb94a1d14ecbf6d1be8d412",
+    "test_state_stream_sha256": "97a5461a2a713a730bcc46cd9a6d3c925392228c88cbd1a03fb7c45fc6adbfbd",
+    "training_generation": {
+      "attempts": 35432,
+      "exhausted_buckets": {
+        "3": {
+          "requested": 900,
+          "produced": 96
+        }
+      },
+      "note": "short scrambles exhaust the reachable state set within bounds; shortfalls are reported, never silently truncated"
+    },
+    "test_generation": {
+      "attempts": 2970,
+      "exhausted_buckets": {},
+      "note": "short scrambles exhaust the reachable state set within bounds; shortfalls are reported, never silently truncated"
+    }
+  },
+  "stage_1_label_noise": {
+    "per_scramble_length": {
+      "3": {
+        "instances": 40,
+        "bfs_solved": 40,
+        "bfs_solve_rate": 1.0,
+        "mean_gap_scramble_minus_true": -0.15,
+        "fraction_gap_zero": 0.7,
+        "maximum_gap": 2
+      },
+      "4": {
+        "instances": 40,
+        "bfs_solved": 35,
+        "bfs_solve_rate": 0.875,
+        "mean_gap_scramble_minus_true": 0.11428571428571428,
+        "fraction_gap_zero": 0.9428571428571428,
+        "maximum_gap": 2
+      },
+      "5": {
+        "instances": 40,
+        "bfs_solved": 21,
+        "bfs_solve_rate": 0.525,
+        "mean_gap_scramble_minus_true": 0.0,
+        "fraction_gap_zero": 1.0,
+        "maximum_gap": 0
+      },
+      "6": {
+        "instances": 40,
+        "bfs_solved": 8,
+        "bfs_solve_rate": 0.2,
+        "mean_gap_scramble_minus_true": 0.25,
+        "fraction_gap_zero": 0.75,
+        "maximum_gap": 1
+      },
+      "7": {
+        "instances": 40,
+        "bfs_solved": 12,
+        "bfs_solve_rate": 0.3,
+        "mean_gap_scramble_minus_true": 1.5833333333333333,
+        "fraction_gap_zero": 0.0,
+        "maximum_gap": 2
+      },
+      "8": {
+        "instances": 40,
+        "bfs_solved": 6,
+        "bfs_solve_rate": 0.15,
+        "mean_gap_scramble_minus_true": 2.1666666666666665,
+        "fraction_gap_zero": 0.0,
+        "maximum_gap": 3
+      },
+      "9": {
+        "instances": 40,
+        "bfs_solved": 2,
+        "bfs_solve_rate": 0.05,
+        "mean_gap_scramble_minus_true": 3.0,
+        "fraction_gap_zero": 0.0,
+        "maximum_gap": 3
+      },
+      "10": {
+        "instances": 40,
+        "bfs_solved": 1,
+        "bfs_solve_rate": 0.025,
+        "mean_gap_scramble_minus_true": 4.0,
+        "fraction_gap_zero": 0.0,
+        "maximum_gap": 4
+      }
+    },
+    "overall_fraction_scramble_equals_true_distance": 0.704,
+    "overall_mean_gap": 0.336,
+    "gap_histogram": {
+      "-1": 10,
+      "0": 88,
+      "1": 7,
+      "2": 16,
+      "3": 3,
+      "4": 1
+    },
+    "coverage_caveat": "gaps are only observable where bounded BFS terminates, so the overall figures are dominated by whichever scramble lengths BFS can still solve. Read the per-scramble-length rows, not the overall number.",
+    "negative_gaps_are_expected": "the move graph is NOT symmetric: 'conjugate' maps w to g w g^-1 but has no single-move inverse, since undoing it needs a cyclic rotation and then a free cancellation. The distance back to the trivial braid can therefore exceed the number of moves used to generate the state, which is why the gap histogram has negative entries.",
+    "interpretation": "the scramble length is an upper bound on the distance back, so it is used only for generation and never as the success target"
+  },
+  "stage_2_value_function": {
+    "training_examples": 4926,
+    "validation_examples": 870,
+    "exact_labels": 125,
+    "upper_bound_labels": 5671,
+    "best_validation_loss": 0.5851879119873047,
+    "final_validation_mae": 0.9606543779373169,
+    "epochs": 40,
+    "history_tail": [
+      {
+        "epoch": 35,
+        "train_loss": 0.5757306743529672,
+        "validation_loss": 0.587080180644989,
+        "validation_mae": 0.9621096849441528
+      },
+      {
+        "epoch": 36,
+        "train_loss": 0.5732253497081513,
+        "validation_loss": 0.585277795791626,
+        "validation_mae": 0.988200306892395
+      },
+      {
+        "epoch": 37,
+        "train_loss": 0.5727053247861053,
+        "validation_loss": 0.6019039750099182,
+        "validation_mae": 0.9614865779876709
+      },
+      {
+        "epoch": 38,
+        "train_loss": 0.5841134607525701,
+        "validation_loss": 0.5852743983268738,
+        "validation_mae": 0.9616559743881226
+      },
+      {
+        "epoch": 39,
+        "train_loss": 0.5701751562574265,
+        "validation_loss": 0.5873509049415588,
+        "validation_mae": 0.9606543779373169
+      }
+    ]
+  },
+  "stage_3_methods": {
+    "value_guided": {
+      "instances": 300,
+      "solved": 300,
+      "verified": 300,
+      "verification_failures": 0,
+      "solve_rate": 1.0,
+      "mean_certificate_length": 11.513333333333334,
+      "mean_expansions": 693.9,
+      "by_scramble_length": {
+        "4": {
+          "instances": 60,
+          "solved": 60,
+          "solve_rate": 1.0
+        },
+        "6": {
+          "instances": 60,
+          "solved": 60,
+          "solve_rate": 1.0
+        },
+        "8": {
+          "instances": 60,
+          "solved": 60,
+          "solve_rate": 1.0
+        },
+        "10": {
+          "instances": 60,
+          "solved": 60,
+          "solve_rate": 1.0
+        },
+        "12": {
+          "instances": 60,
+          "solved": 60,
+          "solve_rate": 1.0
+        }
+      }
+    },
+    "breadth_first": {
+      "instances": 300,
+      "solved": 48,
+      "verified": 48,
+      "verification_failures": 0,
+      "solve_rate": 0.16,
+      "mean_certificate_length": 4.645833333333333,
+      "mean_expansions": 3603.9766666666665,
+      "by_scramble_length": {
+        "4": {
+          "instances": 60,
+          "solved": 32,
+          "solve_rate": 0.5333333333333333
+        },
+        "6": {
+          "instances": 60,
+          "solved": 4,
+          "solve_rate": 0.06666666666666667
+        },
+        "8": {
+          "instances": 60,
+          "solved": 5,
+          "solve_rate": 0.08333333333333333
+        },
+        "10": {
+          "instances": 60,
+          "solved": 6,
+          "solve_rate": 0.1
+        },
+        "12": {
+          "instances": 60,
+          "solved": 1,
+          "solve_rate": 0.016666666666666666
+        }
+      }
+    },
+    "length_greedy": {
+      "instances": 300,
+      "solved": 300,
+      "verified": 300,
+      "verification_failures": 0,
+      "solve_rate": 1.0,
+      "mean_certificate_length": 6.493333333333333,
+      "mean_expansions": 7.1466666666666665,
+      "by_scramble_length": {
+        "4": {
+          "instances": 60,
+          "solved": 60,
+          "solve_rate": 1.0
+        },
+        "6": {
+          "instances": 60,
+          "solved": 60,
+          "solve_rate": 1.0
+        },
+        "8": {
+          "instances": 60,
+          "solved": 60,
+          "solve_rate": 1.0
+        },
+        "10": {
+          "instances": 60,
+          "solved": 60,
+          "solve_rate": 1.0
+        },
+        "12": {
+          "instances": 60,
+          "solved": 60,
+          "solve_rate": 1.0
+        }
+      }
+    },
+    "uniform_random": {
+      "instances": 300,
+      "solved": 4,
+      "verified": 4,
+      "verification_failures": 0,
+      "solve_rate": 0.013333333333333334,
+      "mean_certificate_length": 6.5,
+      "mean_expansions": 3972.733333333333,
+      "by_scramble_length": {
+        "4": {
+          "instances": 60,
+          "solved": 2,
+          "solve_rate": 0.03333333333333333
+        },
+        "6": {
+          "instances": 60,
+          "solved": 1,
+          "solve_rate": 0.016666666666666666
+        },
+        "8": {
+          "instances": 60,
+          "solved": 0,
+          "solve_rate": 0.0
+        },
+        "10": {
+          "instances": 60,
+          "solved": 0,
+          "solve_rate": 0.0
+        },
+        "12": {
+          "instances": 60,
+          "solved": 1,
+          "solve_rate": 0.016666666666666666
+        }
+      }
+    }
+  },
+  "stage_4_baseline_headroom": {
+    "rows": [
+      {
+        "max_word_length": 12,
+        "max_strands": 5,
+        "scramble_moves": 12,
+        "instances": 10,
+        "length_greedy_solved": 10,
+        "breadth_first_solved": 2,
+        "mean_greedy_expansions": 7.5
+      },
+      {
+        "max_word_length": 12,
+        "max_strands": 5,
+        "scramble_moves": 25,
+        "instances": 10,
+        "length_greedy_solved": 10,
+        "breadth_first_solved": 0,
+        "mean_greedy_expansions": 14.5
+      },
+      {
+        "max_word_length": 12,
+        "max_strands": 5,
+        "scramble_moves": 45,
+        "instances": 10,
+        "length_greedy_solved": 10,
+        "breadth_first_solved": 1,
+        "mean_greedy_expansions": 9.5
+      },
+      {
+        "max_word_length": 18,
+        "max_strands": 6,
+        "scramble_moves": 12,
+        "instances": 10,
+        "length_greedy_solved": 10,
+        "breadth_first_solved": 0,
+        "mean_greedy_expansions": 9.5
+      },
+      {
+        "max_word_length": 18,
+        "max_strands": 6,
+        "scramble_moves": 25,
+        "instances": 10,
+        "length_greedy_solved": 10,
+        "breadth_first_solved": 0,
+        "mean_greedy_expansions": 10.6
+      },
+      {
+        "max_word_length": 18,
+        "max_strands": 6,
+        "scramble_moves": 45,
+        "instances": 10,
+        "length_greedy_solved": 10,
+        "breadth_first_solved": 0,
+        "mean_greedy_expansions": 11.9
+      },
+      {
+        "max_word_length": 26,
+        "max_strands": 7,
+        "scramble_moves": 12,
+        "instances": 10,
+        "length_greedy_solved": 10,
+        "breadth_first_solved": 0,
+        "mean_greedy_expansions": 9.8
+      },
+      {
+        "max_word_length": 26,
+        "max_strands": 7,
+        "scramble_moves": 25,
+        "instances": 10,
+        "length_greedy_solved": 10,
+        "breadth_first_solved": 0,
+        "mean_greedy_expansions": 21.6
+      },
+      {
+        "max_word_length": 26,
+        "max_strands": 7,
+        "scramble_moves": 45,
+        "instances": 10,
+        "length_greedy_solved": 10,
+        "breadth_first_solved": 0,
+        "mean_greedy_expansions": 17.8
+      },
+      {
+        "max_word_length": 34,
+        "max_strands": 8,
+        "scramble_moves": 12,
+        "instances": 10,
+        "length_greedy_solved": 10,
+        "breadth_first_solved": 0,
+        "mean_greedy_expansions": 9.7
+      },
+      {
+        "max_word_length": 34,
+        "max_strands": 8,
+        "scramble_moves": 25,
+        "instances": 10,
+        "length_greedy_solved": 10,
+        "breadth_first_solved": 0,
+        "mean_greedy_expansions": 19.4
+      },
+      {
+        "max_word_length": 34,
+        "max_strands": 8,
+        "scramble_moves": 45,
+        "instances": 10,
+        "length_greedy_solved": 10,
+        "breadth_first_solved": 0,
+        "mean_greedy_expansions": 27.7
+      }
+    ],
+    "total_instances": 120,
+    "length_greedy_solved": 120,
+    "length_greedy_solve_rate": 1.0,
+    "breadth_first_solved": 3,
+    "headroom_exists": false,
+    "interpretation": "random scrambles are not hard unknots: a random walk away from the trivial braid inflates the word, and a length descent walks straight back down it. Headroom for a learned value function requires an instance distribution that resists monotone simplification, which this generator does not produce."
+  },
+  "timing": {
+    "wall_seconds": 751.1735412499402
+  },
+  "success_gate": {
+    "value_guided_solve_rate": 1.0,
+    "best_baseline": "length_greedy",
+    "best_baseline_solve_rate": 1.0,
+    "margin_over_best_baseline": 0.0,
+    "value_guided_beats_every_baseline": false,
+    "all_returned_certificates_verified": true,
+    "predeclared_minimum_solve_rate": 0.6,
+    "predeclared_minimum_margin": 0.15,
+    "passed": false
+  },
+  "verdict": "certificate_search_not_validated"
+}

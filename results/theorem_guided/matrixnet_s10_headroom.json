@@ -1,0 +1,127 @@
+{
+  "protocol": "matrixnet_s10_committed_checkpoint_headroom_v1",
+  "upstream": {
+    "repository": "https://github.com/lucas-laird/MatrixNet",
+    "commit": "c6456c2b420bece15730ab4fa3ea69a990b21cb9"
+  },
+  "artifacts": {
+    "data": {
+      "path": "/Users/User/Documents/PTI/MatrixNet-main copy/legacy/symmetric_group/datasets/S10_250k_smallword_data.json",
+      "sha256": "b88e81e0fdaca39835ee0744059c0d64f529a82cbce1a46cdb6e24bb5f925eb3"
+    },
+    "train_split": {
+      "path": "/Users/User/Documents/PTI/MatrixNet-main copy/legacy/symmetric_group/datasets/working_train.pt",
+      "sha256": "83b4db67ca79aa5b46dc8a201e15805ed977bcf3a8787e6cf88c8ba6ec3000a2"
+    },
+    "test_split": {
+      "path": "/Users/User/Documents/PTI/MatrixNet-main copy/legacy/symmetric_group/datasets/working_test.pt",
+      "sha256": "3b32864dbdc49fd3485a5d288429a6ec06d80e67de23224a1fc1b116b6cf63be"
+    },
+    "checkpoint": {
+      "path": "/Users/User/Documents/PTI/MatrixNet-main copy/legacy/symmetric_group/models/S10_works",
+      "sha256": "7f31d1182aaa57bc9b43fb91b1661bd4ad2aaea5c2acde2c81ba799891c6e2a8"
+    }
+  },
+  "data_audit": {
+    "rows": 250000,
+    "word_length": 16,
+    "unique_elements": 48338,
+    "train_rows": 200000,
+    "test_rows": 50000,
+    "test_rows_seen_in_train_fraction": 0.90006,
+    "unseen_test_rows": 4997,
+    "unseen_test_elements": 4616,
+    "unseen_spellings_per_element": {
+      "min": 1,
+      "median": 1.0,
+      "max": 4
+    },
+    "stored_labels_match_exact_order": true
+  },
+  "controls": {
+    "lexical_features": "16 positional one-hots + 10 unigrams + 100 adjacent bigrams",
+    "extra_trees": {
+      "n_estimators": 256,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "seed": 20260816
+    },
+    "majority_order": 6,
+    "exact_oracle_accuracy": 1.0
+  },
+  "saved_test_row_metrics": {
+    "matrixnet": {
+      "n": 50000,
+      "accuracy": 0.56844,
+      "balanced_accuracy_present_classes": 0.5134048763921655,
+      "correct": 28422
+    },
+    "lexical_extratrees": {
+      "n": 50000,
+      "accuracy": 0.32416,
+      "balanced_accuracy_present_classes": 0.06262507336117763,
+      "correct": 16208
+    },
+    "majority": {
+      "n": 50000,
+      "accuracy": 0.32394,
+      "balanced_accuracy_present_classes": 0.0625,
+      "correct": 16197
+    }
+  },
+  "primary_unseen_element_metrics": {
+    "matrixnet": {
+      "n": 4616,
+      "accuracy": 0.42006065857885616,
+      "balanced_accuracy_present_classes": 0.3883928690882817,
+      "correct": 1939
+    },
+    "lexical_extratrees": {
+      "n": 4616,
+      "accuracy": 0.2564991334488735,
+      "balanced_accuracy_present_classes": 0.0664981746700365,
+      "correct": 1184
+    },
+    "majority": {
+      "n": 4616,
+      "accuracy": 0.2571490467937608,
+      "balanced_accuracy_present_classes": 0.06666666666666667,
+      "correct": 1187
+    }
+  },
+  "paired_bootstrap_matrixnet_minus_lexical": {
+    "observed_difference": 0.16356152512998268,
+    "ci95_low": 0.14558058925476602,
+    "ci95_high": 0.18154246100519933,
+    "resamples": 5000,
+    "seed": 20260817
+  },
+  "headroom": {
+    "oracle_minus_lexical": 0.7435008665511265,
+    "matrixnet_minus_lexical": 0.16356152512998268,
+    "fraction_of_lexical_to_oracle_headroom_captured": 0.21998834498834502
+  },
+  "relation_residuals_raw_frobenius": {
+    "identity_symbol": 0.9525928497314453,
+    "involution_max": 2.914311408996582,
+    "adjacent_relation_max": 1.949302077293396,
+    "far_commutation_max": 0.44357240200042725
+  },
+  "predeclared_gates": {
+    "thresholds": {
+      "min_unseen_elements": 1000,
+      "min_oracle_headroom": 0.2,
+      "min_matrixnet_gain": 0.02,
+      "paired_ci95_low_must_exceed": 0.0
+    },
+    "results": {
+      "minimum_unseen_elements": true,
+      "material_oracle_headroom": true,
+      "minimum_matrixnet_gain": true,
+      "paired_ci_excludes_zero": true,
+      "all_pass": true
+    }
+  },
+  "verdict": "positive_retrospective_headroom_diagnostic",
+  "interpretation_boundary": "The notebook evaluated its saved test loader during training; this is a retrospective diagnostic. Matrix exponential enforces invertibility and the product architecture, but the checkpoint does not satisfy the S10 presentation exactly. The exact permutation-order algorithm is also a cheap perfect solver, so predictive headroom is not practical algorithmic headroom."
+}

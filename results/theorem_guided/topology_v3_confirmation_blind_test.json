@@ -1,0 +1,120 @@
+{
+  "protocol": "topology_unknot_v3_confirmation_blind_test_v1",
+  "frozen_plan_sha256": "edf0d29f2b1c5e3ad61de92d99a6e93124ba3214dd444be8a7fd4f91adf7daaa",
+  "frozen_plan_path": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/ANALYSIS_PLAN_FROZEN.json",
+  "shot_already_consumed": false,
+  "checkpoint_provenance": [
+    {
+      "path": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_prejones_family_distilled_tuned_seed42.pt",
+      "sha256": "4ea51f35ac1c311ce4ae4fbaf6da069f7df32c2d14bb9ddb6f56b0d824bfd810",
+      "confirmation_evaluated_before_this_run": false,
+      "validation_gate_passed": true
+    },
+    {
+      "path": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_prejones_family_distilled_tuned_seed43.pt",
+      "sha256": "3de91fc875bcb439dad70f4ad08a89d615f36cc54b8bde486c8b95dae194cd27",
+      "confirmation_evaluated_before_this_run": false,
+      "validation_gate_passed": true
+    },
+    {
+      "path": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_prejones_family_distilled_tuned_seed44.pt",
+      "sha256": "2d059032eddda40e53ee1b3f45a80896b7f0533a13635071cbd07b75f8e53723",
+      "confirmation_evaluated_before_this_run": false,
+      "validation_gate_passed": true
+    }
+  ],
+  "primary_criterion": "the lower bound of the Hanley-McNeil 95 percent interval on the confirmation source AUC must exceed 0.5460, the best orientation-free shortcut baseline measured on validation. Solving that inequality exactly, the observed AUC must exceed 0.6813. For reference the development value 0.7811 would clear it with an interval lower bound of 0.6636.",
+  "all_interlocks_passed": true,
+  "confirmation_data_touched": true,
+  "mode": "blind_test_executed",
+  "shot_consumed": true,
+  "materialization": {
+    "overlap_audit": {
+      "split": "confirmation",
+      "rows": 240,
+      "families": [
+        "K11n34",
+        "K14n15285",
+        "K16n707045"
+      ],
+      "negative_sources": 30,
+      "control_sources": 30,
+      "family_overlap_with_other_splits": [],
+      "exact_word_overlap_with_train_sources": 0
+    },
+    "source_audit": {
+      "source_sha256": {
+        "/Users/User/Documents/PTI/MatrixNet-main copy/Data/NegativeGrids_Master_35v4-braid-psi.csv": "700c1512317df0b0b1ffded1fa175e28b5a4112cda6f966fe325687984cf5276",
+        "/Users/User/Documents/PTI/MatrixNet-main copy/Data/ZeroGrids_Master_35v4-braid-psi.csv": "19ce39965d782ddc0d92fced549639cb2e2ffe7479f2ad2500bad579bd19431b"
+      },
+      "exclusions": {
+        "not_source_alexander_unit": 28555
+      },
+      "verified_rows": 198,
+      "families": 22,
+      "identities": 38,
+      "exact_alexander_mismatches": 0,
+      "jones_unit_rows_excluded": 0
+    },
+    "matching_diagnostics": {
+      "mean_cost": 0.23590057191139088
+    },
+    "pipeline_parameters": {
+      "seed": 20260803,
+      "candidate_pool_size": 96,
+      "markov_moves": 30,
+      "views_per_source": 4,
+      "maximum_length": 60,
+      "propensity_folds": 5,
+      "lexical_weight": 0.5
+    },
+    "nuisance_and_scale_fitted_on_train_only": true
+  },
+  "shortcut_validity": {
+    "recomputed_shortcut_aucs": {
+      "spelling_logistic": 0.514375,
+      "spelling_random_forest": 0.5772222222222222,
+      "spelling_extra_trees": 0.5650694444444445
+    },
+    "development_reference": {
+      "spelling_logistic": 0.546,
+      "spelling_random_forest": 0.5385,
+      "spelling_extra_trees": 0.5241
+    },
+    "void_threshold": 0.65,
+    "worst_observed": 0.5772222222222222,
+    "voids_the_blind_test": false
+  },
+  "overlap_clean": true,
+  "result": {
+    "source_level": {
+      "auc": 0.5511111111111111,
+      "standard_error": 0.074677801214659,
+      "interval_lower_95": 0.4047426207303795,
+      "interval_upper_95": 0.6974796014918427,
+      "positives": 30,
+      "negatives": 30,
+      "interval_model": "Hanley-McNeil, normal approximation"
+    },
+    "row_level": {
+      "auc": 0.5519444444444445,
+      "standard_error": 0.03709921391684598,
+      "interval_lower_95": 0.4792299851674263,
+      "interval_upper_95": 0.6246589037214626,
+      "positives": 120,
+      "negatives": 120,
+      "interval_model": "Hanley-McNeil, normal approximation"
+    },
+    "primary_criterion": {
+      "rule": "the lower bound of the Hanley-McNeil 95 percent interval on the confirmation source AUC must exceed 0.5460, the best orientation-free shortcut baseline measured on validation. Solving that inequality exactly, the observed AUC must exceed 0.6813. For reference the development value 0.7811 would clear it with an interval lower bound of 0.6636.",
+      "baseline_to_beat": 0.546,
+      "observed_interval_lower_95": 0.4047426207303795,
+      "passed": false
+    },
+    "underpowered_notice": "the blind test CANNOT confirm the value 0.7811. It cannot distinguish 0.78 from 0.66 or from 0.90. Any write-up that reports the confirmation AUC without this interval is misleading."
+  },
+  "timing": {
+    "wall_seconds": 146.79824612500033
+  },
+  "verdict": "not_confirmed"
+}

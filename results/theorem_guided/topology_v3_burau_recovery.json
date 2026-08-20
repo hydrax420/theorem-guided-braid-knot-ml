@@ -1,0 +1,376 @@
+{
+  "protocol": "topology_unknot_v3_burau_parameter_recovery_v1",
+  "predeclaration": {
+    "path": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/topology_unknot_v3/fidelity_ladder/PREDECLARATION_burau_recovery.json",
+    "sha256": "54f84b7a918a3f5ec6f42072b1b655e6fdd5d9ab8357e6e7a70b74ead9fc77fa",
+    "criterion": {
+      "protocol": "topology_unknot_v3_burau_parameter_recovery_v1",
+      "predeclared_date": "2026-08-06",
+      "predeclared_before_any_training_run": true,
+      "question": "With the braid relations exact by construction, does gradient descent starting from a random parameter recover the exact representation from real invariant data?",
+      "why_this_experiment_exists": {
+        "gap_it_closes": "The exact representation ladder never trains. Reference and model receive the same parameter from the same config and the runner evaluates under torch.no_grad, so the declared learnable parameters are never fitted. The ladder is an implementation-agreement test between independent derivations, not a learning result.",
+        "consequence_for_the_paper": "The sharpest available contrast, one parameter reaching VE 1.0 where 13,634 parameters reach 0.066, is not like-for-like: the one parameter was supplied rather than learned, and it predicted its own representation's matrix entries rather than a real invariant. This experiment makes the comparison fair in both respects.",
+        "what_a_pass_would_license": "the claim that algebraic structure fixed by the parametrization turns an unlearnable problem into a one-parameter fit"
+      },
+      "design": {
+        "model": "reduced Burau over B_n with a single learnable real parameter theta, q = exp(i theta); braid relation and far commutation are identities in the parametrization and hold at every theta",
+        "readout": "|det(I - rho_theta(beta))|",
+        "target": "|Delta_K(t)| * |1 + t + ... + t^(n-1)| at t = exp(i theta_star), where Delta_K is the unit-normalized Alexander polynomial",
+        "why_the_denominator_sits_on_the_target_side": "the factor 1 + t + ... + t^(n-1) depends only on the braid index and theta, never on the word. Putting it on the target removes all division from the model, so the search cannot fall into the singularity at a root of unity.",
+        "target_source": "markov_equivalence/comparison/invariants.py::alexander_fingerprint, a SymPy computation over Q(T) returning unit-normalized integer coefficients. This is a symbolic code path, independent of the numeric Torch model under test.",
+        "theta_star": 1.9,
+        "why_1_9": "chosen on two criteria measured before any training. The denominator stays at least 0.353 away from zero for every braid index 2..9, and the spread of |Delta| across knots is highest at 0.730 relative standard deviation. theta near 0 was rejected because Delta(1) = +/-1 for every knot, which makes the target nearly constant and the fit vacuous. theta = 0.7, the ladder's value, was rejected because the denominator falls to 0.025 at n = 9.",
+        "braid_indices": "B3 to B7",
+        "why_not_B8_B9": "the symbolic Alexander computation is the bottleneck and grows quickly with index and length; the recovery question does not depend on index coverage, and the ladder already carries the scale evidence"
+      },
+      "stage_a_recovery": {
+        "initializations": 40,
+        "initial_theta_distribution": "uniform on (0.15, 3.0), rejecting any draw within 0.30 of theta_star so that no run starts near the answer",
+        "optimizer": "Adam on the single parameter, then a fine refinement pass",
+        "convergence_criterion_absolute_theta_error": 1e-06,
+        "predeclared_expectation_recovery_fraction_at_least": 0.5,
+        "rationale": "the loss is smooth in one variable but |Delta(exp(i theta))| is oscillatory in theta, so distinct basins are expected and some initializations should settle in the wrong one. A fraction near 1.0 would indicate a unimodal landscape; a fraction near 0 would mean the target does not identify theta at all.",
+        "known_symmetry_declared_in_advance": "theta and -theta give identical targets because the Alexander coefficients are real, so recovery is only ever claimed up to sign and |theta| is compared."
+      },
+      "stage_b_fidelity_after_recovery": {
+        "criterion": "for runs that recover theta, the readout must match the independent symbolic target on FRESH knots to high precision",
+        "predeclared_variance_explained_exclusive": 0.99,
+        "predeclared_maximum_relative_error": 1e-06,
+        "why_1e-6_and_not_1e-9": "the target passes through a SymPy evaluation and a float64 determinant of a length-L product; this tolerance is set before seeing any result and is looser than the ladder's because two different numeric paths are being compared, not one formula against itself"
+      },
+      "what_would_count_as_a_null_result": {
+        "null": "recovery fraction at or near zero, meaning invariant data does not identify the representation parameter even when the algebra is exact. That would remove the fair version of the headline contrast and must be reported as such.",
+        "weak_success": "recovery from essentially every initialization, which would mean the landscape is unimodal and the result is a statement about a one-dimensional fit rather than about learning. Still fair to report, but it must be described in those words.",
+        "informative_success": "a recovery fraction strictly between, with the failures landing in identifiable wrong basins, which would show the target identifies theta but not globally"
+      },
+      "standing_conventions_applied": [
+        "outcomes predeclared in writing before the gate runs",
+        "the target implementation is independent of the model implementation",
+        "fresh evaluation knots with zero overlap with the fitting set",
+        "sampling error reported, not seed spread alone",
+        "unimplemented work is never presented as a completed result"
+      ]
+    }
+  },
+  "configuration": {
+    "theta_star": 1.9,
+    "initializations": 40,
+    "fit_knots": 60,
+    "evaluation_knots": 120,
+    "seed": 20260806,
+    "tolerance": 1e-06,
+    "braid_indices": "B3-B7"
+  },
+  "algebra_note": "the braid relation and far commutation are identities in theta; no algebraic property is being fitted, only the scalar",
+  "stage_a_recovery": {
+    "initializations": 40,
+    "recovered": 28,
+    "recovery_fraction": 0.7,
+    "predeclared_minimum": 0.5,
+    "median_absolute_theta_error_when_recovered": 2.767789331059589e-10,
+    "distinct_failure_basins": 2,
+    "failure_basins": {
+      "0.7638": 9,
+      "2.5986": 3
+    },
+    "runs": [
+      {
+        "initial_theta": 0.24533356872132572,
+        "recovered_theta": 1.8999999997468557,
+        "absolute_theta_error": 2.531441722908312e-10,
+        "fit_residual": 6.657408664118621e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 2.3442949072568076,
+        "recovered_theta": 1.899999999722665,
+        "absolute_theta_error": 2.7733482177438873e-10,
+        "fit_residual": 7.990583370036988e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 1.1806247854433713,
+        "recovered_theta": 1.8999999997253276,
+        "absolute_theta_error": 2.746722849167327e-10,
+        "fit_residual": 7.83791150773587e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 0.31416771182866954,
+        "recovered_theta": 1.899999999737883,
+        "absolute_theta_error": 2.621169947758517e-10,
+        "fit_residual": 7.137737386656985e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 1.3811158985102376,
+        "recovered_theta": 1.8999999997285304,
+        "absolute_theta_error": 2.7146951353529403e-10,
+        "fit_residual": 7.656197279664826e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 1.5069781115227032,
+        "recovered_theta": 1.899999999724158,
+        "absolute_theta_error": 2.7584201589547774e-10,
+        "fit_residual": 7.904804998053656e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 1.486291183820311,
+        "recovered_theta": 1.8999999997228567,
+        "absolute_theta_error": 2.7714319728033843e-10,
+        "fit_residual": 7.979569006772032e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 2.86385842912492,
+        "recovered_theta": 1.9000000002803161,
+        "absolute_theta_error": 2.803162146847171e-10,
+        "fit_residual": 8.16333103976306e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 2.691417430272196,
+        "recovered_theta": 2.5985857532421464,
+        "absolute_theta_error": 0.6985857532421464,
+        "fit_residual": 18.6776474794301,
+        "recovered": false
+      },
+      {
+        "initial_theta": 2.8584849888556163,
+        "recovered_theta": 1.8999999997925996,
+        "absolute_theta_error": 2.0740031914101564e-10,
+        "fit_residual": 4.468791161651652e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 2.7719556020584637,
+        "recovered_theta": 1.8999999997284536,
+        "absolute_theta_error": 2.715463409685981e-10,
+        "fit_residual": 7.660505977148615e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 0.3125425393237833,
+        "recovered_theta": 1.8999999997363772,
+        "absolute_theta_error": 2.6362267924184835e-10,
+        "fit_residual": 7.219957133297058e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 0.8055804401591582,
+        "recovered_theta": 0.7638038178182454,
+        "absolute_theta_error": 1.1361961821817546,
+        "fit_residual": 12.044708844472249,
+        "recovered": false
+      },
+      {
+        "initial_theta": 0.5694917910402786,
+        "recovered_theta": 0.7638038174999487,
+        "absolute_theta_error": 1.136196182500051,
+        "fit_residual": 12.04470884447225,
+        "recovered": false
+      },
+      {
+        "initial_theta": 2.7504947885320883,
+        "recovered_theta": 2.5985857526867573,
+        "absolute_theta_error": 0.6985857526867574,
+        "fit_residual": 18.677647479430092,
+        "recovered": false
+      },
+      {
+        "initial_theta": 2.876635801204263,
+        "recovered_theta": 1.9000000002822295,
+        "absolute_theta_error": 2.822295730453561e-10,
+        "fit_residual": 8.275142059235731e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 2.209081576658128,
+        "recovered_theta": 1.900000000281405,
+        "absolute_theta_error": 2.814051214272695e-10,
+        "fit_residual": 8.226920926890606e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 1.364050710953655,
+        "recovered_theta": 1.8999999997226273,
+        "absolute_theta_error": 2.77372569357226e-10,
+        "fit_residual": 7.992761512201392e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 2.5772963629069165,
+        "recovered_theta": 2.5985857526886296,
+        "absolute_theta_error": 0.6985857526886297,
+        "fit_residual": 18.67764747943013,
+        "recovered": false
+      },
+      {
+        "initial_theta": 2.778870880132427,
+        "recovered_theta": 1.899999999724204,
+        "absolute_theta_error": 2.7579583061765334e-10,
+        "fit_residual": 7.902166345851656e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 2.4498049788292007,
+        "recovered_theta": 1.9000000002830804,
+        "absolute_theta_error": 2.8308044797142884e-10,
+        "fit_residual": 8.32513223543077e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 0.19981066418501403,
+        "recovered_theta": 1.900000000283136,
+        "absolute_theta_error": 2.83136181167265e-10,
+        "fit_residual": 8.328408364258539e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 0.4816980448498832,
+        "recovered_theta": 0.7638038177814412,
+        "absolute_theta_error": 1.1361961822185587,
+        "fit_residual": 12.044708844472249,
+        "recovered": false
+      },
+      {
+        "initial_theta": 0.45272098732404165,
+        "recovered_theta": 1.9000000002669652,
+        "absolute_theta_error": 2.6696533872438977e-10,
+        "fit_residual": 7.404241734798079e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 0.6136405362555094,
+        "recovered_theta": 0.7638038175901385,
+        "absolute_theta_error": 1.1361961824098614,
+        "fit_residual": 12.044708844472252,
+        "recovered": false
+      },
+      {
+        "initial_theta": 2.2320129487944063,
+        "recovered_theta": 1.9000000002784916,
+        "absolute_theta_error": 2.7849167416604814e-10,
+        "fit_residual": 8.057399555647824e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 1.1258739831341373,
+        "recovered_theta": 1.8999999997232784,
+        "absolute_theta_error": 2.767215345755858e-10,
+        "fit_residual": 7.955303109689982e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 0.5057572314375063,
+        "recovered_theta": 0.7638038174999487,
+        "absolute_theta_error": 1.136196182500051,
+        "fit_residual": 12.04470884447225,
+        "recovered": false
+      },
+      {
+        "initial_theta": 0.7658579490442925,
+        "recovered_theta": 0.7638038176807393,
+        "absolute_theta_error": 1.1361961823192606,
+        "fit_residual": 12.044708844472252,
+        "recovered": false
+      },
+      {
+        "initial_theta": 2.369476596882085,
+        "recovered_theta": 1.9000000002831927,
+        "absolute_theta_error": 2.831928025415209e-10,
+        "fit_residual": 8.331736705200324e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 0.6936416728441734,
+        "recovered_theta": 0.7638038177990718,
+        "absolute_theta_error": 1.136196182200928,
+        "fit_residual": 12.044708844472247,
+        "recovered": false
+      },
+      {
+        "initial_theta": 2.862565569493374,
+        "recovered_theta": 1.9000000002816706,
+        "absolute_theta_error": 2.816706867747598e-10,
+        "fit_residual": 8.242396662126073e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 0.6738122820371226,
+        "recovered_theta": 0.763803817639184,
+        "absolute_theta_error": 1.1361961823608158,
+        "fit_residual": 12.044708844472256,
+        "recovered": false
+      },
+      {
+        "initial_theta": 1.1208754957958453,
+        "recovered_theta": 1.899999999724498,
+        "absolute_theta_error": 2.755018435607326e-10,
+        "fit_residual": 7.885292291276417e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 0.3475355448011651,
+        "recovered_theta": 1.8999999997297268,
+        "absolute_theta_error": 2.7027313720395796e-10,
+        "fit_residual": 7.58885144813439e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 2.388828933158878,
+        "recovered_theta": 1.9000000002829869,
+        "absolute_theta_error": 2.829869671927554e-10,
+        "fit_residual": 8.319647570650422e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 2.5101440774532837,
+        "recovered_theta": 1.900000000282242,
+        "absolute_theta_error": 2.822420075432319e-10,
+        "fit_residual": 8.275887226347958e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 0.3825366157597507,
+        "recovered_theta": 1.9000000002768362,
+        "absolute_theta_error": 2.7683633163633203e-10,
+        "fit_residual": 7.961882107310729e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 0.9243450816929475,
+        "recovered_theta": 1.9000000002337873,
+        "absolute_theta_error": 2.337874338564916e-10,
+        "fit_residual": 5.6782390370529914e-18,
+        "recovered": true
+      },
+      {
+        "initial_theta": 0.8151549456856533,
+        "recovered_theta": 0.7638038177990718,
+        "absolute_theta_error": 1.136196182200928,
+        "fit_residual": 12.044708844472247,
+        "recovered": false
+      }
+    ]
+  },
+  "stage_b_fidelity": {
+    "evaluation_knots": 120,
+    "variance_explained": 1.0,
+    "maximum_absolute_error": 4.0017908986555994e-09,
+    "maximum_relative_error": 1.4386455327132022e-08,
+    "theta_used": 1.8999999997925996
+  },
+  "timing": {
+    "wall_seconds": 503.1685702499999
+  },
+  "success_gate": {
+    "recovery_passed": true,
+    "fidelity_passed": true,
+    "passed": true
+  },
+  "verdict": "burau_recovery_validated"
+}

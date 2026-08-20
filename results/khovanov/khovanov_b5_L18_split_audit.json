@@ -1,0 +1,51 @@
+{
+  "divisibility": {
+    "failures": [],
+    "failure_count": 0,
+    "cases": 59954
+  },
+  "reference_crosscheck": {
+    "failures": [],
+    "failure_count": 0,
+    "compared": 0,
+    "skipped_over_budget": 20,
+    "independently_verified": false,
+    "warning": "the naive-cube oracle cannot reach any word in this corpus, so these labels rest on khoca alone; independent verification for this braid size has to come from the internal invariance checks and from cross-checks at shorter lengths"
+  },
+  "group_consistency": {
+    "failures": [],
+    "failure_count": 0,
+    "knot_groups": 3919
+  },
+  "splits": {
+    "rows": {
+      "val": 11991,
+      "train": 35972,
+      "test": 11991
+    },
+    "row_fractions": {
+      "val": 0.2,
+      "train": 0.6,
+      "test": 0.2
+    },
+    "knot_groups": {
+      "train": 1309,
+      "test": 1305,
+      "val": 1305
+    },
+    "val_frac": 0.2,
+    "test_frac": 0.2,
+    "seed": 42,
+    "group_key": "kh",
+    "balance_problems": [],
+    "written": true
+  },
+  "summary": {
+    "labels": 59954,
+    "total_failures": 0,
+    "label_gate_passed": true,
+    "gate_passed": true,
+    "splits_written": true,
+    "elapsed_seconds": 0.9
+  }
+}

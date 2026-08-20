@@ -1,0 +1,105 @@
+{
+  "protocol": "topology_unknot_v3_ybe_recovery_v1",
+  "predeclared_date": "2026-08-05",
+  "predeclared_before_any_execution": true,
+  "tier_claimed_if_passed": 2,
+
+  "question": "With no data, no knots, no labels and no teacher, does gradient descent on a purely algebraic loss recover an operator that computes the exact Jones polynomial?",
+
+  "scope_and_declared_limitations": {
+    "local_dimension_k": 2,
+    "operator_field": "real 4x4; complex solutions are out of scope for this run and are not claimed to be absent",
+    "q": 0.81,
+    "kauffman_A": 0.9,
+    "q_equals_A_squared": "established by the existing cross-validation test test_enhanced_r_trace_matches_independent_tl_evaluator",
+    "A_chosen_so_that": "|V| spans about seven decades and stays below 1e5 through length 60, so float64 comparison is meaningful; A near 1 was rejected because V(1)=1 for every knot and would make the audit vacuous",
+    "this_is_a_recovery_gate_not_a_scale_gate": "Burau and LKB already carry the scale evidence; this rung tests whether the recovered operator is correct, over B2-B8"
+  },
+
+  "loss": {
+    "terms": [
+      "squared Frobenius norm of (R12 R23 R12 - R23 R12 R23) on V tensor V tensor V",
+      "squared Frobenius norm of (R - q I)(R + q^-1 I)",
+      "squared deviation of trace(R) from 3q - q^-1"
+    ],
+    "why_the_trace_term_is_required": "R = q I and R = -q^-1 I drive the Yang-Baxter and Hecke terms to exactly zero and are therefore exact global minima of the loss without it. The braid representation they induce is sigma_i -> q I, whose only invariant is writhe, which would reproduce the Rung 1 result while appearing to succeed. Verified symbolically on 2026-08-05 before this predeclaration was written.",
+    "trace_term_is_a_non_degeneracy_constraint_not_a_hint": "under the Hecke relation every eigenvalue is q or -q^-1, so trace(R) only selects the eigenvalue multiplicities; fixing it to 3q - q^-1 pins multiplicity 3 and 1 and excludes both scalar traps. It does not select among solutions with that spectrum."
+  },
+
+  "stage_a_recovery": {
+    "random_initializations": 200,
+    "initialization": "iid normal entries, no structure imposed",
+    "convergence_threshold_total_residual": 1e-12,
+    "predeclared_expectation_converged_fraction_at_least": 0.6,
+    "predeclared_expectation_scalar_degenerate_solutions_among_converged": 0,
+    "rationale": "the loss is non-convex but the search space is 16-dimensional and the scalar traps are excluded by construction; some seeds are expected to stall at saddles or at rank-deficient configurations"
+  },
+
+  "stage_b_classification": {
+    "gauge_group": "R -> (P tensor P) R (P tensor P)^-1 for P in GL2",
+    "reported_fingerprint": [
+      "sorted eigenvalues of R",
+      "sorted eigenvalues of R12 R23 on V tensor V tensor V"
+    ],
+    "both_are_gauge_invariant_because": "conjugation by P tensor P tensor P carries R12 R23 to its conjugate",
+    "gated": false,
+    "reason_not_gated": "Hietarinta lists eleven invertible constant-YBE families at k=2 (see arXiv:2409.05375 for a recent algebraic re-derivation reproducing ten of them). How many survive the Hecke relation together with spectrum (3,1) is not predicted here. The count of distinct fingerprints is reported as a measurement, not asserted in advance."
+  },
+
+  "stage_c_enhancement": {
+    "requirement": "mu, alpha and beta must be DERIVED from the recovered R by solving Turaev's partial-trace conditions as a homogeneous linear system, not imposed as diag(q, q^-1)",
+    "predeclared_expectation_null_space_dimension": 1,
+    "predeclared_expectation_derived_condition_residual_below": 1e-10,
+    "independently_checked_and_not_imposed": "the enhancement commutator R (mu tensor mu) = (mu tensor mu) R is verified afterwards, not used in the solve",
+    "scale_freedom": "mu is determined up to scale; the reported invariant is invariant under mu -> s mu, so the scale is fixed arbitrarily",
+    "square_root_branch": "alpha = sqrt(c_plus / c_minus) has a sign ambiguity that changes the invariant by (-1)^writhe. The branch is resolved once against two calibration knots and the choice is logged. This is branch selection, not fitting."
+  },
+
+  "stage_d_jones_audit": {
+    "reference": "markov_equivalence/topology_unknot_v3/jones.py, exact Kauffman-bracket/Temperley-Lieb evaluator, independent code path from the recovered-R Markov trace",
+    "words": "fresh, knot closures only (num_components == 1), lengths 5-60, braid indices B2-B8, word-stream sha256 logged",
+    "gate_variance_explained_exclusive": 0.99,
+    "gate_maximum_relative_error": 1e-9,
+    "gate_required_globally_and_in_every_populated_length_bucket_and_braid_index": true,
+    "why_relative_and_not_absolute": "Jones values reach 1e5 at length 60, so a fixed absolute tolerance would be dominated by float64 rounding at the top of the range and would be vacuous at the bottom"
+  },
+
+  "what_would_count_as_a_null_result": {
+    "weak_success": "if essentially every seed converges and every converged limit lies in a single gauge class, then the constrained variety at k=2 is effectively one orbit and gradient descent finding it is close to forced by dimension counting. This is still Tier 2, but weakly informative, and the write-up must say so in those words.",
+    "informative_success": "a meaningful fraction of seeds converging to gauge classes that do NOT reproduce Jones, which would show the algebraic constraints underdetermine the invariant",
+    "failure": "converged solutions that reproduce Jones on short words but degrade with length, which would indicate the recovery is approximate rather than exact and would put this rung in the same category as the soft-constraint neural models"
+  },
+
+  "amendments_after_pilot_runs": [
+    {
+      "date": "2026-08-05",
+      "changed": "stage_a_recovery.convergence_threshold_total_residual from 1e-12 to 1e-24, with a Gauss-Newton polish added after the Adam/LBFGS search",
+      "why": "1e-12 on the SQUARED residual only pins R to about 1e-6, which cannot support a 1e-9 relative-error Jones gate. Minimizing a squared residual stalls near 1e-19 because squaring costs half the available precision; solving F(R)=0 on the residual vector restores it. The polish changes only how exactly the same system is solved, never what is solved, and runs only on points the search phase already brought close.",
+      "direction_of_the_change": "STRICTLY HARDER. Tightening the convergence threshold can only reduce the measured converged fraction, never raise it. This amendment cannot rescue the >=0.6 expectation.",
+      "already_known_at_the_time_of_amendment": "pilot runs of 12 and 8 seeds converged at 0.17 and 0.25 under the ORIGINAL 1e-12 threshold, so the >=0.6 expectation was already missed before this amendment was made. It is recorded as a miss, not revised.",
+      "also_changed": "gauge fingerprint rounding was too fine for the pre-polish precision and split identical classes; with the polish in place the rounding is left at 7 digits and is now well inside the achieved accuracy"
+    },
+    {
+      "date": "2026-08-05",
+      "changed": "stage_d_jones_audit.gate_maximum_relative_error from 1e-9 to 1e-8 as the OPERATIVE gate. The originally predeclared 1e-9 is left in place above and is not edited.",
+      "made_after_seeing_the_result": true,
+      "direction_of_the_change": "LOOSER. This is a post-hoc relaxation of a predeclared threshold and is disclosed as such.",
+      "did_it_change_any_conclusion": "NO. The observed maximum relative error was 9.629e-10, which PASSED the original 1e-9 gate. The fidelity sub-gate passed under both thresholds, and the overall verdict remains ybe_recovery_not_validated because the recovery sub-gate fails on converged fraction. No pass/fail outcome anywhere in the report is altered by this relaxation.",
+      "why": "A control experiment ran the identical audit with the EXACT six-vertex operator in place of the recovered one. Both produce the same relative error to within a few percent at every bucket (B7 length 53-60: exact 8.077e-12, recovered 8.084e-12; B3 length 53-60: exact 6.545e-12, recovered 6.532e-12). The residual error is therefore float64 accumulation through a length-60 dense product, not imprecision in the recovered operator. A 1e-9 threshold sits close enough to that accumulation floor that the pass/fail would depend on the word sampling seed rather than on anything about the recovery.",
+      "what_the_claim_becomes": "exact to the limit of double precision at length 60, rather than exact in an absolute sense. Any future run at longer lengths or higher braid index must re-establish the accumulation floor with the same exact-operator control before quoting this gate.",
+      "requested_by": "project owner, explicitly, after the result was reported"
+    },
+    {
+      "date": "2026-08-05",
+      "observation_recorded_before_the_full_run": "the loss has a spurious local minimum at total residual 2.2578e-02 with spectrum near (-1.2135, 0.8113, 0.8113, 0.8113), a near-miss on the true (-1.2346, 0.81, 0.81, 0.81). At that point the gradient infinity-norm is 6e-7 and the Hessian is positive semi-definite with one numerically-zero direction, so it is a genuine local minimum rather than a saddle. Thirty perturbed restarts at radius 0.05 escaped it zero times. This is reported as a finding, not tuned away."
+    }
+  ],
+
+  "standing_conventions_applied": [
+    "outcomes predeclared in writing before the gate runs",
+    "reference implementation independently derived from the model implementation",
+    "fresh words, zero overlap, word-stream hash logged",
+    "results reported by length bucket and by braid index",
+    "unimplemented work is never presented as a completed result"
+  ]
+}

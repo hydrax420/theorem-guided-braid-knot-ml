@@ -1,0 +1,366 @@
+{
+  "published": {
+    "failures": [],
+    "cases": 8
+  },
+  "mirror": {
+    "failures": [],
+    "cases": 60
+  },
+  "markov": {
+    "failures": [],
+    "cases": 187,
+    "skipped_over_budget": 48
+  },
+  "euler_determinant": {
+    "failures": [],
+    "divisibility_cases": 60,
+    "determinant_cases": 27,
+    "skipped": [
+      {
+        "word": [
+          1,
+          1
+        ],
+        "reason": "2 components"
+      },
+      {
+        "word": [
+          1,
+          -1,
+          -2,
+          -1,
+          -2,
+          2,
+          1
+        ],
+        "reason": "2 components"
+      },
+      {
+        "word": [
+          -2,
+          -1,
+          -1,
+          2
+        ],
+        "reason": "3 components"
+      },
+      {
+        "word": [
+          -2,
+          -1,
+          -2,
+          2,
+          -1,
+          1,
+          2
+        ],
+        "reason": "2 components"
+      },
+      {
+        "word": [
+          -2,
+          -1,
+          3,
+          3,
+          2
+        ],
+        "reason": "3 components"
+      },
+      {
+        "word": [
+          -2,
+          -2,
+          -1,
+          1,
+          -2
+        ],
+        "reason": "2 components"
+      },
+      {
+        "word": [
+          -1,
+          1,
+          -1,
+          1,
+          -1,
+          -1
+        ],
+        "reason": "2 components"
+      },
+      {
+        "word": [
+          -3,
+          -1,
+          3,
+          -2,
+          1
+        ],
+        "reason": "3 components"
+      },
+      {
+        "word": [
+          -3,
+          2,
+          2,
+          1,
+          -1,
+          -2,
+          -3
+        ],
+        "reason": "3 components"
+      },
+      {
+        "word": [
+          1,
+          -1
+        ],
+        "reason": "2 components"
+      },
+      {
+        "word": [
+          -3,
+          -3,
+          1,
+          2,
+          -1
+        ],
+        "reason": "3 components"
+      },
+      {
+        "word": [
+          -2,
+          -2,
+          1,
+          -2,
+          -1
+        ],
+        "reason": "2 components"
+      },
+      {
+        "word": [
+          -1,
+          -1,
+          2,
+          1,
+          1,
+          -2
+        ],
+        "reason": "3 components"
+      },
+      {
+        "word": [
+          -2,
+          1,
+          1,
+          -2
+        ],
+        "reason": "3 components"
+      },
+      {
+        "word": [
+          -1,
+          1
+        ],
+        "reason": "2 components"
+      },
+      {
+        "word": [
+          -3,
+          3,
+          2,
+          -1
+        ],
+        "reason": "2 components"
+      },
+      {
+        "word": [
+          1,
+          -2,
+          -3,
+          1,
+          3
+        ],
+        "reason": "3 components"
+      },
+      {
+        "word": [
+          -1,
+          -3,
+          -3,
+          -2,
+          -2
+        ],
+        "reason": "3 components"
+      },
+      {
+        "word": [
+          -2,
+          -2,
+          -1
+        ],
+        "reason": "2 components"
+      },
+      {
+        "word": [
+          1,
+          -1,
+          -2,
+          2
+        ],
+        "reason": "3 components"
+      },
+      {
+        "word": [
+          1,
+          1,
+          -1,
+          -1
+        ],
+        "reason": "2 components"
+      },
+      {
+        "word": [
+          -2,
+          -2,
+          -3,
+          1,
+          -2,
+          1
+        ],
+        "reason": "2 components"
+      },
+      {
+        "word": [
+          -1,
+          -2,
+          -1
+        ],
+        "reason": "2 components"
+      },
+      {
+        "word": [
+          1,
+          -1,
+          1,
+          3,
+          2,
+          3
+        ],
+        "reason": "2 components"
+      },
+      {
+        "word": [
+          2,
+          1,
+          2
+        ],
+        "reason": "2 components"
+      },
+      {
+        "word": [
+          -1,
+          -1,
+          1,
+          1,
+          -1,
+          1
+        ],
+        "reason": "2 components"
+      },
+      {
+        "word": [
+          -1,
+          -1,
+          1,
+          -2,
+          2,
+          -2,
+          -2
+        ],
+        "reason": "2 components"
+      },
+      {
+        "word": [
+          2,
+          -2,
+          1,
+          1,
+          2,
+          2
+        ],
+        "reason": "3 components"
+      },
+      {
+        "word": [
+          1,
+          -2,
+          -2,
+          -2,
+          2
+        ],
+        "reason": "2 components"
+      },
+      {
+        "word": [
+          -2,
+          -1,
+          3,
+          -3,
+          1,
+          -3
+        ],
+        "reason": "2 components"
+      },
+      {
+        "word": [
+          2,
+          1,
+          -2,
+          1,
+          -2
+        ],
+        "reason": "2 components"
+      },
+      {
+        "word": [
+          -2,
+          -3,
+          -3,
+          -2,
+          -1,
+          -1
+        ],
+        "reason": "4 components"
+      },
+      {
+        "word": [
+          -1,
+          1,
+          -1,
+          -1
+        ],
+        "reason": "2 components"
+      }
+    ]
+  },
+  "thin_alternating": {
+    "failures": [],
+    "cases": 18
+  },
+  "khoca": {
+    "failures": [],
+    "compared": 25,
+    "skipped": [],
+    "convention": "free and torsion conventions verified on 3_1, 4_1, T(2,5)"
+  },
+  "summary": {
+    "seed": 42,
+    "words": 60,
+    "budget": 60000,
+    "total_failures": 0,
+    "gate_passed": true,
+    "khoca_ran": true,
+    "elapsed_seconds": 86.5
+  }
+}

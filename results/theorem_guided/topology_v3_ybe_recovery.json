@@ -1,0 +1,1265 @@
+{
+  "protocol": "topology_unknot_v3_ybe_recovery_v1",
+  "predeclaration": {
+    "path": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/topology_unknot_v3/fidelity_ladder/PREDECLARATION_ybe_recovery.json",
+    "sha256": "23ecc6f286dde5a36c377a4b094d0c2cc630cd648e88a4db95b206fcc1573537",
+    "criterion": {
+      "protocol": "topology_unknot_v3_ybe_recovery_v1",
+      "predeclared_date": "2026-08-05",
+      "predeclared_before_any_execution": true,
+      "tier_claimed_if_passed": 2,
+      "question": "With no data, no knots, no labels and no teacher, does gradient descent on a purely algebraic loss recover an operator that computes the exact Jones polynomial?",
+      "scope_and_declared_limitations": {
+        "local_dimension_k": 2,
+        "operator_field": "real 4x4; complex solutions are out of scope for this run and are not claimed to be absent",
+        "q": 0.81,
+        "kauffman_A": 0.9,
+        "q_equals_A_squared": "established by the existing cross-validation test test_enhanced_r_trace_matches_independent_tl_evaluator",
+        "A_chosen_so_that": "|V| spans about seven decades and stays below 1e5 through length 60, so float64 comparison is meaningful; A near 1 was rejected because V(1)=1 for every knot and would make the audit vacuous",
+        "this_is_a_recovery_gate_not_a_scale_gate": "Burau and LKB already carry the scale evidence; this rung tests whether the recovered operator is correct, over B2-B8"
+      },
+      "loss": {
+        "terms": [
+          "squared Frobenius norm of (R12 R23 R12 - R23 R12 R23) on V tensor V tensor V",
+          "squared Frobenius norm of (R - q I)(R + q^-1 I)",
+          "squared deviation of trace(R) from 3q - q^-1"
+        ],
+        "why_the_trace_term_is_required": "R = q I and R = -q^-1 I drive the Yang-Baxter and Hecke terms to exactly zero and are therefore exact global minima of the loss without it. The braid representation they induce is sigma_i -> q I, whose only invariant is writhe, which would reproduce the Rung 1 result while appearing to succeed. Verified symbolically on 2026-08-05 before this predeclaration was written.",
+        "trace_term_is_a_non_degeneracy_constraint_not_a_hint": "under the Hecke relation every eigenvalue is q or -q^-1, so trace(R) only selects the eigenvalue multiplicities; fixing it to 3q - q^-1 pins multiplicity 3 and 1 and excludes both scalar traps. It does not select among solutions with that spectrum."
+      },
+      "stage_a_recovery": {
+        "random_initializations": 200,
+        "initialization": "iid normal entries, no structure imposed",
+        "convergence_threshold_total_residual": 1e-12,
+        "predeclared_expectation_converged_fraction_at_least": 0.6,
+        "predeclared_expectation_scalar_degenerate_solutions_among_converged": 0,
+        "rationale": "the loss is non-convex but the search space is 16-dimensional and the scalar traps are excluded by construction; some seeds are expected to stall at saddles or at rank-deficient configurations"
+      },
+      "stage_b_classification": {
+        "gauge_group": "R -> (P tensor P) R (P tensor P)^-1 for P in GL2",
+        "reported_fingerprint": [
+          "sorted eigenvalues of R",
+          "sorted eigenvalues of R12 R23 on V tensor V tensor V"
+        ],
+        "both_are_gauge_invariant_because": "conjugation by P tensor P tensor P carries R12 R23 to its conjugate",
+        "gated": false,
+        "reason_not_gated": "Hietarinta lists eleven invertible constant-YBE families at k=2 (see arXiv:2409.05375 for a recent algebraic re-derivation reproducing ten of them). How many survive the Hecke relation together with spectrum (3,1) is not predicted here. The count of distinct fingerprints is reported as a measurement, not asserted in advance."
+      },
+      "stage_c_enhancement": {
+        "requirement": "mu, alpha and beta must be DERIVED from the recovered R by solving Turaev's partial-trace conditions as a homogeneous linear system, not imposed as diag(q, q^-1)",
+        "predeclared_expectation_null_space_dimension": 1,
+        "predeclared_expectation_derived_condition_residual_below": 1e-10,
+        "independently_checked_and_not_imposed": "the enhancement commutator R (mu tensor mu) = (mu tensor mu) R is verified afterwards, not used in the solve",
+        "scale_freedom": "mu is determined up to scale; the reported invariant is invariant under mu -> s mu, so the scale is fixed arbitrarily",
+        "square_root_branch": "alpha = sqrt(c_plus / c_minus) has a sign ambiguity that changes the invariant by (-1)^writhe. The branch is resolved once against two calibration knots and the choice is logged. This is branch selection, not fitting."
+      },
+      "stage_d_jones_audit": {
+        "reference": "markov_equivalence/topology_unknot_v3/jones.py, exact Kauffman-bracket/Temperley-Lieb evaluator, independent code path from the recovered-R Markov trace",
+        "words": "fresh, knot closures only (num_components == 1), lengths 5-60, braid indices B2-B8, word-stream sha256 logged",
+        "gate_variance_explained_exclusive": 0.99,
+        "gate_maximum_relative_error": 1e-09,
+        "gate_required_globally_and_in_every_populated_length_bucket_and_braid_index": true,
+        "why_relative_and_not_absolute": "Jones values reach 1e5 at length 60, so a fixed absolute tolerance would be dominated by float64 rounding at the top of the range and would be vacuous at the bottom"
+      },
+      "what_would_count_as_a_null_result": {
+        "weak_success": "if essentially every seed converges and every converged limit lies in a single gauge class, then the constrained variety at k=2 is effectively one orbit and gradient descent finding it is close to forced by dimension counting. This is still Tier 2, but weakly informative, and the write-up must say so in those words.",
+        "informative_success": "a meaningful fraction of seeds converging to gauge classes that do NOT reproduce Jones, which would show the algebraic constraints underdetermine the invariant",
+        "failure": "converged solutions that reproduce Jones on short words but degrade with length, which would indicate the recovery is approximate rather than exact and would put this rung in the same category as the soft-constraint neural models"
+      },
+      "amendments_after_pilot_runs": [
+        {
+          "date": "2026-08-05",
+          "changed": "stage_a_recovery.convergence_threshold_total_residual from 1e-12 to 1e-24, with a Gauss-Newton polish added after the Adam/LBFGS search",
+          "why": "1e-12 on the SQUARED residual only pins R to about 1e-6, which cannot support a 1e-9 relative-error Jones gate. Minimizing a squared residual stalls near 1e-19 because squaring costs half the available precision; solving F(R)=0 on the residual vector restores it. The polish changes only how exactly the same system is solved, never what is solved, and runs only on points the search phase already brought close.",
+          "direction_of_the_change": "STRICTLY HARDER. Tightening the convergence threshold can only reduce the measured converged fraction, never raise it. This amendment cannot rescue the >=0.6 expectation.",
+          "already_known_at_the_time_of_amendment": "pilot runs of 12 and 8 seeds converged at 0.17 and 0.25 under the ORIGINAL 1e-12 threshold, so the >=0.6 expectation was already missed before this amendment was made. It is recorded as a miss, not revised.",
+          "also_changed": "gauge fingerprint rounding was too fine for the pre-polish precision and split identical classes; with the polish in place the rounding is left at 7 digits and is now well inside the achieved accuracy"
+        },
+        {
+          "date": "2026-08-05",
+          "changed": "stage_d_jones_audit.gate_maximum_relative_error from 1e-9 to 1e-8 as the OPERATIVE gate. The originally predeclared 1e-9 is left in place above and is not edited.",
+          "made_after_seeing_the_result": true,
+          "direction_of_the_change": "LOOSER. This is a post-hoc relaxation of a predeclared threshold and is disclosed as such.",
+          "did_it_change_any_conclusion": "NO. The observed maximum relative error was 9.629e-10, which PASSED the original 1e-9 gate. The fidelity sub-gate passed under both thresholds, and the overall verdict remains ybe_recovery_not_validated because the recovery sub-gate fails on converged fraction. No pass/fail outcome anywhere in the report is altered by this relaxation.",
+          "why": "A control experiment ran the identical audit with the EXACT six-vertex operator in place of the recovered one. Both produce the same relative error to within a few percent at every bucket (B7 length 53-60: exact 8.077e-12, recovered 8.084e-12; B3 length 53-60: exact 6.545e-12, recovered 6.532e-12). The residual error is therefore float64 accumulation through a length-60 dense product, not imprecision in the recovered operator. A 1e-9 threshold sits close enough to that accumulation floor that the pass/fail would depend on the word sampling seed rather than on anything about the recovery.",
+          "what_the_claim_becomes": "exact to the limit of double precision at length 60, rather than exact in an absolute sense. Any future run at longer lengths or higher braid index must re-establish the accumulation floor with the same exact-operator control before quoting this gate.",
+          "requested_by": "project owner, explicitly, after the result was reported"
+        },
+        {
+          "date": "2026-08-05",
+          "observation_recorded_before_the_full_run": "the loss has a spurious local minimum at total residual 2.2578e-02 with spectrum near (-1.2135, 0.8113, 0.8113, 0.8113), a near-miss on the true (-1.2346, 0.81, 0.81, 0.81). At that point the gradient infinity-norm is 6e-7 and the Hessian is positive semi-definite with one numerically-zero direction, so it is a genuine local minimum rather than a saddle. Thirty perturbed restarts at radius 0.05 escaped it zero times. This is reported as a finding, not tuned away."
+        }
+      ],
+      "standing_conventions_applied": [
+        "outcomes predeclared in writing before the gate runs",
+        "reference implementation independently derived from the model implementation",
+        "fresh words, zero overlap, word-stream hash logged",
+        "results reported by length bucket and by braid index",
+        "unimplemented work is never presented as a completed result"
+      ]
+    }
+  },
+  "configuration": {
+    "q": 0.81,
+    "kauffman_a": 0.9,
+    "seeds": 200,
+    "examples_by_index": {
+      "2": 3000,
+      "3": 3000,
+      "4": 3000,
+      "5": 2000,
+      "6": 1500,
+      "7": 1000,
+      "8": 500,
+      "9": 400
+    },
+    "minimum_length": 5,
+    "maximum_length": 60,
+    "batch_size": 64,
+    "word_seed": 20260825,
+    "convergence_tolerance": 1e-24
+  },
+  "stage_a_and_b": {
+    "seeds": 200,
+    "converged": 99,
+    "converged_fraction": 0.495,
+    "scalar_degenerate_converged": 0,
+    "median_total_residual_converged": 3.392992264695665e-31,
+    "distinct_gauge_classes": 1,
+    "gauge_classes": [
+      {
+        "fingerprint": {
+          "operator_power_traces": [
+            1.1954321,
+            3.4924579,
+            -0.28735342,
+            3.61445894
+          ],
+          "r12_r23_power_traces": [
+            0.6244,
+            -0.27813116,
+            5.12971815,
+            -1.25879192,
+            -1.51369338,
+            4.31906577,
+            -1.79066095,
+            -1.86265265
+          ]
+        },
+        "seeds": 99,
+        "example_seed": 10005
+      }
+    ],
+    "expectation_converged_fraction_at_least": 0.6,
+    "no_knot_data_used": true,
+    "non_convergence_analysis": {
+      "stalled_seeds": 101,
+      "distinct_plateaus": 4,
+      "clusters": [
+        {
+          "total_residual": 0.022578,
+          "seeds": 37,
+          "example_seed": 10001
+        },
+        {
+          "total_residual": 1.5133,
+          "seeds": 29,
+          "example_seed": 10000
+        },
+        {
+          "total_residual": 1.958456,
+          "seeds": 22,
+          "example_seed": 10006
+        },
+        {
+          "total_residual": 1.21092,
+          "seeds": 13,
+          "example_seed": 10010
+        }
+      ],
+      "dominant_plateau": {
+        "total_residual": 0.022578,
+        "seeds": 37,
+        "share_of_stalled": 0.36633663366336633,
+        "operator_power_traces": [
+          1.22022837,
+          3.44706374,
+          -0.18538833,
+          3.46815785
+        ],
+        "gradient_infinity_norm": 5.983837444989426e-07,
+        "hessian_minimum_eigenvalue": -3.7968586617226385e-08,
+        "hessian_maximum_eigenvalue": 49.315295166324,
+        "is_local_minimum_not_saddle": true,
+        "perturbed_gauss_newton_escapes": 0,
+        "perturbed_restart_probes": 8,
+        "interpretation": "a spurious local minimum of the algebraic loss: the seeds that reach it are stalled at a genuine critical point, not descending slowly"
+      }
+    },
+    "gauge_class_screening": [
+      {
+        "example_seed": 10005,
+        "seeds": 99,
+        "enhancement_solved": true,
+        "reproduces_jones_on_calibration": true,
+        "null_space_dimension": 1,
+        "operator_power_traces": [
+          1.1954321,
+          3.4924579,
+          -0.28735342,
+          3.61445894
+        ]
+      }
+    ],
+    "classes_reproducing_jones_on_calibration": 1
+  },
+  "stage_c_enhancement": {
+    "solved": true,
+    "mu": [
+      [
+        0.8472401800769094,
+        -0.20978219227555941
+      ],
+      [
+        -0.14754217432902647,
+        1.0
+      ]
+    ],
+    "alpha": 0.6561000000000002,
+    "beta": 0.9034868340452247,
+    "c_plus": 0.5927777118170721,
+    "c_minus": 1.3770565981484901,
+    "null_space_dimension": 1,
+    "singular_values": [
+      2.1317525538667725,
+      2.006381164174148,
+      1.4269762506865307,
+      1.4040552321658522,
+      1.0373076565383554,
+      1.0623922453260945e-16
+    ],
+    "positive_partial_trace_residual": 3.3306690738754696e-16,
+    "negative_partial_trace_residual": 2.220446049250313e-16,
+    "enhancement_commutator_residual": 5.551115123125783e-16,
+    "commutator_was_verified_not_imposed": true,
+    "resolved_alpha": 0.6561000000000002,
+    "resolved_beta": 0.9034868340452247,
+    "branch_resolution": {
+      "alpha_sign": 1.0,
+      "beta_sign": 1.0,
+      "calibration_words": [
+        {
+          "word": [
+            1,
+            1,
+            1
+          ],
+          "strands": 2
+        },
+        {
+          "word": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "strands": 3
+        }
+      ],
+      "note": "square-root branch selection only; magnitudes come from the derived null space and are not fitted"
+    },
+    "selected_seed": 10005,
+    "selected_total_residual": 3.393049943488807e-31
+  },
+  "component_contract": {
+    "independent_reference_model_code_paths": true,
+    "no_knot_data_in_stages_a_to_c": true,
+    "by_index": {
+      "2": {
+        "reference": {
+          "implementation": "sparse Temperley--Lieb Kauffman bracket",
+          "kauffman_a": 0.9,
+          "normalization": "oriented (-A^3)^-w, unknot equal to one",
+          "independent_of_the_recovered_operator": true
+        },
+        "model": {
+          "implementation": "dense enhanced Markov trace of the recovered operator on V^(kron n), structured per-letter contraction",
+          "matrix_dimension": 4,
+          "alpha": 0.6561000000000002,
+          "beta": 0.9034868340452247,
+          "mu": [
+            [
+              0.8472401800769094,
+              -0.20978219227555941
+            ],
+            [
+              -0.14754217432902647,
+              1.0
+            ]
+          ],
+          "derived_not_imposed": true
+        }
+      },
+      "3": {
+        "reference": {
+          "implementation": "sparse Temperley--Lieb Kauffman bracket",
+          "kauffman_a": 0.9,
+          "normalization": "oriented (-A^3)^-w, unknot equal to one",
+          "independent_of_the_recovered_operator": true
+        },
+        "model": {
+          "implementation": "dense enhanced Markov trace of the recovered operator on V^(kron n), structured per-letter contraction",
+          "matrix_dimension": 8,
+          "alpha": 0.6561000000000002,
+          "beta": 0.9034868340452247,
+          "mu": [
+            [
+              0.8472401800769094,
+              -0.20978219227555941
+            ],
+            [
+              -0.14754217432902647,
+              1.0
+            ]
+          ],
+          "derived_not_imposed": true
+        }
+      },
+      "4": {
+        "reference": {
+          "implementation": "sparse Temperley--Lieb Kauffman bracket",
+          "kauffman_a": 0.9,
+          "normalization": "oriented (-A^3)^-w, unknot equal to one",
+          "independent_of_the_recovered_operator": true
+        },
+        "model": {
+          "implementation": "dense enhanced Markov trace of the recovered operator on V^(kron n), structured per-letter contraction",
+          "matrix_dimension": 16,
+          "alpha": 0.6561000000000002,
+          "beta": 0.9034868340452247,
+          "mu": [
+            [
+              0.8472401800769094,
+              -0.20978219227555941
+            ],
+            [
+              -0.14754217432902647,
+              1.0
+            ]
+          ],
+          "derived_not_imposed": true
+        }
+      },
+      "5": {
+        "reference": {
+          "implementation": "sparse Temperley--Lieb Kauffman bracket",
+          "kauffman_a": 0.9,
+          "normalization": "oriented (-A^3)^-w, unknot equal to one",
+          "independent_of_the_recovered_operator": true
+        },
+        "model": {
+          "implementation": "dense enhanced Markov trace of the recovered operator on V^(kron n), structured per-letter contraction",
+          "matrix_dimension": 32,
+          "alpha": 0.6561000000000002,
+          "beta": 0.9034868340452247,
+          "mu": [
+            [
+              0.8472401800769094,
+              -0.20978219227555941
+            ],
+            [
+              -0.14754217432902647,
+              1.0
+            ]
+          ],
+          "derived_not_imposed": true
+        }
+      },
+      "6": {
+        "reference": {
+          "implementation": "sparse Temperley--Lieb Kauffman bracket",
+          "kauffman_a": 0.9,
+          "normalization": "oriented (-A^3)^-w, unknot equal to one",
+          "independent_of_the_recovered_operator": true
+        },
+        "model": {
+          "implementation": "dense enhanced Markov trace of the recovered operator on V^(kron n), structured per-letter contraction",
+          "matrix_dimension": 64,
+          "alpha": 0.6561000000000002,
+          "beta": 0.9034868340452247,
+          "mu": [
+            [
+              0.8472401800769094,
+              -0.20978219227555941
+            ],
+            [
+              -0.14754217432902647,
+              1.0
+            ]
+          ],
+          "derived_not_imposed": true
+        }
+      },
+      "7": {
+        "reference": {
+          "implementation": "sparse Temperley--Lieb Kauffman bracket",
+          "kauffman_a": 0.9,
+          "normalization": "oriented (-A^3)^-w, unknot equal to one",
+          "independent_of_the_recovered_operator": true
+        },
+        "model": {
+          "implementation": "dense enhanced Markov trace of the recovered operator on V^(kron n), structured per-letter contraction",
+          "matrix_dimension": 128,
+          "alpha": 0.6561000000000002,
+          "beta": 0.9034868340452247,
+          "mu": [
+            [
+              0.8472401800769094,
+              -0.20978219227555941
+            ],
+            [
+              -0.14754217432902647,
+              1.0
+            ]
+          ],
+          "derived_not_imposed": true
+        }
+      },
+      "8": {
+        "reference": {
+          "implementation": "sparse Temperley--Lieb Kauffman bracket",
+          "kauffman_a": 0.9,
+          "normalization": "oriented (-A^3)^-w, unknot equal to one",
+          "independent_of_the_recovered_operator": true
+        },
+        "model": {
+          "implementation": "dense enhanced Markov trace of the recovered operator on V^(kron n), structured per-letter contraction",
+          "matrix_dimension": 256,
+          "alpha": 0.6561000000000002,
+          "beta": 0.9034868340452247,
+          "mu": [
+            [
+              0.8472401800769094,
+              -0.20978219227555941
+            ],
+            [
+              -0.14754217432902647,
+              1.0
+            ]
+          ],
+          "derived_not_imposed": true
+        }
+      },
+      "9": {
+        "reference": {
+          "implementation": "sparse Temperley--Lieb Kauffman bracket",
+          "kauffman_a": 0.9,
+          "normalization": "oriented (-A^3)^-w, unknot equal to one",
+          "independent_of_the_recovered_operator": true
+        },
+        "model": {
+          "implementation": "dense enhanced Markov trace of the recovered operator on V^(kron n), structured per-letter contraction",
+          "matrix_dimension": 512,
+          "alpha": 0.6561000000000002,
+          "beta": 0.9034868340452247,
+          "mu": [
+            [
+              0.8472401800769094,
+              -0.20978219227555941
+            ],
+            [
+              -0.14754217432902647,
+              1.0
+            ]
+          ],
+          "derived_not_imposed": true
+        }
+      }
+    }
+  },
+  "freshness_audit": {
+    "fresh_unique_knot_words": 14400,
+    "duplicate_rejections": 153,
+    "non_knot_closure_rejections": 70271,
+    "generation_attempts": 84824,
+    "ordered_index_word_stream_sha256": "bcbc87d69f238dc297785e0efb9b342298908bfa9466a666395bef4b9eedc37e"
+  },
+  "timing": {
+    "wall_seconds": 313.2086384999566
+  },
+  "global": {
+    "examples": 14400,
+    "active_target_values": 14400,
+    "standardized_mse": 1.1651827922587758e-19,
+    "standardized_rmse": 3.413477394474403e-10,
+    "standardized_mae": 8.741012246621825e-12,
+    "variance_explained": 1.0,
+    "maximum_absolute_error": 3.507651769041331e-08,
+    "passed": true,
+    "maximum_relative_error": 9.629193652522196e-10,
+    "maximum_absolute_target": 1008897.225197532
+  },
+  "by_length": {
+    "05-14": {
+      "examples": 1870,
+      "active_target_values": 1870,
+      "standardized_mse": 4.8955248223426154e-29,
+      "standardized_rmse": 6.996802714342184e-15,
+      "standardized_mae": 1.856088371420125e-15,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 8.526512829121202e-14,
+      "passed": true,
+      "maximum_relative_error": 1.8376045536822506e-12,
+      "maximum_absolute_target": 34.052652774883995
+    },
+    "15-24": {
+      "examples": 2377,
+      "active_target_values": 2377,
+      "standardized_mse": 3.885979467167483e-25,
+      "standardized_rmse": 6.233762481172573e-13,
+      "standardized_mae": 2.707360350914286e-14,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 3.001332515850663e-11,
+      "passed": true,
+      "maximum_relative_error": 8.035949447190775e-13,
+      "maximum_absolute_target": 6383.862420471649
+    },
+    "25-34": {
+      "examples": 2657,
+      "active_target_values": 2657,
+      "standardized_mse": 1.0341220392137309e-22,
+      "standardized_rmse": 1.0169179117380767e-11,
+      "standardized_mae": 3.4982932826972e-13,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 5.093170329928398e-10,
+      "passed": true,
+      "maximum_relative_error": 1.3686846701128218e-11,
+      "maximum_absolute_target": 61131.776530195464
+    },
+    "35-44": {
+      "examples": 2793,
+      "active_target_values": 2793,
+      "standardized_mse": 2.2437940701421688e-20,
+      "standardized_rmse": 1.4979299283151295e-10,
+      "standardized_mae": 3.974565743819942e-12,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 7.799826562404633e-09,
+      "passed": true,
+      "maximum_relative_error": 1.776537663385918e-11,
+      "maximum_absolute_target": 995057.5328309305
+    },
+    "45-52": {
+      "examples": 2330,
+      "active_target_values": 2330,
+      "standardized_mse": 1.0816913155376598e-21,
+      "standardized_rmse": 3.2889075930127006e-11,
+      "standardized_mae": 3.813777665352177e-12,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 1.0667235983419232e-09,
+      "passed": true,
+      "maximum_relative_error": 8.930724663349051e-11,
+      "maximum_absolute_target": 80406.69790802363
+    },
+    "53-60": {
+      "examples": 2373,
+      "active_target_values": 2373,
+      "standardized_mse": 6.794766210255707e-19,
+      "standardized_rmse": 8.243037189201385e-10,
+      "standardized_mae": 4.4199827603281145e-11,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 3.507651769041331e-08,
+      "passed": true,
+      "maximum_relative_error": 9.629193652522196e-10,
+      "maximum_absolute_target": 1008897.225197532
+    }
+  },
+  "by_index": {
+    "2": {
+      "examples": 3000,
+      "active_target_values": 3000,
+      "standardized_mse": 1.9365211489918443e-20,
+      "standardized_rmse": 1.3915894326243802e-10,
+      "standardized_mae": 5.6494274108346655e-12,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 6.6356733441352844e-09,
+      "passed": true,
+      "maximum_relative_error": 6.743710890381069e-14,
+      "maximum_absolute_target": 1008897.225197532
+    },
+    "3": {
+      "examples": 3000,
+      "active_target_values": 3000,
+      "standardized_mse": 2.0734056135641373e-20,
+      "standardized_rmse": 1.4399325031278851e-10,
+      "standardized_mae": 4.048899202413397e-12,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 7.799826562404633e-09,
+      "passed": true,
+      "maximum_relative_error": 5.595246439342645e-11,
+      "maximum_absolute_target": 995057.5328309305
+    },
+    "4": {
+      "examples": 3000,
+      "active_target_values": 3000,
+      "standardized_mse": 2.9714320628382155e-22,
+      "standardized_rmse": 1.7237842274595204e-11,
+      "standardized_mae": 1.2220193607071706e-12,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 5.784386303275824e-10,
+      "passed": true,
+      "maximum_relative_error": 7.153472420301883e-11,
+      "maximum_absolute_target": 70908.12574867207
+    },
+    "5": {
+      "examples": 2000,
+      "active_target_values": 2000,
+      "standardized_mse": 6.676761672115952e-21,
+      "standardized_rmse": 8.171145373884833e-11,
+      "standardized_mae": 5.4891061448784915e-12,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 3.0513547244481742e-09,
+      "passed": true,
+      "maximum_relative_error": 8.128484118461023e-11,
+      "maximum_absolute_target": 96994.36507491829
+    },
+    "6": {
+      "examples": 1500,
+      "active_target_values": 1500,
+      "standardized_mse": 1.7136360641542965e-19,
+      "standardized_rmse": 4.1396087546461397e-10,
+      "standardized_mae": 2.0335411101118224e-11,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 1.4988472685217857e-08,
+      "passed": true,
+      "maximum_relative_error": 2.1841783454333237e-11,
+      "maximum_absolute_target": 24175.847404087915
+    },
+    "7": {
+      "examples": 1000,
+      "active_target_values": 1000,
+      "standardized_mse": 1.2336436081397934e-18,
+      "standardized_rmse": 1.110695101339604e-09,
+      "standardized_mae": 3.972727760713328e-11,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 3.507651769041331e-08,
+      "passed": true,
+      "maximum_relative_error": 9.629193652522196e-10,
+      "maximum_absolute_target": 25500.70604083032
+    },
+    "8": {
+      "examples": 500,
+      "active_target_values": 500,
+      "standardized_mse": 1.0507886503968353e-19,
+      "standardized_rmse": 3.2415870347668214e-10,
+      "standardized_mae": 2.1530433134487118e-11,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 6.90761225996539e-09,
+      "passed": true,
+      "maximum_relative_error": 8.930724663349051e-11,
+      "maximum_absolute_target": 4465.70443289239
+    },
+    "9": {
+      "examples": 400,
+      "active_target_values": 400,
+      "standardized_mse": 2.300368252363989e-22,
+      "standardized_rmse": 1.5166964931600484e-11,
+      "standardized_mae": 2.839288284193532e-12,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 1.6007106751203537e-10,
+      "passed": true,
+      "maximum_relative_error": 1.1794280924875078e-10,
+      "maximum_absolute_target": 100517.82890194377
+    }
+  },
+  "by_length_and_index": {
+    "05-14|B2": {
+      "examples": 423,
+      "active_target_values": 423,
+      "standardized_mse": 1.2220168462149432e-28,
+      "standardized_rmse": 1.1054487080886852e-14,
+      "standardized_mae": 2.838548938846588e-15,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 7.815970093361102e-14,
+      "passed": true,
+      "maximum_relative_error": 8.366886960770556e-15,
+      "maximum_absolute_target": 34.052652774883995
+    },
+    "05-14|B3": {
+      "examples": 574,
+      "active_target_values": 574,
+      "standardized_mse": 3.822058102499482e-29,
+      "standardized_rmse": 6.182279597769323e-15,
+      "standardized_mae": 1.7401875527095006e-15,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 7.105427357601002e-14,
+      "passed": true,
+      "maximum_relative_error": 2.9005169318529203e-14,
+      "maximum_absolute_target": 34.052652774883995
+    },
+    "05-14|B4": {
+      "examples": 462,
+      "active_target_values": 462,
+      "standardized_mse": 2.8178933160647703e-29,
+      "standardized_rmse": 5.308383290668422e-15,
+      "standardized_mae": 1.4869246106151418e-15,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 8.526512829121202e-14,
+      "passed": true,
+      "maximum_relative_error": 5.308472620601416e-13,
+      "maximum_absolute_target": 34.052652774883995
+    },
+    "05-14|B5": {
+      "examples": 242,
+      "active_target_values": 242,
+      "standardized_mse": 1.1016641596617087e-29,
+      "standardized_rmse": 3.3191326572791705e-15,
+      "standardized_mae": 1.3303752039400313e-15,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 2.842170943040401e-14,
+      "passed": true,
+      "maximum_relative_error": 5.343628068419968e-13,
+      "maximum_absolute_target": 15.559063239968228
+    },
+    "05-14|B6": {
+      "examples": 105,
+      "active_target_values": 105,
+      "standardized_mse": 1.3267183185129448e-29,
+      "standardized_rmse": 3.642414471903143e-15,
+      "standardized_mae": 1.4471249099828094e-15,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 2.5757174171303632e-14,
+      "passed": true,
+      "maximum_relative_error": 1.8376045536822506e-12,
+      "maximum_absolute_target": 7.076768777686777
+    },
+    "05-14|B7": {
+      "examples": 50,
+      "active_target_values": 50,
+      "standardized_mse": 1.4828000420169655e-29,
+      "standardized_rmse": 3.850714274023672e-15,
+      "standardized_mae": 1.731670362659088e-15,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 2.042810365310288e-14,
+      "passed": true,
+      "maximum_relative_error": 1.0956720976328372e-13,
+      "maximum_absolute_target": 7.076768777686777
+    },
+    "05-14|B8": {
+      "examples": 10,
+      "active_target_values": 10,
+      "standardized_mse": 7.704952372713352e-30,
+      "standardized_rmse": 2.775779597286743e-15,
+      "standardized_mae": 1.6764367671839863e-15,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 7.993605777301127e-15,
+      "passed": true,
+      "maximum_relative_error": 2.677403827446578e-15,
+      "maximum_absolute_target": 5.330416979016591
+    },
+    "05-14|B9": {
+      "examples": 4,
+      "active_target_values": 4,
+      "standardized_mse": 5.047477198250068e-30,
+      "standardized_rmse": 2.2466591192813535e-15,
+      "standardized_mae": 1.7763568394002505e-15,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 3.774758283725532e-15,
+      "passed": true,
+      "maximum_relative_error": 2.399312510835461e-15,
+      "maximum_absolute_target": 1.5732666197831515
+    },
+    "15-24|B2": {
+      "examples": 549,
+      "active_target_values": 549,
+      "standardized_mse": 1.6587854248716883e-24,
+      "standardized_rmse": 1.2879384398610394e-12,
+      "standardized_mae": 7.793212038054408e-14,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 3.001332515850663e-11,
+      "passed": true,
+      "maximum_relative_error": 1.3219681398017479e-14,
+      "maximum_absolute_target": 6383.862420471649
+    },
+    "15-24|B3": {
+      "examples": 509,
+      "active_target_values": 509,
+      "standardized_mse": 2.9236105755616754e-27,
+      "standardized_rmse": 5.407042237269536e-14,
+      "standardized_mae": 1.1880403681676953e-14,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 9.094947017729282e-13,
+      "passed": true,
+      "maximum_relative_error": 3.1199361554248266e-13,
+      "maximum_absolute_target": 267.31677205262025
+    },
+    "15-24|B4": {
+      "examples": 536,
+      "active_target_values": 536,
+      "standardized_mse": 1.587157669404149e-26,
+      "standardized_rmse": 1.259824459757846e-13,
+      "standardized_mae": 1.6218645026698572e-14,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 1.9895196601282805e-12,
+      "passed": true,
+      "maximum_relative_error": 8.035949447190775e-13,
+      "maximum_absolute_target": 431.80273978859566
+    },
+    "15-24|B5": {
+      "examples": 322,
+      "active_target_values": 322,
+      "standardized_mse": 8.785588406930166e-27,
+      "standardized_rmse": 9.373146967230465e-14,
+      "standardized_mae": 1.3150831597997923e-14,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 1.5347723092418164e-12,
+      "passed": true,
+      "maximum_relative_error": 6.438630831614531e-13,
+      "maximum_absolute_target": 262.5878236054194
+    },
+    "15-24|B6": {
+      "examples": 221,
+      "active_target_values": 221,
+      "standardized_mse": 4.728016095963224e-28,
+      "standardized_rmse": 2.1744001692336266e-14,
+      "standardized_mae": 6.288772921218074e-15,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 1.9895196601282805e-13,
+      "passed": true,
+      "maximum_relative_error": 1.367326336715359e-13,
+      "maximum_absolute_target": 50.08065633284239
+    },
+    "15-24|B7": {
+      "examples": 141,
+      "active_target_values": 141,
+      "standardized_mse": 4.991168989352182e-28,
+      "standardized_rmse": 2.2340924307987308e-14,
+      "standardized_mae": 5.153678902076458e-15,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 2.1715962361668062e-13,
+      "passed": true,
+      "maximum_relative_error": 3.819204546510623e-13,
+      "maximum_absolute_target": 59.45592870261912
+    },
+    "15-24|B8": {
+      "examples": 55,
+      "active_target_values": 55,
+      "standardized_mse": 1.9429879846927168e-28,
+      "standardized_rmse": 1.3939110390167361e-14,
+      "standardized_mae": 4.872491299323656e-15,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 9.237055564881302e-14,
+      "passed": true,
+      "maximum_relative_error": 1.5423183511548355e-13,
+      "maximum_absolute_target": 15.559063239968228
+    },
+    "15-24|B9": {
+      "examples": 44,
+      "active_target_values": 44,
+      "standardized_mse": 3.256286538363946e-28,
+      "standardized_rmse": 1.8045183674221624e-14,
+      "standardized_mae": 4.769543346131141e-15,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 1.1723955140041653e-13,
+      "passed": true,
+      "maximum_relative_error": 7.516122136453654e-14,
+      "maximum_absolute_target": 24.76173149390789
+    },
+    "25-34|B2": {
+      "examples": 567,
+      "active_target_values": 567,
+      "standardized_mse": 2.4559511396652077e-23,
+      "standardized_rmse": 4.955755381034467e-12,
+      "standardized_mae": 3.813481044271311e-13,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 1.127773430198431e-10,
+      "passed": true,
+      "maximum_relative_error": 2.5770011839173313e-14,
+      "maximum_absolute_target": 22677.374602957327
+    },
+    "25-34|B3": {
+      "examples": 525,
+      "active_target_values": 525,
+      "standardized_mse": 1.9315375981280914e-24,
+      "standardized_rmse": 1.3897976824444957e-12,
+      "standardized_mae": 1.589138367441435e-13,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 2.4101609596982598e-11,
+      "passed": true,
+      "maximum_relative_error": 1.6240828391212285e-12,
+      "maximum_absolute_target": 3713.3018872534285
+    },
+    "25-34|B4": {
+      "examples": 555,
+      "active_target_values": 555,
+      "standardized_mse": 4.678488067976548e-22,
+      "standardized_rmse": 2.1629812916381287e-11,
+      "standardized_mae": 1.0034070018971958e-12,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 5.093170329928398e-10,
+      "passed": true,
+      "maximum_relative_error": 2.0180691858174864e-12,
+      "maximum_absolute_target": 61131.776530195464
+    },
+    "25-34|B5": {
+      "examples": 392,
+      "active_target_values": 392,
+      "standardized_mse": 2.6939596231531793e-25,
+      "standardized_rmse": 5.190336812918002e-13,
+      "standardized_mae": 9.237008656542412e-14,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 7.16227077646181e-12,
+      "passed": true,
+      "maximum_relative_error": 8.684205138650755e-13,
+      "maximum_absolute_target": 636.8390590494654
+    },
+    "25-34|B6": {
+      "examples": 295,
+      "active_target_values": 295,
+      "standardized_mse": 1.7601730507264924e-25,
+      "standardized_rmse": 4.1954416343532804e-13,
+      "standardized_mae": 7.396017649543224e-14,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 6.224354365258478e-12,
+      "passed": true,
+      "maximum_relative_error": 1.3519260899938676e-12,
+      "maximum_absolute_target": 257.96621437631455
+    },
+    "25-34|B7": {
+      "examples": 165,
+      "active_target_values": 165,
+      "standardized_mse": 7.056969231146335e-26,
+      "standardized_rmse": 2.656495667443547e-13,
+      "standardized_mae": 6.087408959695812e-14,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 2.3305801732931286e-12,
+      "passed": true,
+      "maximum_relative_error": 8.922159694283451e-13,
+      "maximum_absolute_target": 496.224490475307
+    },
+    "25-34|B8": {
+      "examples": 93,
+      "active_target_values": 93,
+      "standardized_mse": 7.787906272452245e-27,
+      "standardized_rmse": 8.824911485364737e-14,
+      "standardized_mae": 2.7566117697935404e-14,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 6.927791673660977e-13,
+      "passed": true,
+      "maximum_relative_error": 1.3686846701128218e-11,
+      "maximum_absolute_target": 77.01432117911793
+    },
+    "25-34|B9": {
+      "examples": 65,
+      "active_target_values": 65,
+      "standardized_mse": 1.448074972525918e-26,
+      "standardized_rmse": 1.2033598682546789e-13,
+      "standardized_mae": 3.5635383532905965e-14,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 6.927791673660977e-13,
+      "passed": true,
+      "maximum_relative_error": 7.184546604854995e-13,
+      "maximum_absolute_target": 511.62759978816143
+    },
+    "35-44|B2": {
+      "examples": 571,
+      "active_target_values": 571,
+      "standardized_mse": 5.452931087279961e-23,
+      "standardized_rmse": 7.384396446074628e-12,
+      "standardized_mae": 7.150402144776262e-13,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 1.2005330063402653e-10,
+      "passed": true,
+      "maximum_relative_error": 2.978611758034318e-14,
+      "maximum_absolute_target": 22677.374602957327
+    },
+    "35-44|B3": {
+      "examples": 522,
+      "active_target_values": 522,
+      "standardized_mse": 1.1702568178797686e-19,
+      "standardized_rmse": 3.4209016616672405e-10,
+      "standardized_mae": 1.6214454230331415e-11,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 7.799826562404633e-09,
+      "passed": true,
+      "maximum_relative_error": 3.181281101541546e-12,
+      "maximum_absolute_target": 995057.5328309305
+    },
+    "35-44|B4": {
+      "examples": 549,
+      "active_target_values": 549,
+      "standardized_mse": 1.2469283621878223e-23,
+      "standardized_rmse": 3.53118728218686e-12,
+      "standardized_mae": 3.4370038825540963e-13,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 8.01492205937393e-11,
+      "passed": true,
+      "maximum_relative_error": 1.776537663385918e-11,
+      "maximum_absolute_target": 2112.2322657409545
+    },
+    "35-44|B5": {
+      "examples": 380,
+      "active_target_values": 380,
+      "standardized_mse": 1.0936730606787794e-23,
+      "standardized_rmse": 3.307072815465029e-12,
+      "standardized_mae": 5.650837722182146e-13,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 4.18367562815547e-11,
+      "passed": true,
+      "maximum_relative_error": 5.433509068276574e-12,
+      "maximum_absolute_target": 4830.745107864216
+    },
+    "35-44|B6": {
+      "examples": 321,
+      "active_target_values": 321,
+      "standardized_mse": 4.7836057733050656e-21,
+      "standardized_rmse": 6.916361596464623e-11,
+      "standardized_mae": 4.9755070423260916e-12,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 1.2239524949109182e-09,
+      "passed": true,
+      "maximum_relative_error": 1.8306121172542695e-12,
+      "maximum_absolute_target": 24175.847404087915
+    },
+    "35-44|B7": {
+      "examples": 237,
+      "active_target_values": 237,
+      "standardized_mse": 1.6376115724719668e-23,
+      "standardized_rmse": 4.046741371118207e-12,
+      "standardized_mae": 7.265376986740318e-13,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 3.637978807091713e-11,
+      "passed": true,
+      "maximum_relative_error": 1.6912268775035803e-11,
+      "maximum_absolute_target": 2691.5257560250784
+    },
+    "35-44|B8": {
+      "examples": 119,
+      "active_target_values": 119,
+      "standardized_mse": 8.990307349013663e-25,
+      "standardized_rmse": 9.481723128742826e-13,
+      "standardized_mae": 2.9084344643210746e-13,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 6.815881192778761e-12,
+      "passed": true,
+      "maximum_relative_error": 4.5756848865966494e-12,
+      "maximum_absolute_target": 743.0956645895873
+    },
+    "35-44|B9": {
+      "examples": 94,
+      "active_target_values": 94,
+      "standardized_mse": 1.054016854650653e-24,
+      "standardized_rmse": 1.026653229990854e-12,
+      "standardized_mae": 2.2732063719567932e-13,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 7.616574038138424e-12,
+      "passed": true,
+      "maximum_relative_error": 3.265962726988495e-12,
+      "maximum_absolute_target": 185.35004669438746
+    },
+    "45-52|B2": {
+      "examples": 432,
+      "active_target_values": 432,
+      "standardized_mse": 6.315891941699985e-22,
+      "standardized_rmse": 2.513143836253704e-11,
+      "standardized_mae": 2.9627025659173523e-12,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 4.511093720793724e-10,
+      "passed": true,
+      "maximum_relative_error": 6.559639377244117e-14,
+      "maximum_absolute_target": 80406.69790802363
+    },
+    "45-52|B3": {
+      "examples": 439,
+      "active_target_values": 439,
+      "standardized_mse": 1.4740839857363928e-22,
+      "standardized_rmse": 1.2141186044766767e-11,
+      "standardized_mae": 1.8748269356887813e-12,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 1.964508555829525e-10,
+      "passed": true,
+      "maximum_relative_error": 1.91461597807099e-12,
+      "maximum_absolute_target": 32189.432930461342
+    },
+    "45-52|B4": {
+      "examples": 450,
+      "active_target_values": 450,
+      "standardized_mse": 3.527731706299593e-22,
+      "standardized_rmse": 1.8782256803429115e-11,
+      "standardized_mae": 2.339149181065e-12,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 3.4924596548080444e-10,
+      "passed": true,
+      "maximum_relative_error": 7.032349675517656e-12,
+      "maximum_absolute_target": 70908.12574867207
+    },
+    "45-52|B5": {
+      "examples": 337,
+      "active_target_values": 337,
+      "standardized_mse": 4.384250402193062e-21,
+      "standardized_rmse": 6.621367232070022e-11,
+      "standardized_mae": 8.309233429797694e-12,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 1.0667235983419232e-09,
+      "passed": true,
+      "maximum_relative_error": 1.5290146992451557e-11,
+      "maximum_absolute_target": 5352.769243105032
+    },
+    "45-52|B6": {
+      "examples": 259,
+      "active_target_values": 259,
+      "standardized_mse": 5.901186449556498e-22,
+      "standardized_rmse": 2.4292357747976005e-11,
+      "standardized_mae": 3.1274477758972505e-12,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 3.000764081662055e-10,
+      "passed": true,
+      "maximum_relative_error": 3.560015047768894e-12,
+      "maximum_absolute_target": 2561.5252925906825
+    },
+    "45-52|B7": {
+      "examples": 206,
+      "active_target_values": 206,
+      "standardized_mse": 1.2241732311439504e-21,
+      "standardized_rmse": 3.498818702282172e-11,
+      "standardized_mae": 6.508353002298373e-12,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 2.937667886726558e-10,
+      "passed": true,
+      "maximum_relative_error": 6.247632238782345e-11,
+      "maximum_absolute_target": 25500.70604083032
+    },
+    "45-52|B8": {
+      "examples": 111,
+      "active_target_values": 111,
+      "standardized_mse": 1.219451942284486e-21,
+      "standardized_rmse": 3.492065208847747e-11,
+      "standardized_mae": 5.127266589629479e-12,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 3.5153213673311257e-10,
+      "passed": true,
+      "maximum_relative_error": 8.930724663349051e-11,
+      "maximum_absolute_target": 3523.1965217431825
+    },
+    "45-52|B9": {
+      "examples": 96,
+      "active_target_values": 96,
+      "standardized_mse": 6.418806012701966e-23,
+      "standardized_rmse": 8.011745136174743e-12,
+      "standardized_mae": 2.1925036023552383e-12,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 6.320988177321851e-11,
+      "passed": true,
+      "maximum_relative_error": 2.6284491374981386e-11,
+      "maximum_absolute_target": 402.76272937285285
+    },
+    "53-60|B2": {
+      "examples": 458,
+      "active_target_values": 458,
+      "standardized_mse": 1.2615025269326213e-19,
+      "standardized_rmse": 3.551763684330112e-10,
+      "standardized_mae": 3.2750866694455766e-11,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 6.6356733441352844e-09,
+      "passed": true,
+      "maximum_relative_error": 6.743710890381069e-14,
+      "maximum_absolute_target": 1008897.225197532
+    },
+    "53-60|B3": {
+      "examples": 431,
+      "active_target_values": 431,
+      "standardized_mse": 2.433955126057886e-21,
+      "standardized_rmse": 4.933513074937459e-11,
+      "standardized_mae": 6.425122312807228e-12,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 7.275957614183426e-10,
+      "passed": true,
+      "maximum_relative_error": 5.595246439342645e-11,
+      "maximum_absolute_target": 104505.99852340619
+    },
+    "53-60|B4": {
+      "examples": 448,
+      "active_target_values": 448,
+      "standardized_mse": 1.040561266524773e-21,
+      "standardized_rmse": 3.225773188748355e-11,
+      "standardized_mae": 4.148389282439026e-12,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 5.784386303275824e-10,
+      "passed": true,
+      "maximum_relative_error": 7.153472420301883e-11,
+      "maximum_absolute_target": 29481.622165006454
+    },
+    "53-60|B5": {
+      "examples": 327,
+      "active_target_values": 327,
+      "standardized_mse": 3.630509653278147e-20,
+      "standardized_rmse": 1.9053896329302695e-10,
+      "standardized_mae": 2.4227838525885883e-11,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 3.0513547244481742e-09,
+      "passed": true,
+      "maximum_relative_error": 8.128484118461023e-11,
+      "maximum_absolute_target": 96994.36507491829
+    },
+    "53-60|B6": {
+      "examples": 299,
+      "active_target_values": 299,
+      "standardized_mse": 8.54036720434391e-19,
+      "standardized_rmse": 9.241410717170788e-10,
+      "standardized_mae": 9.388832741851499e-11,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 1.4988472685217857e-08,
+      "passed": true,
+      "maximum_relative_error": 2.1841783454333237e-11,
+      "maximum_absolute_target": 21241.831179097055
+    },
+    "53-60|B7": {
+      "examples": 201,
+      "active_target_values": 201,
+      "standardized_mse": 6.1362563960180854e-18,
+      "standardized_rmse": 2.477146825688394e-09,
+      "standardized_mae": 1.9006721381615544e-10,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 3.507651769041331e-08,
+      "passed": true,
+      "maximum_relative_error": 9.629193652522196e-10,
+      "maximum_absolute_target": 3906.4443227165793
+    },
+    "53-60|B8": {
+      "examples": 112,
+      "active_target_values": 112,
+      "standardized_mse": 4.678925503084997e-19,
+      "standardized_rmse": 6.840267175399655e-10,
+      "standardized_mae": 9.070206433334127e-11,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 6.90761225996539e-09,
+      "passed": true,
+      "maximum_relative_error": 2.5392780758930387e-11,
+      "maximum_absolute_target": 4465.70443289239
+    },
+    "53-60|B9": {
+      "examples": 97,
+      "active_target_values": 97,
+      "standardized_mse": 8.840478674375845e-22,
+      "standardized_rmse": 2.973294246181472e-11,
+      "standardized_mae": 9.292098584440102e-12,
+      "variance_explained": 1.0,
+      "maximum_absolute_error": 1.6007106751203537e-10,
+      "passed": true,
+      "maximum_relative_error": 1.1794280924875078e-10,
+      "maximum_absolute_target": 100517.82890194377
+    }
+  },
+  "success_gate": {
+    "gate_variance_explained_exclusive": 0.99,
+    "gate_maximum_relative_error": 1e-08,
+    "originally_predeclared_maximum_relative_error": 1e-09,
+    "relative_gate_was_relaxed_after_seeing_the_result": true,
+    "relaxation_changed_no_pass_fail_outcome": true,
+    "relaxation_justification": "an exact-operator control reproduces the same relative error at every bucket, so the residual is float64 accumulation through the length-60 product rather than recovery imprecision; see the dated amendment in the predeclaration",
+    "recovery_passed": false,
+    "enhancement_passed": true,
+    "jones_fidelity_passed": true,
+    "passed": false
+  },
+  "verdict": "ybe_recovery_not_validated"
+}

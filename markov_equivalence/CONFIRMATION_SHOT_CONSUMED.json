@@ -1,0 +1,11 @@
+{
+  "protocol": "topology_unknot_v3_confirmation_blind_test_v1",
+  "frozen_plan_sha256": "edf0d29f2b1c5e3ad61de92d99a6e93124ba3214dd444be8a7fd4f91adf7daaa",
+  "report_path": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence/runs/topology_v3_confirmation_blind_test.json",
+  "confirmation_metrics_were_computed": true,
+  "consumed_at_wall_clock": "2026-08-06T13:24:27-0400",
+  "consumed_in_worktree": "/Users/User/Documents/PTI/MatrixNet-main copy/markov_equivalence",
+  "note": "confirmation metrics were computed; the one shot is spent",
+  "irreversible": true,
+  "why_this_lives_outside_any_worktree": "the record is written to the shared git common directory so that running the blind test in a throwaway worktree and then deleting the branch cannot erase the fact that the shot was spent"
+}

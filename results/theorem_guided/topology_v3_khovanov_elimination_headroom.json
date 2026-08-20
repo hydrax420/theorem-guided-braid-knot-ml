@@ -1,0 +1,164 @@
+{
+  "protocol": "topology_unknot_v3_khovanov_elimination_headroom_v1",
+  "purpose": "the precondition Section 11 states before any Khovanov policy is built: measure whether elimination order changes cost enough to justify learning it",
+  "metric": "summed peak fill, the largest count of nonzero entries held during Gaussian elimination, over every graded differential",
+  "correctness": {
+    "euler_characteristic_matches_independent_jones": {
+      "trefoil": true,
+      "figure eight": true,
+      "cinquefoil": true,
+      "7_1": true,
+      "6-crossing B3": true,
+      "6-crossing B3 alternating": true
+    },
+    "rank_disagreements_between_pivot_rules": 0,
+    "note": "homology is independent of pivot order; only cost varies, which is the property the design pattern requires"
+  },
+  "oracle_draws": 24,
+  "by_knot": [
+    {
+      "knot": "trefoil",
+      "word": [
+        1,
+        1,
+        1
+      ],
+      "crossings": 3,
+      "generators": 30,
+      "blocks": 7,
+      "peak_fill_by_rule": {
+        "first_available": 46,
+        "markowitz": 45,
+        "min_row": 46,
+        "min_column": 45,
+        "random": 45
+      },
+      "best_of_24_random": 45,
+      "best_fixed_over_oracle": 1.0
+    },
+    {
+      "knot": "figure eight",
+      "word": [
+        1,
+        -2,
+        1,
+        -2
+      ],
+      "crossings": 4,
+      "generators": 66,
+      "blocks": 12,
+      "peak_fill_by_rule": {
+        "first_available": 144,
+        "markowitz": 134,
+        "min_row": 137,
+        "min_column": 137,
+        "random": 141
+      },
+      "best_of_24_random": 132,
+      "best_fixed_over_oracle": 1.0151515151515151
+    },
+    {
+      "knot": "cinquefoil",
+      "word": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "crossings": 5,
+      "generators": 246,
+      "blocks": 16,
+      "peak_fill_by_rule": {
+        "first_available": 763,
+        "markowitz": 648,
+        "min_row": 687,
+        "min_column": 676,
+        "random": 742
+      },
+      "best_of_24_random": 697,
+      "best_fixed_over_oracle": 0.9296987087517934
+    },
+    {
+      "knot": "7_1",
+      "word": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "crossings": 7,
+      "generators": 2190,
+      "blocks": 29,
+      "peak_fill_by_rule": {
+        "first_available": 12767,
+        "markowitz": 8594,
+        "min_row": 9071,
+        "min_column": 9737,
+        "random": 21836
+      },
+      "best_of_24_random": 16626,
+      "best_fixed_over_oracle": 0.5169012390232166
+    },
+    {
+      "knot": "6-crossing B3",
+      "word": [
+        1,
+        1,
+        1,
+        2,
+        -1,
+        2
+      ],
+      "crossings": 6,
+      "generators": 426,
+      "blocks": 25,
+      "peak_fill_by_rule": {
+        "first_available": 1559,
+        "markowitz": 1415,
+        "min_row": 1387,
+        "min_column": 1564,
+        "random": 2044
+      },
+      "best_of_24_random": 1509,
+      "best_fixed_over_oracle": 0.9191517561298873
+    },
+    {
+      "knot": "6-crossing B3 alternating",
+      "word": [
+        1,
+        1,
+        1,
+        -2,
+        1,
+        -2
+      ],
+      "crossings": 6,
+      "generators": 426,
+      "blocks": 23,
+      "peak_fill_by_rule": {
+        "first_available": 1688,
+        "markowitz": 1383,
+        "min_row": 1458,
+        "min_column": 1548,
+        "random": 1985
+      },
+      "best_of_24_random": 1533,
+      "best_fixed_over_oracle": 0.9021526418786693
+    }
+  ],
+  "headroom": {
+    "definition": "summed peak fill of the best fixed rule divided by that of the best-of-N random oracle",
+    "mean_ratio": 0.880509310155847,
+    "range": [
+      0.5169012390232166,
+      1.0151515151515151
+    ]
+  },
+  "timing": {
+    "wall_seconds": 7.687627667008201
+  }
+}

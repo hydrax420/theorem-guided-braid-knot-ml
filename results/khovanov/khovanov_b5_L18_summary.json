@@ -1,0 +1,25 @@
+{
+  "source": "runs/khovanov_b5_L18_labels.jsonl",
+  "labelled": 59954,
+  "malformed_or_error_lines": 0,
+  "length_distribution": {
+    "18": 59954
+  },
+  "distinct_jones_keys": 3745,
+  "largest_knot_group": 10404,
+  "largest_group_share": 0.1735,
+  "singleton_knot_groups": 2362,
+  "groups_with_at_least_20": 211,
+  "groups_with_at_least_100": 60,
+  "width_distribution": {
+    "2": 57459,
+    "3": 2487,
+    "4": 8
+  },
+  "thick_fraction": 0.0416,
+  "unknot_fraction": 0.1735,
+  "max_total_rank": 1586,
+  "median_total_rank": 8,
+  "rows_with_torsion": 49550,
+  "torsion_fraction": 0.8265
+}

@@ -1,0 +1,33 @@
+{
+  "census": "/Users/User/Documents/PTI/MatrixNet-main copy/Data/exhaustive_b4_L7_knots_with_psi.csv",
+  "rows_read": 111920,
+  "labelled": 111920,
+  "failures": 0,
+  "failure_examples": [],
+  "distinct_jones_keys": 22,
+  "largest_knot_group": 65136,
+  "singleton_knot_groups": 0,
+  "length_distribution": {
+    "3": 48,
+    "5": 2560,
+    "7": 109312
+  },
+  "width_distribution": {
+    "2": 111920
+  },
+  "total_rank_distribution": {
+    "2": 65136,
+    "4": 32032,
+    "6": 7584,
+    "8": 2632,
+    "10": 2296,
+    "12": 952,
+    "14": 840,
+    "16": 224,
+    "20": 168,
+    "22": 56
+  },
+  "rows_with_torsion": 46784,
+  "elapsed_seconds": 792.1,
+  "rate_per_second": 141.3
+}

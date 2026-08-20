@@ -1,0 +1,45 @@
+{
+  "roc_auc": 0.9393,
+  "curve": [
+    {
+      "threshold": 0.02,
+      "thick_recall": 0.9779,
+      "declined_fraction": 0.5618,
+      "missed_thick": 16
+    },
+    {
+      "threshold": 0.05,
+      "thick_recall": 0.9434,
+      "declined_fraction": 0.337,
+      "missed_thick": 41
+    },
+    {
+      "threshold": 0.1,
+      "thick_recall": 0.8621,
+      "declined_fraction": 0.2528,
+      "missed_thick": 100
+    },
+    {
+      "threshold": 0.2,
+      "thick_recall": 0.8014,
+      "declined_fraction": 0.1581,
+      "missed_thick": 144
+    },
+    {
+      "threshold": 0.3,
+      "thick_recall": 0.7821,
+      "declined_fraction": 0.1204,
+      "missed_thick": 158
+    },
+    {
+      "threshold": 0.5,
+      "thick_recall": 0.7641,
+      "declined_fraction": 0.0664,
+      "missed_thick": 171
+    }
+  ],
+  "train": 35972,
+  "test": 11991,
+  "thick_rate": 0.0605,
+  "split_seed": 0
+}

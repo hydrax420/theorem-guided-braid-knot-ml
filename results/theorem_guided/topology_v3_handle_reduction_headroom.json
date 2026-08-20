@@ -1,0 +1,255 @@
+{
+  "protocol": "topology_unknot_v3_handle_reduction_headroom_v1",
+  "purpose": "measure whether handle-selection strategy changes cost enough to justify a learned policy, BEFORE building one",
+  "configuration": {
+    "braid_index": 5,
+    "obfuscation_rounds": [
+      40,
+      80,
+      160,
+      320
+    ],
+    "instances_per_setting": 25,
+    "seed": 20260809,
+    "random_restarts": 32,
+    "step_cap": 80000
+  },
+  "correctness_audit": {
+    "primary_check": "exact and combinatorial: every instance is trivial by construction, so reduction must return the empty word",
+    "secondary_check": "Lawrence--Krammer--Bigelow, faithful, independent path, with a length-scaled tolerance because float64 drift through hundreds of renormalised 36x36 products reaches 1e-2 by word length 738 and would otherwise masquerade as disagreement",
+    "braid_preserving_failures": 98,
+    "triviality_disagreements": 0,
+    "non_terminating_runs": 0,
+    "every_strategy_returns_a_correct_answer": false
+  },
+  "by_obfuscation": [
+    {
+      "obfuscation_rounds": 40,
+      "instances": 25,
+      "mean_word_length": 92.64,
+      "by_strategy": {
+        "dehornoy_leftmost": {
+          "mean_steps": 34.68,
+          "median_steps": 27,
+          "max_steps": 80,
+          "mean_peak_length": 92.96
+        },
+        "rightmost": {
+          "mean_steps": 28.28,
+          "median_steps": 22,
+          "max_steps": 71,
+          "mean_peak_length": 92.64
+        },
+        "shortest_handle": {
+          "mean_steps": 15.56,
+          "median_steps": 15,
+          "max_steps": 25,
+          "mean_peak_length": 92.64
+        },
+        "longest_handle": {
+          "mean_steps": 31.04,
+          "median_steps": 27,
+          "max_steps": 82,
+          "mean_peak_length": 92.88
+        },
+        "highest_index": {
+          "mean_steps": 34.2,
+          "median_steps": 29,
+          "max_steps": 79,
+          "mean_peak_length": 92.64
+        },
+        "random": {
+          "mean_steps": 18.72,
+          "median_steps": 18,
+          "max_steps": 30,
+          "mean_peak_length": 92.64
+        },
+        "one_step_lookahead": {
+          "mean_steps": 12.88,
+          "median_steps": 13,
+          "max_steps": 20,
+          "mean_peak_length": 92.64
+        },
+        "best_of_32_k3_shortest": {
+          "mean_steps": 13.36,
+          "median_steps": 13,
+          "max_steps": 20,
+          "mean_peak_length": 92.64
+        }
+      }
+    },
+    {
+      "obfuscation_rounds": 80,
+      "instances": 25,
+      "mean_word_length": 189.44,
+      "by_strategy": {
+        "dehornoy_leftmost": {
+          "mean_steps": 99.92,
+          "median_steps": 88,
+          "max_steps": 223,
+          "mean_peak_length": 189.84
+        },
+        "rightmost": {
+          "mean_steps": 95.24,
+          "median_steps": 82,
+          "max_steps": 326,
+          "mean_peak_length": 189.52
+        },
+        "shortest_handle": {
+          "mean_steps": 30.72,
+          "median_steps": 31,
+          "max_steps": 41,
+          "mean_peak_length": 189.44
+        },
+        "longest_handle": {
+          "mean_steps": 97.48,
+          "median_steps": 89,
+          "max_steps": 166,
+          "mean_peak_length": 190.16
+        },
+        "highest_index": {
+          "mean_steps": 102.72,
+          "median_steps": 79,
+          "max_steps": 265,
+          "mean_peak_length": 189.44
+        },
+        "random": {
+          "mean_steps": 46.08,
+          "median_steps": 44,
+          "max_steps": 68,
+          "mean_peak_length": 189.52
+        },
+        "one_step_lookahead": {
+          "mean_steps": 26.28,
+          "median_steps": 28,
+          "max_steps": 35,
+          "mean_peak_length": 189.44
+        },
+        "best_of_32_k3_shortest": {
+          "mean_steps": 28.24,
+          "median_steps": 28,
+          "max_steps": 37,
+          "mean_peak_length": 189.44
+        }
+      }
+    },
+    {
+      "obfuscation_rounds": 160,
+      "instances": 25,
+      "mean_word_length": 384.32,
+      "by_strategy": {
+        "dehornoy_leftmost": {
+          "mean_steps": 253.4,
+          "median_steps": 210,
+          "max_steps": 486,
+          "mean_peak_length": 385.2
+        },
+        "rightmost": {
+          "mean_steps": 213.76,
+          "median_steps": 168,
+          "max_steps": 497,
+          "mean_peak_length": 385.28
+        },
+        "shortest_handle": {
+          "mean_steps": 64.8,
+          "median_steps": 63,
+          "max_steps": 86,
+          "mean_peak_length": 384.32
+        },
+        "longest_handle": {
+          "mean_steps": 211.76,
+          "median_steps": 185,
+          "max_steps": 379,
+          "mean_peak_length": 385.12
+        },
+        "highest_index": {
+          "mean_steps": 249.84,
+          "median_steps": 211,
+          "max_steps": 479,
+          "mean_peak_length": 384.32
+        },
+        "random": {
+          "mean_steps": 111.56,
+          "median_steps": 110,
+          "max_steps": 144,
+          "mean_peak_length": 384.32
+        },
+        "one_step_lookahead": {
+          "mean_steps": 54.36,
+          "median_steps": 52,
+          "max_steps": 70,
+          "mean_peak_length": 384.32
+        },
+        "best_of_32_k3_shortest": {
+          "mean_steps": 59.44,
+          "median_steps": 58,
+          "max_steps": 84,
+          "mean_peak_length": 384.32
+        }
+      }
+    },
+    {
+      "obfuscation_rounds": 320,
+      "instances": 25,
+      "mean_word_length": 751.52,
+      "by_strategy": {
+        "dehornoy_leftmost": {
+          "mean_steps": 866.72,
+          "median_steps": 640,
+          "max_steps": 2209,
+          "mean_peak_length": 755.2
+        },
+        "rightmost": {
+          "mean_steps": 748.64,
+          "median_steps": 547,
+          "max_steps": 1886,
+          "mean_peak_length": 754.48
+        },
+        "shortest_handle": {
+          "mean_steps": 134.72,
+          "median_steps": 127,
+          "max_steps": 166,
+          "mean_peak_length": 751.52
+        },
+        "longest_handle": {
+          "mean_steps": 641.68,
+          "median_steps": 492,
+          "max_steps": 1650,
+          "mean_peak_length": 753.36
+        },
+        "highest_index": {
+          "mean_steps": 839.52,
+          "median_steps": 618,
+          "max_steps": 2343,
+          "mean_peak_length": 751.52
+        },
+        "random": {
+          "mean_steps": 265.28,
+          "median_steps": 250,
+          "max_steps": 509,
+          "mean_peak_length": 751.52
+        },
+        "one_step_lookahead": {
+          "mean_steps": 107.76,
+          "median_steps": 102,
+          "max_steps": 148,
+          "mean_peak_length": 751.52
+        },
+        "best_of_32_k3_shortest": {
+          "mean_steps": 122.88,
+          "median_steps": 125,
+          "max_steps": 158,
+          "mean_peak_length": 751.52
+        }
+      }
+    }
+  ],
+  "headroom": {
+    "definition": "mean steps of the BEST fixed heuristic (shortest_handle) divided by mean steps of the best-of-N oracle. Measuring against Dehornoy's leftmost rule instead would overstate the headroom, because a one-line heuristic already beats it.",
+    "mean_ratio": 1.1097546221464447,
+    "interpretation": "a ratio near 1 means strategy does not matter and a learned policy has nothing to win; a ratio well above 1 means there is room for one"
+  },
+  "timing": {
+    "wall_seconds": 40.27706666599988
+  }
+}

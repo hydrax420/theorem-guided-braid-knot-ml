@@ -1,0 +1,60 @@
+{
+  "protocol": "topology_unknot_v3_pivot_order_headroom_probe_v1",
+  "purpose": "measure whether pivot order in the symbolic Alexander determinant leaves room for a learned policy, BEFORE building one",
+  "metric": "peak intermediate expression size (sympy count_ops over the trailing submatrix), deterministic, standard proxy for expression swell",
+  "correctness": "every pivot order returned the same determinant in all settings tested; correctness is pivot-independent by the theorem, only cost varies",
+  "instances_per_setting": 6,
+  "by_setting": [
+    {
+      "braid_index": 4,
+      "word_length": 21,
+      "first": 116.2,
+      "min_size": 84.2,
+      "max_size": 130.0,
+      "min_row_then_col": 88.5,
+      "best_of_24_random": 52.3,
+      "best_fixed_over_oracle": 1.61
+    },
+    {
+      "braid_index": 5,
+      "word_length": 16,
+      "first": 97.2,
+      "min_size": 55.7,
+      "max_size": 145.2,
+      "min_row_then_col": 51.8,
+      "best_of_24_random": 45.7,
+      "best_fixed_over_oracle": 1.14
+    },
+    {
+      "braid_index": 5,
+      "word_length": 24,
+      "first": 170.8,
+      "min_size": 117.7,
+      "max_size": 227.2,
+      "min_row_then_col": 157.5,
+      "best_of_24_random": 106.3,
+      "best_fixed_over_oracle": 1.11
+    },
+    {
+      "braid_index": 6,
+      "word_length": 17,
+      "first": 126.5,
+      "min_size": 88.2,
+      "max_size": 247.8,
+      "min_row_then_col": 108.3,
+      "best_of_24_random": 43.7,
+      "best_fixed_over_oracle": 2.02
+    }
+  ],
+  "headroom": {
+    "mean_best_fixed_over_oracle": 1.47,
+    "range": [
+      1.11,
+      2.02
+    ]
+  },
+  "no_fixed_rule_dominates": "min_size wins at (4,21) and (5,24); min_row_then_col wins at (5,16). Unlike handle reduction, where shortest_handle dominated every setting.",
+  "verdict": "marginal",
+  "why_marginal": "reduced Burau is (n-1)x(n-1), so at n=6 the matrix is 5x5 and Gaussian elimination makes five choices from at most 25 candidates. The decision space is too small for a learned policy to be a compelling contribution, whatever the ratio says. Six instances per setting is also thin relative to a spread of 1.11 to 2.02.",
+  "implication": "both probed candidates have small decision spaces. If stage three of the design pattern is to succeed anywhere, it needs a domain where the decision space is large AND no simple rule dominates; the Khovanov cube of resolutions with its 2^c states is the remaining candidate that satisfies both."
+}
